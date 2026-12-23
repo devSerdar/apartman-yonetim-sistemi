@@ -16,7 +16,7 @@ public partial class FrmDuyurular : FrmTaban
         _duyuruServisi = duyuruServisi;
         Tema.TabloyuHazirla(dgvDuyurular);
 
-        if (kullanici.Rol != KullaniciRolu.Yonetici)
+        if (!kullanici.DuyuruYonetebilir)
         {
             btnYeni.Visible = btnDuzenle.Visible = btnSil.Visible = false;
             dgvDuyurular.Height = btnYeni.Bottom - dgvDuyurular.Top;

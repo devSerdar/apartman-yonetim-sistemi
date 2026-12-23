@@ -15,10 +15,11 @@ public abstract class HesapKalemi : Varlik
         protected set => _tutar = Dogrulama.PozitifTutar(value, "Tutar");
     }
 
+    /// <summary>Hareketler aylara göre raporlandığı için bir <see cref="Donem"/> karşılığı olmalıdır.</summary>
     public DateTime Tarih
     {
         get => _tarih;
-        set => _tarih = value.Date;
+        set => _tarih = Dogrulama.TarihAraligi(value, Donem.EnErkenTarih, Donem.EnGecTarih, "Tarih");
     }
 
     public string Aciklama

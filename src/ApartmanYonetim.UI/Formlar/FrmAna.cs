@@ -23,7 +23,15 @@ public partial class FrmAna : FrmTaban
         _kullanici = kullanici;
         _menu = MenuyuOlustur();
         lblKullanici.Text = $"{kullanici.GorunenAd}  |  {kullanici.RolAdi}";
+
+        // Servis bu formdan uzun yaşadığı için (oturum kapatma) form yok edilirken abonelik bırakılır.
+        servisler.Aidatlar.AyarlarDegisti += AyarlarDegisti;
+        Disposed += (_, _) => servisler.Aidatlar.AyarlarDegisti -= AyarlarDegisti;
     }
+
+    private void AyarlarDegisti(object? sender, EventArgs e) => ApartmanAdiniGoster();
+
+    private void ApartmanAdiniGoster() => lblApartman.Text = _servisler.Aidatlar.AyarGetir().ApartmanAdi;
 
     private Dictionary<Modul, MenuOgesi> MenuyuOlustur() => new()
     {
@@ -42,7 +50,7 @@ public partial class FrmAna : FrmTaban
 
     protected override void VerileriYukle()
     {
-        lblApartman.Text = _servisler.Aidatlar.AyarGetir().ApartmanAdi;
+        ApartmanAdiniGoster();
 
         // Hangi bölümlerin görüneceğine kullanıcı nesnesi karar verir (çok biçimlilik).
         foreach (var (modul, oge) in _menu)
@@ -57,10 +65,11 @@ public partial class FrmAna : FrmTaban
         if (!_kullanici.YetkisiVarMi(modul))
             return;
 
+        // Önce yeni sayfa üretilir; üretilemezse açık olan sayfa yerinde kalır.
+        FrmTaban sayfa = _menu[modul].FormUret();
         foreach (Control eski in pnlIcerik.Controls.Cast<Control>().ToList())
             eski.Dispose();
 
-        FrmTaban sayfa = _menu[modul].FormUret();
         sayfa.TopLevel = false;
         sayfa.FormBorderStyle = FormBorderStyle.None;
         sayfa.Dock = DockStyle.Fill;

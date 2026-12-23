@@ -47,7 +47,8 @@ public partial class FrmDaireDetay : FrmTaban
             _daire.Kat = (int)nudKat.Value;
             _daire.Tip = cmbTip.Text;
             _daire.Metrekare = (int)nudMetrekare.Value;
-            _daire.Durum = cmbDurum.SeciliDeger<DaireDurumu>() ?? DaireDurumu.Bos;
+            if (cmbDurum.Enabled) // Dolu dairede durum seçilemez.
+                _daire.TadilatBelirle(cmbDurum.SeciliDeger<DaireDurumu>() == DaireDurumu.Tadilatta);
             _daireServisi.DaireKaydet(_daire);
         });
         if (kaydedildi)

@@ -57,13 +57,7 @@ public class DaireServisi
         if (_daireler.BlogaGoreGetir(blok.Id).Any(d => d.No == daire.No && d.Id != daire.Id))
             throw new IsKuraliIstisnasi($"{blok.Ad} içinde {daire.No} numaralı daire zaten var.");
 
-        // "Dolu" bilgisi elle verilemez, dairede oturan olup olmadığına bakılır.
-        bool oturanVar = !daire.YeniMi && _sakinler.DaireyeGoreGetir(daire.Id).Any(s => s.Aktif);
-        if (oturanVar)
-            daire.Durum = DaireDurumu.Dolu;
-        else if (daire.Durum == DaireDurumu.Dolu)
-            daire.Durum = DaireDurumu.Bos;
-
+        daire.DoluluguGuncelle(_sakinler.DaireyeGoreGetir(daire.Id));
         if (daire.YeniMi)
             _daireler.Ekle(daire);
         else

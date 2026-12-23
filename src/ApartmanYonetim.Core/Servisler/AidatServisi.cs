@@ -21,12 +21,19 @@ public class AidatServisi
         _islemler = islemler;
     }
 
+    /// <summary>Apartman bilgileri veya aidat ayarları kaydedildiğinde tetiklenir.</summary>
+    public event EventHandler? AyarlarDegisti;
+
     public ApartmanAyari AyarGetir() => _ayarlar.Getir();
 
-    public void AyarKaydet(ApartmanAyari ayar) => _ayarlar.Kaydet(ayar);
+    public void AyarKaydet(ApartmanAyari ayar)
+    {
+        _ayarlar.Kaydet(ayar);
+        AyarlarDegisti?.Invoke(this, EventArgs.Empty);
+    }
 
     /// <summary>
-    /// Seçilen dönem için oturulan her daireye aidat borcu yazar. O döneme ait borcu
+    /// Seçilen dönemde oturulan her daireye aidat borcu yazar. O döneme ait borcu
     /// zaten bulunan daireler atlanır; böylece aynı ay iki kez tahakkuk ettirilemez.
     /// </summary>
     public TahakkukSonucu TopluTahakkuk(Donem donem)
@@ -37,11 +44,11 @@ public class AidatServisi
         ApartmanAyari ayar = _ayarlar.Getir();
         DateTime sonOdeme = new(donem.Yil, donem.Ay, ayar.SonOdemeGunu);
 
-        // Her dairede aidattan sorumlu tek kişi seçilir: kiracı varsa kiracı, yoksa ev sahibi.
-        List<Sakin> sorumlular = _sakinler.AktifleriGetir()
-            .Where(s => s.GirisTarihi <= donem.SonGun)
+        // Bugün kimin oturduğuna değil, o ay kimin oturduğuna bakılır; sonradan taşınanlar da hesaba katılır.
+        List<Sakin> sorumlular = _sakinler.TumunuGetir()
+            .Where(s => s.DonemdeOturduMu(donem))
             .GroupBy(s => s.DaireId)
-            .Select(grup => grup.OrderBy(s => s.AidatSorumlulukSirasi).First())
+            .Select(SorumluyuSec)
             .ToList();
         if (sorumlular.Count == 0)
             throw new IsKuraliIstisnasi($"{donem} döneminde oturulan daire bulunamadı.");
@@ -52,11 +59,23 @@ public class AidatServisi
             .Select(s => new Aidat(s.DaireId, s.Id, donem, ayar.AylikAidat, sonOdeme))
             .ToList();
         if (yeniler.Count == 0)
-            throw new IsKuraliIstisnasi($"{donem} dönemi için tüm dolu dairelere aidat zaten tahakkuk ettirilmiş.");
+            throw new IsKuraliIstisnasi($"{donem} dönemi için oturulan tüm dairelere aidat zaten tahakkuk ettirilmiş.");
 
         _islemler.IslemYap(() => yeniler.ForEach(_aidatlar.Ekle));
         return new TahakkukSonucu(donem, yeniler.Count, sorumlular.Count - yeniler.Count, yeniler.Sum(a => a.Tutar));
     }
+
+    /// <summary>
+    /// Bir dairede o ay oturanlardan aidatı ödeyecek tek kişiyi seçer. Sıra: (1) kiracı, yoksa ev sahibi;
+    /// (2) aynı tipten birden fazla kişi varsa (ay içinde kiracı değiştiyse) dairede en son oturan, yani
+    /// hâlâ oturan ya da en geç çıkan; (3) o da eşitse en son giren.
+    /// </summary>
+    private static Sakin SorumluyuSec(IEnumerable<Sakin> oturanlar) => oturanlar
+        .OrderBy(s => s.AidatSorumlulukSirasi)
+        .ThenByDescending(s => s.CikisTarihi ?? DateTime.MaxValue)
+        .ThenByDescending(s => s.GirisTarihi)
+        .ThenByDescending(s => s.Id)
+        .First();
 
     public List<BorcSatiri> Listele(AidatFiltresi filtre, DateTime tarih)
     {

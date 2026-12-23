@@ -38,6 +38,7 @@
             btnYeni = new Button();
             btnDuzenle = new Button();
             btnTasindi = new Button();
+            btnGeriAl = new Button();
             btnSil = new Button();
             dgvSakinler = new DataGridView();
             colDaire = new DataGridViewTextBoxColumn();
@@ -148,6 +149,21 @@
             btnTasindi.Text = "Taşındı";
             btnTasindi.UseVisualStyleBackColor = false;
             btnTasindi.Click += btnTasindi_Click;
+            // 
+            // btnGeriAl
+            // 
+            btnGeriAl.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            btnGeriAl.BackColor = Color.White;
+            btnGeriAl.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
+            btnGeriAl.FlatStyle = FlatStyle.Flat;
+            btnGeriAl.ForeColor = Color.FromArgb(31, 41, 55);
+            btnGeriAl.Location = new Point(904, 585);
+            btnGeriAl.Name = "btnGeriAl";
+            btnGeriAl.Size = new Size(130, 32);
+            btnGeriAl.TabIndex = 12;
+            btnGeriAl.Text = "Taşındı Geri Al";
+            btnGeriAl.UseVisualStyleBackColor = false;
+            btnGeriAl.Click += btnGeriAl_Click;
             // 
             // btnSil
             // 
@@ -277,6 +293,7 @@
             Controls.Add(btnSil);
             Controls.Add(dgvSakinler);
             Controls.Add(lblOzet);
+            Controls.Add(btnGeriAl);
             Font = new Font("Segoe UI", 9.75F);
             Name = "FrmSakinler";
             Text = "Sakinler";
@@ -296,6 +313,7 @@
         private Button btnYeni;
         private Button btnDuzenle;
         private Button btnTasindi;
+        private Button btnGeriAl;
         private Button btnSil;
         private DataGridView dgvSakinler;
         private Label lblOzet;

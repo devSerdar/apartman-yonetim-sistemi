@@ -24,6 +24,7 @@ public partial class FrmRaporlar : FrmTaban
         _aidatServisi = aidatServisi;
         _giderServisi = giderServisi;
         _tahsilatServisi = tahsilatServisi;
+        dtpTarih.MinDate = DateTime.Today;
     }
 
     protected override void VerileriYukle()

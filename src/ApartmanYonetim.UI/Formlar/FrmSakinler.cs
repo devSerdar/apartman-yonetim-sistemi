@@ -5,7 +5,7 @@ using ApartmanYonetim.UI.Yardimcilar;
 
 namespace ApartmanYonetim.UI.Formlar;
 
-/// <summary>Sakin arama, ekleme, düzenleme, taşındı işaretleme ve silme formu.</summary>
+/// <summary>Sakin arama, ekleme, düzenleme, taşındı işaretleme, geri alma ve silme formu.</summary>
 public partial class FrmSakinler : FrmTaban
 {
     private readonly SakinServisi _sakinServisi;
@@ -56,6 +56,14 @@ public partial class FrmSakinler : FrmTaban
         if (SeciliyiAl(dgvSakinler, out Sakin? sakin)
             && Onayla($"{sakin.AdSoyad} bugünün tarihiyle taşındı olarak işaretlensin mi?\n\nBorç ve ödeme geçmişi korunur.")
             && Dene(() => _sakinServisi.TasindiYap(sakin.Id, DateTime.Today)))
+            Dene(VerileriYukle);
+    }
+
+    private void btnGeriAl_Click(object sender, EventArgs e)
+    {
+        if (SeciliyiAl(dgvSakinler, out Sakin? sakin)
+            && Onayla($"{sakin.AdSoyad} yeniden {sakin.DaireEtiketi} dairesinde oturuyor olarak işaretlensin mi?")
+            && Dene(() => _sakinServisi.TasindiGeriAl(sakin.Id)))
             Dene(VerileriYukle);
     }
 

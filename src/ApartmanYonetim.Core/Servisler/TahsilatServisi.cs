@@ -23,6 +23,16 @@ public class TahsilatServisi
     }
 
     /// <summary>
+    /// Tahsilat ekranında seçili gelecek borçlar: en eski borç ve onunla aynı makbuza yazılabilenler.
+    /// Dairenin borçları eski kiracı ile ev sahibi arasında bölünmüşse yalnızca en eski borcun sahibininkiler seçilir.
+    /// </summary>
+    public static List<BorcSatiri> VarsayilanSecim(IReadOnlyCollection<BorcSatiri> borclar)
+    {
+        BorcSatiri? enEski = borclar.MinBy(b => b.Aidat.Donem);
+        return enEski is null ? [] : borclar.Where(b => b.Aidat.AyniMakbuzaYazilabilir(enEski.Aidat)).ToList();
+    }
+
+    /// <summary>
     /// Ödemeyi seçilen borçlara en eskisinden başlayarak dağıtır, makbuzu oluşturur ve kaydeder.
     /// Tutar toplam borçtan azsa son borç kısmi ödenmiş olarak kalır.
     /// </summary>
@@ -35,11 +45,13 @@ public class TahsilatServisi
             throw new IsKuraliIstisnasi("Ödeme tarihi bugünden sonra olamaz.");
         tutar = Dogrulama.PozitifTutar(tutar, "Ödeme tutarı");
 
+        // Aynı borç iki kez gönderilirse iki kez tahsil edilmemesi için tekrarlar ayıklanır.
         List<Aidat> borclar = aidatIdleri
+            .Distinct()
             .Select(id => _aidatlar.Getir(id) ?? throw new IsKuraliIstisnasi("Seçilen borç bulunamadı."))
             .OrderBy(a => a.Donem)
             .ToList();
-        if (borclar.Select(a => (a.DaireId, a.SakinId)).Distinct().Count() > 1)
+        if (!borclar.TrueForAll(borclar[0].AyniMakbuzaYazilabilir))
             throw new IsKuraliIstisnasi("Farklı daire veya sakinlere ait borçlar tek makbuzda tahsil edilemez.");
 
         decimal oran = _ayarlar.Getir().AylikGecikmeOrani;

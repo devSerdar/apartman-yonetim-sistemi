@@ -39,7 +39,7 @@ public class KullaniciRepository : SqliteRepository<Kullanici>, IKullaniciReposi
         ["ParolaHash"] = k.ParolaHash,
         ["ParolaTuzu"] = k.ParolaTuzu,
         ["Rol"] = (int)k.Rol,
-        ["SakinId"] = (k as SakinKullanici)?.SakinId,
+        ["SakinId"] = k.BagliSakinId,
         ["Aktif"] = k.Aktif ? 1 : 0
     };
 }

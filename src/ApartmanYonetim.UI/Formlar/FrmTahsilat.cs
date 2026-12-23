@@ -24,6 +24,7 @@ public partial class FrmTahsilat : FrmTaban
         Tema.TabloyuHazirla(dgvBorclar);
         Tema.TabloyuHazirla(dgvMakbuzlar);
 
+        dtpTarih.MinDate = Donem.EnErkenTarih;
         dtpTarih.MaxDate = DateTime.Today.AddDays(1).AddSeconds(-1);
         cmbYontem.Doldur(EnumYardimcisi.Secenekler<OdemeYontemi>());
         cmbDaire.Doldur(daireServisi.DaireleriListele().Select(d => new Secenek<int>(d.Id, d.Etiket)));
@@ -53,11 +54,13 @@ public partial class FrmTahsilat : FrmTaban
         ToplamiGuncelle();
     }
 
-    /// <summary>Tablo her bağlandığında dairenin tüm borçları seçili gelir.</summary>
+    /// <summary>Tablo her bağlandığında birlikte tahsil edilebilecek borçlar seçili gelir.</summary>
     private void dgvBorclar_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
     {
+        List<BorcSatiri> secilecekler = TahsilatServisi.VarsayilanSecim(
+            dgvBorclar.DataSource as List<BorcSatiri> ?? []);
         foreach (DataGridViewRow satir in dgvBorclar.Rows)
-            satir.Cells[colSec.Index].Value = true;
+            satir.Cells[colSec.Index].Value = secilecekler.Contains(satir.DataBoundItem);
         ToplamiGuncelle();
     }
 

@@ -6,12 +6,19 @@ namespace ApartmanYonetim.Core.Varliklar;
 /// <summary>Bir aidat dönemini (yıl + ay) temsil eden değişmez değer tipi. Eşitlik record sayesinde değer bazlıdır.</summary>
 public readonly record struct Donem : IComparable<Donem>
 {
+    private const int EnAzYil = 2000;
+    private const int EnFazlaYil = 2100;
+
+    /// <summary>Bir döneme karşılık gelebilecek ilk ve son gün; kayıt tarihleri bu aralıkta olmalıdır.</summary>
+    public static readonly DateTime EnErkenTarih = new(EnAzYil, 1, 1);
+    public static readonly DateTime EnGecTarih = new(EnFazlaYil, 12, 31);
+
     public int Yil { get; }
     public int Ay { get; }
 
     public Donem(int yil, int ay)
     {
-        Yil = Dogrulama.Aralik(yil, 2000, 2100, "Yıl");
+        Yil = Dogrulama.Aralik(yil, EnAzYil, EnFazlaYil, "Yıl");
         Ay = Dogrulama.Aralik(ay, 1, 12, "Ay");
     }
 

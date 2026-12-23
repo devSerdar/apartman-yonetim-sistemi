@@ -19,7 +19,7 @@ public class BorcluDairelerRaporu : Rapor
 
     public override string Baslik => "BORÇLU DAİRELER LİSTESİ";
     public override string OnerilenDosyaAdi => $"Borclu-Daireler-{_tarih:yyyy-MM-dd}.pdf";
-    protected override string AltBaslik => $"{Bicim.Tarih(_tarih)} tarihi itibarıyla";
+    protected override string AltBaslik => $"Güncel borçlar, gecikme bedeli {Bicim.Tarih(_tarih)} tarihine göre";
 
     protected override void IcerikCiz(ColumnDescriptor sutun)
     {

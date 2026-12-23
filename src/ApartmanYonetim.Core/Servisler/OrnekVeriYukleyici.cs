@@ -86,7 +86,7 @@ public class OrnekVeriYukleyici
 
         // B Blok 8 numaralı daire tadilatta, B Blok 5 ise boş kalır.
         List<Daire> daireler = _daireler.DaireleriListele();
-        daireler[15].Durum = DaireDurumu.Tadilatta;
+        daireler[15].TadilatBelirle(true);
         _daireler.DaireKaydet(daireler[15]);
         return daireler;
     }

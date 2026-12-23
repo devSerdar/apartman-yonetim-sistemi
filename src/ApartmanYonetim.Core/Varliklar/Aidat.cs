@@ -60,6 +60,9 @@ public class Aidat : Varlik
         }
     }
 
+    /// <summary>İki borcun tek makbuzda tahsil edilebilmesi için dairesi ve borçlusu aynı olmalıdır.</summary>
+    public bool AyniMakbuzaYazilabilir(Aidat diger) => DaireId == diger.DaireId && SakinId == diger.SakinId;
+
     public bool GeciktiMi(DateTime tarih) => Durum != OdemeDurumu.Odendi && tarih.Date > SonOdemeTarihi;
 
     /// <summary>Verilen tarih itibarıyla ödenmesi gereken gecikme bedeli.</summary>

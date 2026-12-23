@@ -15,12 +15,12 @@ public partial class FrmTalepler : FrmTaban
     {
         InitializeComponent();
         _talepServisi = talepServisi;
-        _sakinId = (kullanici as SakinKullanici)?.SakinId;
+        _sakinId = kullanici.BagliSakinId;
 
-        bool sakinMi = _sakinId is not null;
-        btnYeni.Visible = sakinMi;
-        btnYanitla.Visible = !sakinMi;
-        colDaire.Visible = colSakin.Visible = !sakinMi;
+        bool yalnizKendisi = _sakinId is not null;
+        btnYeni.Visible = yalnizKendisi;
+        btnYanitla.Visible = kullanici.TalepYanitlayabilir;
+        colDaire.Visible = colSakin.Visible = !yalnizKendisi;
         Tema.TabloyuHazirla(dgvTalepler);
         cmbDurum.Doldur(EnumYardimcisi.Secenekler<TalepDurumu>(), "Tümü");
     }

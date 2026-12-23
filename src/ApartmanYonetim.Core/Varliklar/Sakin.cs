@@ -24,7 +24,7 @@ public abstract class Sakin : Kisi
         }
     }
 
-    /// <summary>Taşınma tarihi; hâlâ oturuyorsa null. Yalnızca <see cref="CikisYap"/> ile değişir.</summary>
+    /// <summary>Taşınma tarihi; hâlâ oturuyorsa null. Yalnızca <see cref="CikisYap"/> ve <see cref="CikisiGeriAl"/> ile değişir.</summary>
     public DateTime? CikisTarihi { get; private set; }
 
     public bool Aktif => CikisTarihi is null;
@@ -42,6 +42,10 @@ public abstract class Sakin : Kisi
 
     public override string Unvan => Tip.Aciklama();
 
+    /// <summary>Verilen ayın en az bir gününde dairede oturduysa true (giriş ve çıkış günleri dahil).</summary>
+    public bool DonemdeOturduMu(Donem donem)
+        => GirisTarihi <= donem.SonGun && (CikisTarihi is null || CikisTarihi >= donem.IlkGun);
+
     public void CikisYap(DateTime tarih)
     {
         if (!Aktif)
@@ -49,5 +53,13 @@ public abstract class Sakin : Kisi
         if (tarih.Date < GirisTarihi)
             throw new DogrulamaIstisnasi("Çıkış tarihi", "Çıkış tarihi giriş tarihinden önce olamaz.");
         CikisTarihi = tarih.Date;
+    }
+
+    /// <summary>Yanlışlıkla işaretlenen taşınmayı geri alır.</summary>
+    public void CikisiGeriAl()
+    {
+        if (Aktif)
+            throw new IsKuraliIstisnasi($"{AdSoyad} taşınmış olarak kayıtlı değil.");
+        CikisTarihi = null;
     }
 }

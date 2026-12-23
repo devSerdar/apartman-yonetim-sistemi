@@ -28,7 +28,8 @@ public interface IAidatRepository : IRepository<Aidat>
     List<Aidat> SakineGoreGetir(int sakinId);
 }
 
-public interface IOdemeRepository : IRepository<Odeme>
+/// <summary>Kesilmiş makbuz değiştirilemediği ve silinemediği için güncelleme ve silme içermez.</summary>
+public interface IOdemeRepository : IEklemeliRepository<Odeme>
 {
     List<Odeme> SakineGoreGetir(int sakinId);
     string SonrakiMakbuzNo(int yil);

@@ -9,17 +9,40 @@ namespace ApartmanYonetim.UI.Formlar;
 public partial class FrmGiderler : FrmTaban
 {
     private readonly GiderServisi _giderServisi;
+    private bool _donemlerDolduruluyor;
 
     public FrmGiderler(GiderServisi giderServisi)
     {
         InitializeComponent();
         _giderServisi = giderServisi;
         Tema.TabloyuHazirla(dgvGiderler);
-        cmbDonem.Doldur(giderServisi.DonemleriListele().Select(d => new Secenek<Donem>(d, d.ToString())), "Tümü");
         cmbKategori.Doldur(EnumYardimcisi.Secenekler<GiderKategorisi>(), "Tümü");
     }
 
     protected override void VerileriYukle()
+    {
+        DonemleriDoldur();
+        GiderleriGoster();
+    }
+
+    /// <summary>Ay listesini kayıtlara göre yeniler; seçili ay hâlâ varsa seçim korunur, yoksa "Tümü"ne dönülür.</summary>
+    private void DonemleriDoldur()
+    {
+        Donem? secili = cmbDonem.SeciliDeger<Donem>();
+        _donemlerDolduruluyor = true;
+        try
+        {
+            cmbDonem.Doldur(_giderServisi.DonemleriListele().Select(d => new Secenek<Donem>(d, d.ToString())), "Tümü");
+            if (secili is Donem donem)
+                cmbDonem.DegeriSec(donem);
+        }
+        finally
+        {
+            _donemlerDolduruluyor = false;
+        }
+    }
+
+    private void GiderleriGoster()
     {
         List<Gider> giderler = _giderServisi.Listele(cmbDonem.SeciliDeger<Donem>(), cmbKategori.SeciliDeger<GiderKategorisi>());
         dgvGiderler.DataSource = giderler;
@@ -28,8 +51,8 @@ public partial class FrmGiderler : FrmTaban
 
     private void Filtre_Degisti(object sender, EventArgs e)
     {
-        if (IsHandleCreated)
-            Dene(VerileriYukle);
+        if (IsHandleCreated && !_donemlerDolduruluyor)
+            Dene(GiderleriGoster);
     }
 
     private void btnYeni_Click(object sender, EventArgs e) => PencereAc(new FrmGiderDetay(_giderServisi, new Gider()));

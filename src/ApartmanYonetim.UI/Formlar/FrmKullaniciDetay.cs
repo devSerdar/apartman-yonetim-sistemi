@@ -25,7 +25,7 @@ public partial class FrmKullaniciDetay : FrmTaban
     protected override void VerileriYukle()
     {
         cmbSakin.Doldur(_sakinServisi.Ara(null, null, null)
-            .Where(s => s.Aktif || s.Id == (_mevcut as SakinKullanici)?.SakinId)
+            .Where(s => s.Aktif || s.Id == _mevcut?.BagliSakinId)
             .Select(s => new Secenek<int>(s.Id, $"{s.AdSoyad} ({s.DaireEtiketi})")));
         cmbRol.Doldur(EnumYardimcisi.Secenekler<KullaniciRolu>());
         cmbRol.DegeriSec(_mevcut?.Rol ?? KullaniciRolu.Sakin);
@@ -35,8 +35,8 @@ public partial class FrmKullaniciDetay : FrmTaban
         cmbRol.Enabled = false; // Rol, nesnenin sınıfını belirlediği için sonradan değiştirilemez.
         txtKullaniciAdi.Text = _mevcut.KullaniciAdi;
         chkAktif.Checked = _mevcut.Aktif;
-        if (_mevcut is SakinKullanici sakinHesabi)
-            cmbSakin.DegeriSec(sakinHesabi.SakinId);
+        if (_mevcut.BagliSakinId is int sakinId)
+            cmbSakin.DegeriSec(sakinId);
 
         // Mevcut hesabın parolası "Parola Sıfırla" ile değiştirilir.
         txtParola.Enabled = false;

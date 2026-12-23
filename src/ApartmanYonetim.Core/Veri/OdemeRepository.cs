@@ -4,8 +4,8 @@ using Microsoft.Data.Sqlite;
 
 namespace ApartmanYonetim.Core.Veri;
 
-/// <summary>Makbuzları kalemleriyle birlikte okur ve yazar.</summary>
-public class OdemeRepository : SqliteRepository<Odeme>, IOdemeRepository
+/// <summary>Makbuzları kalemleriyle birlikte okur ve ekler; kesilmiş makbuz değiştirilemez.</summary>
+public class OdemeRepository : SqliteEklemeliRepository<Odeme>, IOdemeRepository
 {
     public OdemeRepository(Veritabani veritabani) : base(veritabani) { }
 
@@ -52,10 +52,6 @@ public class OdemeRepository : SqliteRepository<Odeme>, IOdemeRepository
             kalem.Id = Convert.ToInt32(id);
         }
     });
-
-    /// <summary>Kesilmiş makbuz değiştirilemez.</summary>
-    public override void Guncelle(Odeme odeme)
-        => throw new NotSupportedException("Kesilmiş bir makbuz değiştirilemez.");
 
     protected override List<Odeme> Sorgula(string? kosul = null, Dictionary<string, object?>? parametreler = null)
     {

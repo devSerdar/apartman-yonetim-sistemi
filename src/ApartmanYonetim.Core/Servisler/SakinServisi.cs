@@ -38,7 +38,7 @@ public class SakinServisi
         if (!string.IsNullOrWhiteSpace(metin))
         {
             string aranan = metin.Trim();
-            sonuc = sonuc.Where(s => Iceriyor(s.AdSoyad, aranan) || Iceriyor(s.Telefon, aranan)
+            sonuc = sonuc.Where(s => Iceriyor(s.AdSoyad, aranan) || TelefonIceriyor(s.Telefon, aranan)
                 || Iceriyor(s.Eposta, aranan) || Iceriyor(s.DaireEtiketi, aranan));
         }
         return sonuc.ToList();
@@ -79,6 +79,17 @@ public class SakinServisi
         });
     }
 
+    /// <summary>
+    /// Yanlışlıkla yapılan taşındı işaretini kaldırır. Kayıt <see cref="Kaydet"/> üzerinden yapıldığı için
+    /// daireye bu arada aynı tipte biri yerleştiyse reddedilir ve dairenin durumu güncellenir.
+    /// </summary>
+    public void TasindiGeriAl(int sakinId)
+    {
+        Sakin sakin = _sakinler.Getir(sakinId) ?? throw new IsKuraliIstisnasi("Sakin bulunamadı.");
+        sakin.CikisiGeriAl();
+        Kaydet(sakin);
+    }
+
     public void Sil(int sakinId)
     {
         Sakin sakin = _sakinler.Getir(sakinId) ?? throw new IsKuraliIstisnasi("Sakin bulunamadı.");
@@ -95,13 +106,17 @@ public class SakinServisi
     private void DaireDurumunuGuncelle(int daireId)
     {
         Daire daire = _daireler.Getir(daireId)!;
-        bool oturanVar = _sakinler.DaireyeGoreGetir(daireId).Any(s => s.Aktif);
-        if (oturanVar)
-            daire.Durum = DaireDurumu.Dolu;
-        else if (daire.Durum == DaireDurumu.Dolu)
-            daire.Durum = DaireDurumu.Bos;
+        daire.DoluluguGuncelle(_sakinler.DaireyeGoreGetir(daireId));
         _daireler.Guncelle(daire);
     }
+
+    /// <summary>Yalnızca rakam ve boşluk yazıldıysa numaranın boşlukları dikkate alınmadan karşılaştırılır.</summary>
+    private static bool TelefonIceriyor(string telefon, string aranan)
+        => aranan.All(k => char.IsAsciiDigit(k) || char.IsWhiteSpace(k))
+            ? Rakamlar(telefon).Contains(Rakamlar(aranan))
+            : Iceriyor(telefon, aranan);
+
+    private static string Rakamlar(string metin) => new(metin.Where(char.IsAsciiDigit).ToArray());
 
     // Türkçe büyük/küçük harf kurallarıyla (I-ı, İ-i) arama yapar.
     private static bool Iceriyor(string kaynak, string aranan)

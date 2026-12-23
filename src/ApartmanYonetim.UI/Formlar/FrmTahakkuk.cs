@@ -5,7 +5,7 @@ using ApartmanYonetim.UI.Yardimcilar;
 
 namespace ApartmanYonetim.UI.Formlar;
 
-/// <summary>Seçilen ay için tüm dolu dairelere aidat borcu yazma penceresi.</summary>
+/// <summary>Seçilen ayda oturulan tüm dairelere aidat borcu yazma penceresi.</summary>
 public partial class FrmTahakkuk : FrmTaban
 {
     private readonly AidatServisi _aidatServisi;
@@ -31,7 +31,7 @@ public partial class FrmTahakkuk : FrmTaban
         nudYil.Value = oneri.Yil;
 
         ApartmanAyari ayar = _aidatServisi.AyarGetir();
-        lblBilgi.Text = $"Oturulan her daireye {Bicim.Para(ayar.AylikAidat)} aidat yazılır. " +
+        lblBilgi.Text = $"Seçilen ayda oturulan her daireye {Bicim.Para(ayar.AylikAidat)} aidat yazılır. " +
             $"Son ödeme günü ayın {ayar.SonOdemeGunu}. günüdür.\r\n\r\n" +
             "Bu döneme ait borcu bulunan daireler atlanır.";
     }

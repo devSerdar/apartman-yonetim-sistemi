@@ -9,13 +9,13 @@ Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru v
 **Yönetici**
 
 - Ana sayfada doluluk, tahakkuk, tahsilat, alacak, gider ve kasa özeti
-- Blok, daire ve sakin (ev sahibi / kiracı) kayıtları, arama ve filtreleme
-- Seçilen ay için tüm dolu dairelere toplu aidat tahakkuku; aynı ay ikinci kez yazılamaz
+- Blok, daire ve sakin (ev sahibi / kiracı) kayıtları, arama ve filtreleme; taşınan sakini işaretleme ve geri alma
+- Seçilen ayda oturulan tüm dairelere toplu aidat tahakkuku (geçmiş aylarda borç, o ay dairede oturan kişiye yazılır); aynı ay ikinci kez yazılamaz
 - Günlük işleyen gecikme bedeli
 - Nakit, havale veya kartla tam ya da kısmi tahsilat ve PDF makbuz
 - Kategorili gider takibi
 - Duyuru yayınlama, talepleri yanıtlama
-- Aylık gelir - gider ve borçlu daireler PDF raporları
+- Aylık gelir - gider raporu ve gecikme bedeli seçilen tarihe göre hesaplanan güncel borçlu daireler listesi (PDF)
 - Kullanıcı hesapları ve parola sıfırlama
 
 **Sakin**

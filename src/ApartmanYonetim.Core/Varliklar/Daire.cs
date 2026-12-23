@@ -48,10 +48,35 @@ public class Daire : Varlik
         set => _metrekare = Dogrulama.Aralik(value, 10, 1000, "Metrekare");
     }
 
-    public DaireDurumu Durum { get; set; } = DaireDurumu.Bos;
+    /// <summary>
+    /// Dışarıdan doğrudan değiştirilemez: "Dolu" bilgisi <see cref="DoluluguGuncelle"/> ile sakinlerden,
+    /// "Tadilatta" bilgisi <see cref="TadilatBelirle"/> ile yöneticiden gelir.
+    /// </summary>
+    public DaireDurumu Durum { get; private set; } = DaireDurumu.Bos;
 
     public string DurumAdi => Durum.Aciklama();
     public string Etiket => $"{BlokAdi} - {No}";
+
+    /// <summary>Dairede oturan varsa "Dolu" yapar; son oturan da çıktıysa "Boş"a döndürür, tadilat bilgisine dokunmaz.</summary>
+    /// <param name="sakinler">Dairenin taşınmış olanlar dahil tüm sakinleri.</param>
+    public void DoluluguGuncelle(IEnumerable<Sakin> sakinler)
+    {
+        if (sakinler.Any(s => s.Aktif))
+            Durum = DaireDurumu.Dolu;
+        else if (Durum == DaireDurumu.Dolu)
+            Durum = DaireDurumu.Bos;
+    }
+
+    /// <summary>Oturulmayan daireyi tadilatta veya boş olarak işaretler.</summary>
+    public void TadilatBelirle(bool tadilatta)
+    {
+        if (Durum == DaireDurumu.Dolu)
+            throw new IsKuraliIstisnasi("Dolu bir dairenin durumu elle değiştirilemez.");
+        Durum = tadilatta ? DaireDurumu.Tadilatta : DaireDurumu.Bos;
+    }
+
+    /// <summary>Kayıtlı durum bilgisini veritabanından geri yükler.</summary>
+    internal void DurumYukle(DaireDurumu durum) => Durum = durum;
 
     public override string ToString() => Etiket;
 }

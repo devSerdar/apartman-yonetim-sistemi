@@ -42,8 +42,10 @@ public partial class FrmKullanicilar : FrmTaban
         if (!SeciliyiAl(dgvKullanicilar, out Kullanici? kullanici))
             return;
         using var pencere = new FrmParola(_kullaniciServisi, kullanici, eskiParolaIste: false);
-        if (pencere.ShowDialog(this) == DialogResult.OK)
-            Bilgilendir($"{kullanici.KullaniciAdi} hesabının parolası yenilendi.");
+        if (pencere.ShowDialog(this) != DialogResult.OK)
+            return;
+        Dene(VerileriYukle);
+        Bilgilendir($"{kullanici.KullaniciAdi} hesabının parolası yenilendi.");
     }
 
     private void btnSil_Click(object sender, EventArgs e)

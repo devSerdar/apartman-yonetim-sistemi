@@ -149,7 +149,7 @@
             lblBorcluAciklama.Name = "lblBorcluAciklama";
             lblBorcluAciklama.Size = new Size(560, 66);
             lblBorcluAciklama.TabIndex = 1;
-            lblBorcluAciklama.Text = "Seçilen tarih itibarıyla borcu bulunan daireler, borçlu ay sayısı,\r\naidat ve gecikme bedeli toplamları.";
+            lblBorcluAciklama.Text = "Şu an borcu bulunan daireler, borçlu ay sayısı ve borç toplamları.\r\nGecikme bedeli, seçilen tarihe göre hesaplanır.";
             // 
             // lblTarih
             // 

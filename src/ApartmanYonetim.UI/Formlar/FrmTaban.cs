@@ -39,6 +39,11 @@ public partial class FrmTaban : Form
             islem();
             return true;
         }
+        catch (DogrulamaIstisnasi hata)
+        {
+            // Hatalı alanın adı pencere başlığında gösterilir.
+            Uyar(hata.Message, $"{hata.AlanAdi} alanını kontrol ediniz");
+        }
         catch (ApartmanIstisnasi hata)
         {
             Uyar(hata.Message);
@@ -54,8 +59,8 @@ public partial class FrmTaban : Form
     protected void Bilgilendir(string mesaj)
         => MessageBox.Show(this, mesaj, MesajBasligi, MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-    protected void Uyar(string mesaj)
-        => MessageBox.Show(this, mesaj, MesajBasligi, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    protected void Uyar(string mesaj, string baslik = MesajBasligi)
+        => MessageBox.Show(this, mesaj, baslik, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
     protected bool Onayla(string soru)
         => MessageBox.Show(this, soru, MesajBasligi, MessageBoxButtons.YesNo, MessageBoxIcon.Question,

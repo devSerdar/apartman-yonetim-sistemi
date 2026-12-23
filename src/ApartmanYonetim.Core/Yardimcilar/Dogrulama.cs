@@ -39,6 +39,15 @@ public static class Dogrulama
         return deger;
     }
 
+    /// <summary>Saat bilgisini atar; tarih verilen günler arasında (uçlar dahil) değilse hata verir.</summary>
+    public static DateTime TarihAraligi(DateTime deger, DateTime enErken, DateTime enGec, string alanAdi)
+    {
+        if (deger.Date < enErken || deger.Date > enGec)
+            throw new DogrulamaIstisnasi(alanAdi,
+                $"{alanAdi} {Bicim.Tarih(enErken)} ile {Bicim.Tarih(enGec)} arasında olmalıdır.");
+        return deger.Date;
+    }
+
     /// <summary>Telefonu "0555 123 45 67" biçimine çevirir; 0 ile başlayan 11 hane değilse hata verir.</summary>
     public static string Telefon(string? deger)
     {

@@ -16,16 +16,20 @@ public class DaireRepository : SqliteRepository<Daire>, IDaireRepository
     public List<Daire> BlogaGoreGetir(int blokId)
         => Sorgula("t.BlokId = $blok", new() { ["blok"] = blokId });
 
-    protected override Daire Donustur(SqliteDataReader o) => new()
+    protected override Daire Donustur(SqliteDataReader o)
     {
-        BlokId = o.Sayi("BlokId"),
-        BlokAdi = o.Metin("BlokAdi"),
-        No = o.Sayi("No"),
-        Kat = o.Sayi("Kat"),
-        Tip = o.Metin("Tip"),
-        Metrekare = o.Sayi("Metrekare"),
-        Durum = (DaireDurumu)o.Sayi("Durum")
-    };
+        var daire = new Daire
+        {
+            BlokId = o.Sayi("BlokId"),
+            BlokAdi = o.Metin("BlokAdi"),
+            No = o.Sayi("No"),
+            Kat = o.Sayi("Kat"),
+            Tip = o.Metin("Tip"),
+            Metrekare = o.Sayi("Metrekare")
+        };
+        daire.DurumYukle((DaireDurumu)o.Sayi("Durum"));
+        return daire;
+    }
 
     protected override Dictionary<string, object?> KolonDegerleri(Daire d) => new()
     {

@@ -1,4 +1,5 @@
 ﻿using ApartmanYonetim.Core.Arayuzler;
+using ApartmanYonetim.Core.Istisnalar;
 using ApartmanYonetim.Core.Raporlar;
 using ApartmanYonetim.Core.Varliklar;
 
@@ -29,6 +30,14 @@ public class RaporServisi
         return new GelirGiderRaporu(_ayarlar.Getir(), donem, devreden, ayinHareketleri);
     }
 
+    /// <summary>
+    /// Güncel borçları, gecikme bedeli verilen tarihe göre hesaplanmış olarak listeler. Borçların geçmişteki
+    /// hali saklanmadığı için bugünden önceki bir tarih kabul edilmez.
+    /// </summary>
     public IRapor BorcluListesiOlustur(DateTime tarih)
-        => new BorcluDairelerRaporu(_ayarlar.Getir(), tarih, _aidatServisi.BorcluDaireler(tarih));
+    {
+        if (tarih.Date < DateTime.Today)
+            throw new IsKuraliIstisnasi("Borçlu listesi bugünden önceki bir tarih için hazırlanamaz.");
+        return new BorcluDairelerRaporu(_ayarlar.Getir(), tarih, _aidatServisi.BorcluDaireler(tarih));
+    }
 }

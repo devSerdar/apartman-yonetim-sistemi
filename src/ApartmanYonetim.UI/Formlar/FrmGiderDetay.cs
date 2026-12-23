@@ -16,6 +16,7 @@ public partial class FrmGiderDetay : FrmTaban
         InitializeComponent();
         _giderServisi = giderServisi;
         _gider = gider;
+        dtpTarih.MinDate = Donem.EnErkenTarih;
         Text = gider.YeniMi ? "Yeni Gider" : "Gider Düzenle";
     }
 

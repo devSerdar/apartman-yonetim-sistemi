@@ -14,4 +14,8 @@ public class SakinKullanici : Kullanici
 
     public override bool YetkisiVarMi(Modul modul)
         => modul is Modul.Borclarim or Modul.Duyurular or Modul.Talepler;
+
+    public override bool DuyuruYonetebilir => false;
+    public override bool TalepYanitlayabilir => false;
+    public override int? BagliSakinId => SakinId;
 }
