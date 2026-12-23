@@ -33,11 +33,11 @@
             lblAdres = new DevExpress.XtraEditors.LabelControl();
             txtAdres = new DevExpress.XtraEditors.MemoEdit();
             lblAidat = new DevExpress.XtraEditors.LabelControl();
-            spnAidat = new DevExpress.XtraEditors.SpinEdit();
+            spnAidat = new ApartmanYonetim.UI.Kontroller.ParaKutusu();
             lblGun = new DevExpress.XtraEditors.LabelControl();
             spnGun = new DevExpress.XtraEditors.SpinEdit();
             lblOran = new DevExpress.XtraEditors.LabelControl();
-            spnOran = new DevExpress.XtraEditors.SpinEdit();
+            spnOran = new ApartmanYonetim.UI.Kontroller.ParaKutusu();
             lblNot = new DevExpress.XtraEditors.LabelControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnVazgec = new DevExpress.XtraEditors.SimpleButton();
@@ -137,6 +137,7 @@
             spnOran.EditValue = new decimal(new int[] { 5, 0, 0, 0 });
             spnOran.Location = new Point(296, 188);
             spnOran.Name = "spnOran";
+            spnOran.NoktaOndalik = true;
             spnOran.Properties.Appearance.Options.UseTextOptions = true;
             spnOran.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
             spnOran.Properties.MaxValue = new decimal(new int[] { 5, 0, 0, 0 });
@@ -227,11 +228,11 @@
         private DevExpress.XtraEditors.LabelControl lblAdres;
         private DevExpress.XtraEditors.MemoEdit txtAdres;
         private DevExpress.XtraEditors.LabelControl lblAidat;
-        private DevExpress.XtraEditors.SpinEdit spnAidat;
+        private ApartmanYonetim.UI.Kontroller.ParaKutusu spnAidat;
         private DevExpress.XtraEditors.LabelControl lblGun;
         private DevExpress.XtraEditors.SpinEdit spnGun;
         private DevExpress.XtraEditors.LabelControl lblOran;
-        private DevExpress.XtraEditors.SpinEdit spnOran;
+        private ApartmanYonetim.UI.Kontroller.ParaKutusu spnOran;
         private DevExpress.XtraEditors.LabelControl lblNot;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnVazgec;

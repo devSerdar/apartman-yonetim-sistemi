@@ -176,6 +176,7 @@
             lblSeciliBaslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblSeciliBaslik.Location = new Point(16, 36);
             lblSeciliBaslik.Name = "lblSeciliBaslik";
+            lblSeciliBaslik.UseMnemonic = false;
             lblSeciliBaslik.Size = new Size(452, 52);
             lblSeciliBaslik.TabIndex = 0;
             lblSeciliBaslik.Text = "";

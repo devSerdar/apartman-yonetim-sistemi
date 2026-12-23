@@ -52,6 +52,7 @@
             lblHesap.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblHesap.Location = new Point(20, 15);
             lblHesap.Name = "lblHesap";
+            lblHesap.UseMnemonic = false;
             lblHesap.Size = new Size(322, 20);
             lblHesap.TabIndex = 0;
             lblHesap.Text = "Hesap";

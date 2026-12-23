@@ -43,9 +43,9 @@
             lblSecilen = new DevExpress.XtraEditors.LabelControl();
             lblToplam = new DevExpress.XtraEditors.LabelControl();
             lblTutar = new DevExpress.XtraEditors.LabelControl();
-            spnTutar = new DevExpress.XtraEditors.SpinEdit();
+            spnTutar = new ApartmanYonetim.UI.Kontroller.ParaKutusu();
             lblTarih = new DevExpress.XtraEditors.LabelControl();
-            dteTarih = new DevExpress.XtraEditors.DateEdit();
+            dteTarih = new ApartmanYonetim.UI.Kontroller.TarihKutusu();
             lblYontem = new DevExpress.XtraEditors.LabelControl();
             cmbYontem = new DevExpress.XtraEditors.ComboBoxEdit();
             lblAciklama = new DevExpress.XtraEditors.LabelControl();
@@ -515,9 +515,9 @@
         private DevExpress.XtraEditors.LabelControl lblSecilen;
         private DevExpress.XtraEditors.LabelControl lblToplam;
         private DevExpress.XtraEditors.LabelControl lblTutar;
-        private DevExpress.XtraEditors.SpinEdit spnTutar;
+        private ApartmanYonetim.UI.Kontroller.ParaKutusu spnTutar;
         private DevExpress.XtraEditors.LabelControl lblTarih;
-        private DevExpress.XtraEditors.DateEdit dteTarih;
+        private ApartmanYonetim.UI.Kontroller.TarihKutusu dteTarih;
         private DevExpress.XtraEditors.LabelControl lblYontem;
         private DevExpress.XtraEditors.ComboBoxEdit cmbYontem;
         private DevExpress.XtraEditors.LabelControl lblAciklama;

@@ -46,6 +46,7 @@
             lblAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblAciklama.Location = new Point(16, 60);
             lblAciklama.Name = "lblAciklama";
+            lblAciklama.UseMnemonic = false;
             lblAciklama.Size = new Size(218, 18);
             lblAciklama.TabIndex = 0;
             lblAciklama.Text = "Açıklama";
@@ -61,6 +62,7 @@
             lblDeger.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblDeger.Location = new Point(16, 28);
             lblDeger.Name = "lblDeger";
+            lblDeger.UseMnemonic = false;
             lblDeger.Size = new Size(220, 30);
             lblDeger.TabIndex = 1;
             lblDeger.Text = "0";
@@ -75,6 +77,7 @@
             lblBaslik.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblBaslik.Location = new Point(16, 9);
             lblBaslik.Name = "lblBaslik";
+            lblBaslik.UseMnemonic = false;
             lblBaslik.Size = new Size(218, 18);
             lblBaslik.TabIndex = 2;
             lblBaslik.Text = "Başlık";

@@ -146,6 +146,7 @@
             colTarih.FieldName = "Tarih";
             colTarih.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Tarih", "{0} kayıt") });
             colTarih.Name = "colTarih";
+            colTarih.OptionsFilter.AllowAutoFilter = false;
             colTarih.Visible = true;
             colTarih.VisibleIndex = 0;
             colTarih.Width = 132;

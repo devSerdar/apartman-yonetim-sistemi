@@ -41,11 +41,11 @@
             lblEposta = new DevExpress.XtraEditors.LabelControl();
             txtEposta = new DevExpress.XtraEditors.TextEdit();
             lblGiris = new DevExpress.XtraEditors.LabelControl();
-            dteGiris = new DevExpress.XtraEditors.DateEdit();
+            dteGiris = new ApartmanYonetim.UI.Kontroller.TarihKutusu();
             lblTapuNo = new DevExpress.XtraEditors.LabelControl();
             txtTapuNo = new DevExpress.XtraEditors.TextEdit();
             lblSozlesme = new DevExpress.XtraEditors.LabelControl();
-            dteSozlesme = new DevExpress.XtraEditors.DateEdit();
+            dteSozlesme = new ApartmanYonetim.UI.Kontroller.TarihKutusu();
             lblNot = new DevExpress.XtraEditors.LabelControl();
             btnKaydet = new DevExpress.XtraEditors.SimpleButton();
             btnVazgec = new DevExpress.XtraEditors.SimpleButton();
@@ -330,11 +330,11 @@
         private DevExpress.XtraEditors.LabelControl lblEposta;
         private DevExpress.XtraEditors.TextEdit txtEposta;
         private DevExpress.XtraEditors.LabelControl lblGiris;
-        private DevExpress.XtraEditors.DateEdit dteGiris;
+        private ApartmanYonetim.UI.Kontroller.TarihKutusu dteGiris;
         private DevExpress.XtraEditors.LabelControl lblTapuNo;
         private DevExpress.XtraEditors.TextEdit txtTapuNo;
         private DevExpress.XtraEditors.LabelControl lblSozlesme;
-        private DevExpress.XtraEditors.DateEdit dteSozlesme;
+        private ApartmanYonetim.UI.Kontroller.TarihKutusu dteSozlesme;
         private DevExpress.XtraEditors.LabelControl lblNot;
         private DevExpress.XtraEditors.SimpleButton btnKaydet;
         private DevExpress.XtraEditors.SimpleButton btnVazgec;

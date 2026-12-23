@@ -34,7 +34,8 @@ public partial class FrmDaireler : FrmTaban
     {
         bool tumu = chkTumBloklar.Checked || SeciliBlok is null;
         grdDaireler.DataSource = _daireServisi.DaireleriListele(tumu ? null : SeciliBlok!.Id);
-        grpDaireler.Text = tumu ? "Daireler - Tüm bloklar" : $"Daireler - {SeciliBlok!.Ad}";
+        // Grup başlığında tek "&" kısayol işareti sayıldığı için iki kez yazılır.
+        grpDaireler.Text = tumu ? "Daireler - Tüm bloklar" : $"Daireler - {SeciliBlok!.Ad.Replace("&", "&&")}";
     }
 
     private void gvBloklar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => Dene(DaireleriGoster);

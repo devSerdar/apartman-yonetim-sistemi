@@ -52,6 +52,7 @@
             lblKonu.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblKonu.Location = new Point(20, 17);
             lblKonu.Name = "lblKonu";
+            lblKonu.UseMnemonic = false;
             lblKonu.Size = new Size(442, 24);
             lblKonu.TabIndex = 0;
             lblKonu.Text = "Konu";
@@ -66,6 +67,7 @@
             lblGonderen.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblGonderen.Location = new Point(20, 43);
             lblGonderen.Name = "lblGonderen";
+            lblGonderen.UseMnemonic = false;
             lblGonderen.Size = new Size(442, 20);
             lblGonderen.TabIndex = 1;
             lblGonderen.Text = "Gönderen";

@@ -48,7 +48,7 @@ Son ödeme tarihinden sonraki her gün için `kalan aidat x aylık oran / 30` ka
 | `AccordionControl` | Ana penceredeki, role göre süzülen sol menü |
 | `TextEdit`, `MemoEdit`, `SearchControl` | Metin, çok satırlı metin ve sakin arama alanları |
 | `ComboBoxEdit`, `LookUpEdit` | Sabit seçenekler; veritabanı kayıtlarından (daire, blok, sakin, makbuz) çok kolonlu seçim |
-| `DateEdit`, `SpinEdit`, `CheckEdit` | Tarih, sayı / para ve evet - hayır alanları |
+| `DateEdit`, `SpinEdit`, `CheckEdit` | Tarih, sayı ve evet - hayır alanları. `TarihKutusu` (`DateEdit`) ve `ParaKutusu` (`SpinEdit`) bunlardan türetilir: para alanında nokta yalnızca binlik ayırıcıdır, silme tuşları tarihi yanlış bir güne çevirmez |
 | `SimpleButton`, `LabelControl`, `PanelControl`, `GroupControl`, `TablePanel` | Düğmeler, yazılar ve yerleşim |
 | `XtraMessageBox`, `DXErrorProvider`, `AlertControl` | Mesaj ve onay kutuları, hatalı alanı işaretleme, "Kaydedildi" bildirimi |
 | `SplashScreenManager` | PDF hazırlanırken bekleme animasyonu |

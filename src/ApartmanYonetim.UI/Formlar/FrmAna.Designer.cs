@@ -109,6 +109,7 @@
             lblKullanici.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblKullanici.Location = new Point(594, 10);
             lblKullanici.Name = "lblKullanici";
+            lblKullanici.UseMnemonic = false;
             lblKullanici.Size = new Size(440, 36);
             lblKullanici.TabIndex = 1;
             lblKullanici.Text = "Kullanıcı";
@@ -300,6 +301,7 @@
             lblApartman.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblApartman.Location = new Point(12, 40);
             lblApartman.Name = "lblApartman";
+            lblApartman.UseMnemonic = false;
             lblApartman.Size = new Size(183, 18);
             lblApartman.TabIndex = 1;
             lblApartman.Text = "Apartman";

@@ -118,6 +118,7 @@
             gvKullanicilar.OptionsFind.FindDelay = 300;
             gvKullanicilar.OptionsFind.FindNullPrompt = "Listede ara (kullanıcı adı, ad veya rol)";
             gvKullanicilar.OptionsFind.ShowFindButton = false;
+            gvKullanicilar.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.Exact;
             gvKullanicilar.OptionsView.ShowGroupPanel = false;
             gvKullanicilar.DoubleClick += gvKullanicilar_DoubleClick;
             // 

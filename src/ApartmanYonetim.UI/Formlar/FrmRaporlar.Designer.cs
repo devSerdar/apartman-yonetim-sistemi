@@ -36,7 +36,7 @@
             grpBorclu = new DevExpress.XtraEditors.GroupControl();
             lblBorcluAciklama = new DevExpress.XtraEditors.LabelControl();
             lblTarih = new DevExpress.XtraEditors.LabelControl();
-            dteTarih = new DevExpress.XtraEditors.DateEdit();
+            dteTarih = new ApartmanYonetim.UI.Kontroller.TarihKutusu();
             btnBorclu = new DevExpress.XtraEditors.SimpleButton();
             grpMakbuz = new DevExpress.XtraEditors.GroupControl();
             lblMakbuzAciklama = new DevExpress.XtraEditors.LabelControl();
@@ -289,7 +289,7 @@
         private DevExpress.XtraEditors.GroupControl grpBorclu;
         private DevExpress.XtraEditors.LabelControl lblBorcluAciklama;
         private DevExpress.XtraEditors.LabelControl lblTarih;
-        private DevExpress.XtraEditors.DateEdit dteTarih;
+        private ApartmanYonetim.UI.Kontroller.TarihKutusu dteTarih;
         private DevExpress.XtraEditors.SimpleButton btnBorclu;
         private DevExpress.XtraEditors.GroupControl grpMakbuz;
         private DevExpress.XtraEditors.LabelControl lblMakbuzAciklama;

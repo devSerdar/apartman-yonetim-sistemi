@@ -163,6 +163,7 @@
             gvAidatlar.OptionsFind.FindDelay = 300;
             gvAidatlar.OptionsFind.FindNullPrompt = "Listede ara (daire, sakin, dönem veya durum)";
             gvAidatlar.OptionsFind.ShowFindButton = false;
+            gvAidatlar.OptionsFind.ParserKind = DevExpress.Data.Filtering.FindPanelParserKind.Exact;
             gvAidatlar.OptionsView.ShowFooter = true;
             gvAidatlar.OptionsView.ShowGroupPanel = false;
             gvAidatlar.RowCellStyle += gvAidatlar_RowCellStyle;
@@ -175,7 +176,7 @@
             colDaire.Name = "colDaire";
             colDaire.Visible = true;
             colDaire.VisibleIndex = 0;
-            colDaire.Width = 80;
+            colDaire.Width = 76;
             // 
             // colSakin
             // 
@@ -221,7 +222,7 @@
             colTutar.Name = "colTutar";
             colTutar.Visible = true;
             colTutar.VisibleIndex = 4;
-            colTutar.Width = 104;
+            colTutar.Width = 107;
             // 
             // colOdenen
             // 
@@ -237,7 +238,7 @@
             colOdenen.Name = "colOdenen";
             colOdenen.Visible = true;
             colOdenen.VisibleIndex = 5;
-            colOdenen.Width = 102;
+            colOdenen.Width = 96;
             // 
             // colKalan
             // 
@@ -253,7 +254,7 @@
             colKalan.Name = "colKalan";
             colKalan.Visible = true;
             colKalan.VisibleIndex = 6;
-            colKalan.Width = 98;
+            colKalan.Width = 94;
             // 
             // colGecikme
             // 
@@ -285,7 +286,7 @@
             colToplam.Name = "colToplam";
             colToplam.Visible = true;
             colToplam.VisibleIndex = 8;
-            colToplam.Width = 102;
+            colToplam.Width = 98;
             // 
             // colDurum
             // 
@@ -294,7 +295,7 @@
             colDurum.Name = "colDurum";
             colDurum.Visible = true;
             colDurum.VisibleIndex = 9;
-            colDurum.Width = 152;
+            colDurum.Width = 172;
             // 
             // FrmAidatlar
             // 
