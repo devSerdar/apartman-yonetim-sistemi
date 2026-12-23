@@ -18,6 +18,6 @@ TestResults/
 # Rapor şablonu
 NTP-Rapor Dosyası.docx
 
-# Kurulum çıktıları (setup dosyası GitHub Release olarak paylaşılır)
+# Kurulum çıktıları (kurulum\derle.ps1 ile yeniden üretilir)
 kurulum/publish/
 kurulum/cikti/

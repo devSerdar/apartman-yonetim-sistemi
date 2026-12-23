@@ -53,7 +53,7 @@ Son ödeme tarihinden sonraki her gün için `kalan aidat x aylık oran / 30` ka
 | `XtraMessageBox`, `DXErrorProvider`, `AlertControl` | Mesaj ve onay kutuları, hatalı alanı işaretleme, "Kaydedildi" bildirimi |
 | `SplashScreenManager` | PDF hazırlanırken bekleme animasyonu |
 
-Tema (WXI Compact skin ve vurgu rengi) `Yardimcilar/Tema.cs` içinde tek yerden ayarlanır. DevExpress'in kendi metinleri projedeki `DevExpress_Localization.tr.resx` dosyasından Türkçe okunur. PDF raporları DevExpress ile değil QuestPDF ile üretilir.
+Görünüm (WXI Compact skin ve yazı tipi) `Yardimcilar/Tema.cs` içinde tek yerden ayarlanır; vurgu rengi de bu sınıfta tanımlıdır, ancak aynı renk form tasarım dosyalarında (`*.Designer.cs`) ayrıca yazılıdır. DevExpress'in kendi metinleri projedeki `DevExpress_Localization.tr.resx` dosyasından Türkçe okunur. PDF raporları DevExpress ile değil QuestPDF ile üretilir.
 
 Paket nuget.org'dan iner. Bilgisayarda DevExpress lisans anahtarı yoksa derleme `DX1000` ve `DX1001` deneme sürümü uyarılarını verir ve program açılırken DevExpress'in deneme sürümü penceresi görünebilir.
 
