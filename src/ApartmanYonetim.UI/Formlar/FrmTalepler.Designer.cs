@@ -28,45 +28,49 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            lblDurum = new Label();
-            cmbDurum = new ComboBox();
-            btnYeni = new Button();
-            btnYanitla = new Button();
-            dgvTalepler = new DataGridView();
-            colTarih = new DataGridViewTextBoxColumn();
-            colDaire = new DataGridViewTextBoxColumn();
-            colSakin = new DataGridViewTextBoxColumn();
-            colTur = new DataGridViewTextBoxColumn();
-            colKonu = new DataGridViewTextBoxColumn();
-            colDurum = new DataGridViewTextBoxColumn();
-            tlpDetay = new TableLayoutPanel();
-            pnlAciklama = new Panel();
-            lblAciklama = new Label();
-            rtbAciklama = new RichTextBox();
-            pnlYanit = new Panel();
-            lblYanit = new Label();
-            rtbYanit = new RichTextBox();
-            ((System.ComponentModel.ISupportInitialize)dgvTalepler).BeginInit();
-            tlpDetay.SuspendLayout();
-            pnlAciklama.SuspendLayout();
-            pnlYanit.SuspendLayout();
+            lblDurum = new DevExpress.XtraEditors.LabelControl();
+            cmbDurum = new DevExpress.XtraEditors.ComboBoxEdit();
+            btnYeni = new DevExpress.XtraEditors.SimpleButton();
+            btnYanitla = new DevExpress.XtraEditors.SimpleButton();
+            grdTalepler = new DevExpress.XtraGrid.GridControl();
+            gvTalepler = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colTarih = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDaire = new DevExpress.XtraGrid.Columns.GridColumn();
+            colSakin = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTur = new DevExpress.XtraGrid.Columns.GridColumn();
+            colKonu = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+            tblDetay = new DevExpress.Utils.Layout.TablePanel();
+            grpAciklama = new DevExpress.XtraEditors.GroupControl();
+            mmoAciklama = new DevExpress.XtraEditors.MemoEdit();
+            grpYanit = new DevExpress.XtraEditors.GroupControl();
+            mmoYanit = new DevExpress.XtraEditors.MemoEdit();
+            ((System.ComponentModel.ISupportInitialize)cmbDurum.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdTalepler).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvTalepler).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)tblDetay).BeginInit();
+            tblDetay.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpAciklama).BeginInit();
+            grpAciklama.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)mmoAciklama.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpYanit).BeginInit();
+            grpYanit.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)mmoYanit.Properties).BeginInit();
             SuspendLayout();
             // 
             // lblDurum
             // 
-            lblDurum.AutoSize = true;
-            lblDurum.Location = new Point(18, 16);
+            lblDurum.Location = new Point(20, 17);
             lblDurum.Name = "lblDurum";
             lblDurum.TabIndex = 0;
             lblDurum.Text = "Durum";
             // 
             // cmbDurum
             // 
-            cmbDurum.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbDurum.FormattingEnabled = true;
+            cmbDurum.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbDurum.Location = new Point(20, 38);
             cmbDurum.Name = "cmbDurum";
+            cmbDurum.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             cmbDurum.Size = new Size(160, 25);
             cmbDurum.TabIndex = 1;
             cmbDurum.SelectedIndexChanged += Filtre_Degisti;
@@ -74,230 +78,219 @@
             // btnYeni
             // 
             btnYeni.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnYeni.BackColor = Color.FromArgb(15, 118, 110);
-            btnYeni.FlatAppearance.BorderSize = 0;
-            btnYeni.FlatStyle = FlatStyle.Flat;
-            btnYeni.ForeColor = Color.White;
+            btnYeni.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnYeni.Appearance.ForeColor = Color.White;
+            btnYeni.Appearance.Options.UseBackColor = true;
+            btnYeni.Appearance.Options.UseForeColor = true;
             btnYeni.Location = new Point(904, 34);
             btnYeni.Name = "btnYeni";
             btnYeni.Size = new Size(130, 34);
             btnYeni.TabIndex = 2;
             btnYeni.Text = "Yeni Talep";
-            btnYeni.UseVisualStyleBackColor = false;
             btnYeni.Click += btnYeni_Click;
             // 
             // btnYanitla
             // 
             btnYanitla.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnYanitla.BackColor = Color.FromArgb(15, 118, 110);
-            btnYanitla.FlatAppearance.BorderSize = 0;
-            btnYanitla.FlatStyle = FlatStyle.Flat;
-            btnYanitla.ForeColor = Color.White;
+            btnYanitla.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnYanitla.Appearance.ForeColor = Color.White;
+            btnYanitla.Appearance.Options.UseBackColor = true;
+            btnYanitla.Appearance.Options.UseForeColor = true;
             btnYanitla.Location = new Point(904, 34);
             btnYanitla.Name = "btnYanitla";
             btnYanitla.Size = new Size(130, 34);
             btnYanitla.TabIndex = 3;
             btnYanitla.Text = "Durum ve Yanıt";
-            btnYanitla.UseVisualStyleBackColor = false;
             btnYanitla.Click += btnYanitla_Click;
             // 
-            // dgvTalepler
+            // grdTalepler
             // 
-            dgvTalepler.AllowUserToAddRows = false;
-            dgvTalepler.AllowUserToDeleteRows = false;
-            dgvTalepler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvTalepler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvTalepler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvTalepler.Location = new Point(20, 82);
-            dgvTalepler.MultiSelect = false;
-            dgvTalepler.Name = "dgvTalepler";
-            dgvTalepler.ReadOnly = true;
-            dgvTalepler.RowHeadersVisible = false;
-            dgvTalepler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTalepler.Size = new Size(1014, 316);
-            dgvTalepler.TabIndex = 4;
-            dgvTalepler.Columns.AddRange(new DataGridViewColumn[] { colTarih, colDaire, colSakin, colTur, colKonu, colDurum });
-            dgvTalepler.SelectionChanged += dgvTalepler_SelectionChanged;
-            dgvTalepler.CellFormatting += dgvTalepler_CellFormatting;
+            grdTalepler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvTalepler });
+            grdTalepler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdTalepler.Location = new Point(20, 82);
+            grdTalepler.MainView = gvTalepler;
+            grdTalepler.Name = "grdTalepler";
+            grdTalepler.Size = new Size(1014, 316);
+            grdTalepler.TabIndex = 4;
+            // 
+            // gvTalepler
+            // 
+            gvTalepler.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colTarih, colDaire, colSakin, colTur, colKonu, colDurum });
+            gvTalepler.GridControl = grdTalepler;
+            gvTalepler.Name = "gvTalepler";
+            gvTalepler.OptionsBehavior.Editable = false;
+            gvTalepler.OptionsView.ShowGroupPanel = false;
+            gvTalepler.FocusedRowChanged += gvTalepler_FocusedRowChanged;
+            gvTalepler.RowCellStyle += gvTalepler_RowCellStyle;
             // 
             // colTarih
             // 
-            colTarih.DataPropertyName = "Tarih";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.Format = "dd.MM.yyyy HH:mm";
-            colTarih.DefaultCellStyle = dataGridViewCellStyle1;
-            colTarih.FillWeight = 80F;
-            colTarih.HeaderText = "Tarih";
+            colTarih.Caption = "Tarih";
+            colTarih.DisplayFormat.FormatString = "dd.MM.yyyy HH:mm";
+            colTarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colTarih.FieldName = "Tarih";
             colTarih.Name = "colTarih";
-            colTarih.ReadOnly = true;
+            colTarih.Visible = true;
+            colTarih.VisibleIndex = 0;
+            colTarih.Width = 146;
             // 
             // colDaire
             // 
-            colDaire.DataPropertyName = "DaireEtiketi";
-            colDaire.FillWeight = 70F;
-            colDaire.HeaderText = "Daire";
+            colDaire.Caption = "Daire";
+            colDaire.FieldName = "DaireEtiketi";
             colDaire.Name = "colDaire";
-            colDaire.ReadOnly = true;
+            colDaire.Visible = true;
+            colDaire.VisibleIndex = 1;
+            colDaire.Width = 127;
             // 
             // colSakin
             // 
-            colSakin.DataPropertyName = "SakinAdi";
-            colSakin.FillWeight = 100F;
-            colSakin.HeaderText = "Sakin";
+            colSakin.Caption = "Sakin";
+            colSakin.FieldName = "SakinAdi";
             colSakin.Name = "colSakin";
-            colSakin.ReadOnly = true;
+            colSakin.Visible = true;
+            colSakin.VisibleIndex = 2;
+            colSakin.Width = 182;
             // 
             // colTur
             // 
-            colTur.DataPropertyName = "TurAdi";
-            colTur.FillWeight = 55F;
-            colTur.HeaderText = "Tür";
+            colTur.Caption = "Tür";
+            colTur.FieldName = "TurAdi";
             colTur.Name = "colTur";
-            colTur.ReadOnly = true;
+            colTur.Visible = true;
+            colTur.VisibleIndex = 3;
+            colTur.Width = 100;
             // 
             // colKonu
             // 
-            colKonu.DataPropertyName = "Baslik";
-            colKonu.FillWeight = 190F;
-            colKonu.HeaderText = "Konu";
+            colKonu.Caption = "Konu";
+            colKonu.FieldName = "Baslik";
             colKonu.Name = "colKonu";
-            colKonu.ReadOnly = true;
+            colKonu.Visible = true;
+            colKonu.VisibleIndex = 4;
+            colKonu.Width = 346;
             // 
             // colDurum
             // 
-            colDurum.DataPropertyName = "DurumAdi";
-            colDurum.FillWeight = 62F;
-            colDurum.HeaderText = "Durum";
+            colDurum.Caption = "Durum";
+            colDurum.FieldName = "DurumAdi";
             colDurum.Name = "colDurum";
-            colDurum.ReadOnly = true;
+            colDurum.Visible = true;
+            colDurum.VisibleIndex = 5;
+            colDurum.Width = 113;
             // 
-            // tlpDetay
+            // tblDetay
             // 
-            tlpDetay.Controls.Add(pnlAciklama, 0, 0);
-            tlpDetay.Controls.Add(pnlYanit, 1, 0);
-            tlpDetay.ColumnCount = 2;
-            tlpDetay.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tlpDetay.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tlpDetay.RowCount = 1;
-            tlpDetay.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpDetay.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            tlpDetay.Location = new Point(20, 410);
-            tlpDetay.Name = "tlpDetay";
-            tlpDetay.Size = new Size(1014, 195);
-            tlpDetay.TabIndex = 5;
+            tblDetay.Columns.AddRange(new DevExpress.Utils.Layout.TablePanelColumn[] { new DevExpress.Utils.Layout.TablePanelColumn(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 50F), new DevExpress.Utils.Layout.TablePanelColumn(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 50F) });
+            tblDetay.Controls.Add(grpAciklama);
+            tblDetay.Controls.Add(grpYanit);
+            tblDetay.Rows.AddRange(new DevExpress.Utils.Layout.TablePanelRow[] { new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 100F) });
+            tblDetay.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tblDetay.Location = new Point(20, 410);
+            tblDetay.Name = "tblDetay";
+            tblDetay.Size = new Size(1014, 195);
+            tblDetay.TabIndex = 5;
             // 
-            // pnlAciklama
+            // grpAciklama
             // 
-            pnlAciklama.Controls.Add(lblAciklama);
-            pnlAciklama.Controls.Add(rtbAciklama);
-            pnlAciklama.BackColor = Color.White;
-            pnlAciklama.Dock = DockStyle.Fill;
-            pnlAciklama.Location = new Point(0, 0);
-            pnlAciklama.Margin = new Padding(0, 0, 7, 0);
-            pnlAciklama.Name = "pnlAciklama";
-            pnlAciklama.Size = new Size(500, 195);
-            pnlAciklama.TabIndex = 0;
+            grpAciklama.Controls.Add(mmoAciklama);
+            grpAciklama.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpAciklama.AppearanceCaption.Options.UseFont = true;
+            grpAciklama.Dock = DockStyle.Fill;
+            grpAciklama.Location = new Point(0, 0);
+            grpAciklama.Margin = new Padding(0, 0, 7, 0);
+            grpAciklama.Name = "grpAciklama";
+            grpAciklama.Size = new Size(500, 195);
+            grpAciklama.TabIndex = 0;
+            grpAciklama.Text = "Talep açıklaması";
+            tblDetay.SetColumn(grpAciklama, 0);
+            tblDetay.SetRow(grpAciklama, 0);
             // 
-            // lblAciklama
+            // mmoAciklama
             // 
-            lblAciklama.AutoSize = true;
-            lblAciklama.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblAciklama.ForeColor = Color.FromArgb(31, 41, 55);
-            lblAciklama.Location = new Point(14, 12);
-            lblAciklama.Name = "lblAciklama";
-            lblAciklama.TabIndex = 0;
-            lblAciklama.Text = "Talep açıklaması";
+            mmoAciklama.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            mmoAciklama.Location = new Point(14, 34);
+            mmoAciklama.Name = "mmoAciklama";
+            mmoAciklama.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            mmoAciklama.Properties.ReadOnly = true;
+            mmoAciklama.Size = new Size(472, 148);
+            mmoAciklama.TabIndex = 1;
             // 
-            // rtbAciklama
+            // grpYanit
             // 
-            rtbAciklama.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            rtbAciklama.BackColor = Color.White;
-            rtbAciklama.BorderStyle = BorderStyle.None;
-            rtbAciklama.DetectUrls = false;
-            rtbAciklama.Location = new Point(18, 42);
-            rtbAciklama.Name = "rtbAciklama";
-            rtbAciklama.ReadOnly = true;
-            rtbAciklama.Size = new Size(466, 138);
-            rtbAciklama.TabIndex = 1;
+            grpYanit.Controls.Add(mmoYanit);
+            grpYanit.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpYanit.AppearanceCaption.Options.UseFont = true;
+            grpYanit.Dock = DockStyle.Fill;
+            grpYanit.Location = new Point(0, 0);
+            grpYanit.Margin = new Padding(7, 0, 0, 0);
+            grpYanit.Name = "grpYanit";
+            grpYanit.Size = new Size(500, 195);
+            grpYanit.TabIndex = 1;
+            grpYanit.Text = "Yönetici yanıtı";
+            tblDetay.SetColumn(grpYanit, 1);
+            tblDetay.SetRow(grpYanit, 0);
             // 
-            // pnlYanit
+            // mmoYanit
             // 
-            pnlYanit.Controls.Add(lblYanit);
-            pnlYanit.Controls.Add(rtbYanit);
-            pnlYanit.BackColor = Color.White;
-            pnlYanit.Dock = DockStyle.Fill;
-            pnlYanit.Location = new Point(0, 0);
-            pnlYanit.Margin = new Padding(7, 0, 0, 0);
-            pnlYanit.Name = "pnlYanit";
-            pnlYanit.Size = new Size(500, 195);
-            pnlYanit.TabIndex = 1;
-            // 
-            // lblYanit
-            // 
-            lblYanit.AutoSize = true;
-            lblYanit.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblYanit.ForeColor = Color.FromArgb(31, 41, 55);
-            lblYanit.Location = new Point(14, 12);
-            lblYanit.Name = "lblYanit";
-            lblYanit.TabIndex = 0;
-            lblYanit.Text = "Yönetici yanıtı";
-            // 
-            // rtbYanit
-            // 
-            rtbYanit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            rtbYanit.BackColor = Color.White;
-            rtbYanit.BorderStyle = BorderStyle.None;
-            rtbYanit.DetectUrls = false;
-            rtbYanit.Location = new Point(18, 42);
-            rtbYanit.Name = "rtbYanit";
-            rtbYanit.ReadOnly = true;
-            rtbYanit.Size = new Size(466, 138);
-            rtbYanit.TabIndex = 1;
+            mmoYanit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            mmoYanit.Location = new Point(14, 34);
+            mmoYanit.Name = "mmoYanit";
+            mmoYanit.Properties.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            mmoYanit.Properties.ReadOnly = true;
+            mmoYanit.Size = new Size(472, 148);
+            mmoYanit.TabIndex = 1;
             // 
             // FrmTalepler
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
             Controls.Add(lblDurum);
             Controls.Add(cmbDurum);
             Controls.Add(btnYeni);
             Controls.Add(btnYanitla);
-            Controls.Add(dgvTalepler);
-            Controls.Add(tlpDetay);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(grdTalepler);
+            Controls.Add(tblDetay);
             Name = "FrmTalepler";
             Text = "Talepler";
-            ((System.ComponentModel.ISupportInitialize)dgvTalepler).EndInit();
-            tlpDetay.ResumeLayout(false);
-            pnlAciklama.ResumeLayout(false);
-            pnlAciklama.PerformLayout();
-            pnlYanit.ResumeLayout(false);
-            pnlYanit.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)cmbDurum.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdTalepler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvTalepler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)tblDetay).EndInit();
+            tblDetay.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpAciklama).EndInit();
+            grpAciklama.ResumeLayout(false);
+            grpAciklama.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)mmoAciklama.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpYanit).EndInit();
+            grpYanit.ResumeLayout(false);
+            grpYanit.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)mmoYanit.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label lblDurum;
-        private ComboBox cmbDurum;
-        private Button btnYeni;
-        private Button btnYanitla;
-        private DataGridView dgvTalepler;
-        private TableLayoutPanel tlpDetay;
-        private Panel pnlAciklama;
-        private Label lblAciklama;
-        private RichTextBox rtbAciklama;
-        private Panel pnlYanit;
-        private Label lblYanit;
-        private RichTextBox rtbYanit;
-        private DataGridViewTextBoxColumn colTarih;
-        private DataGridViewTextBoxColumn colDaire;
-        private DataGridViewTextBoxColumn colSakin;
-        private DataGridViewTextBoxColumn colTur;
-        private DataGridViewTextBoxColumn colKonu;
-        private DataGridViewTextBoxColumn colDurum;
+        private DevExpress.XtraEditors.LabelControl lblDurum;
+        private DevExpress.XtraEditors.ComboBoxEdit cmbDurum;
+        private DevExpress.XtraEditors.SimpleButton btnYeni;
+        private DevExpress.XtraEditors.SimpleButton btnYanitla;
+        private DevExpress.XtraGrid.GridControl grdTalepler;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvTalepler;
+        private DevExpress.XtraGrid.Columns.GridColumn colTarih;
+        private DevExpress.XtraGrid.Columns.GridColumn colDaire;
+        private DevExpress.XtraGrid.Columns.GridColumn colSakin;
+        private DevExpress.XtraGrid.Columns.GridColumn colTur;
+        private DevExpress.XtraGrid.Columns.GridColumn colKonu;
+        private DevExpress.XtraGrid.Columns.GridColumn colDurum;
+        private DevExpress.Utils.Layout.TablePanel tblDetay;
+        private DevExpress.XtraEditors.GroupControl grpAciklama;
+        private DevExpress.XtraEditors.MemoEdit mmoAciklama;
+        private DevExpress.XtraEditors.GroupControl grpYanit;
+        private DevExpress.XtraEditors.MemoEdit mmoYanit;
     }
 }

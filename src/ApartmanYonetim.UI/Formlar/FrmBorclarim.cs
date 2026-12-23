@@ -2,6 +2,7 @@
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -21,8 +22,8 @@ public partial class FrmBorclarim : FrmTaban
         _tahsilatServisi = tahsilatServisi;
         _raporServisi = raporServisi;
         _sakinId = kullanici.SakinId;
-        Tema.TabloyuHazirla(dgvAidatlar);
-        Tema.TabloyuHazirla(dgvOdemeler);
+        Tema.TabloyuHazirla(gvAidatlar);
+        Tema.TabloyuHazirla(gvOdemeler);
     }
 
     protected override void VerileriYukle()
@@ -40,21 +41,21 @@ public partial class FrmBorclarim : FrmTaban
         else
             krtSonOdeme.Goster("-", "Henüz ödeme yok");
 
-        dgvAidatlar.DataSource = chkSadeceBorc.Checked ? borclar : aidatlar;
-        dgvOdemeler.DataSource = odemeler;
+        grdAidatlar.DataSource = chkSadeceBorc.Checked ? borclar : aidatlar;
+        grdOdemeler.DataSource = odemeler;
     }
 
     private void chkSadeceBorc_CheckedChanged(object sender, EventArgs e) => Dene(VerileriYukle);
 
-    private void dgvAidatlar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+    private void gvAidatlar_RowCellStyle(object sender, RowCellStyleEventArgs e)
     {
-        if (e.ColumnIndex == colDurum.Index && dgvAidatlar.Rows[e.RowIndex].DataBoundItem is BorcSatiri satir)
-            e.CellStyle!.ForeColor = e.CellStyle.SelectionForeColor = FrmAidatlar.DurumRengi(satir);
+        if (e.Column == colDurum && gvAidatlar.GetRow(e.RowHandle) is BorcSatiri satir)
+            e.Appearance.ForeColor = FrmAidatlar.DurumRengi(satir);
     }
 
     private void btnMakbuzPdf_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvOdemeler, out Odeme? odeme))
+        if (SeciliyiAl(gvOdemeler, out Odeme? odeme))
             Dene(() => PdfKaydedici.KaydetVeAc(this, _raporServisi.MakbuzOlustur(odeme)));
     }
 }

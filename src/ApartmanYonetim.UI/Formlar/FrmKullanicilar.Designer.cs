@@ -28,24 +28,26 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblBilgi = new Label();
-            btnYeni = new Button();
-            btnDuzenle = new Button();
-            btnParola = new Button();
-            btnSil = new Button();
-            dgvKullanicilar = new DataGridView();
-            colKullaniciAdi = new DataGridViewTextBoxColumn();
-            colRol = new DataGridViewTextBoxColumn();
-            colGorunenAd = new DataGridViewTextBoxColumn();
-            colDurum = new DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)dgvKullanicilar).BeginInit();
+            lblBilgi = new DevExpress.XtraEditors.LabelControl();
+            btnYeni = new DevExpress.XtraEditors.SimpleButton();
+            btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
+            btnParola = new DevExpress.XtraEditors.SimpleButton();
+            btnSil = new DevExpress.XtraEditors.SimpleButton();
+            grdKullanicilar = new DevExpress.XtraGrid.GridControl();
+            gvKullanicilar = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colKullaniciAdi = new DevExpress.XtraGrid.Columns.GridColumn();
+            colRol = new DevExpress.XtraGrid.Columns.GridColumn();
+            colGorunenAd = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+            ((System.ComponentModel.ISupportInitialize)grdKullanicilar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvKullanicilar).BeginInit();
             SuspendLayout();
             // 
             // lblBilgi
             // 
-            lblBilgi.AutoSize = true;
-            lblBilgi.ForeColor = Color.FromArgb(91, 103, 115);
-            lblBilgi.Location = new Point(18, 42);
+            lblBilgi.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblBilgi.Appearance.Options.UseForeColor = true;
+            lblBilgi.Location = new Point(20, 43);
             lblBilgi.Name = "lblBilgi";
             lblBilgi.TabIndex = 0;
             lblBilgi.Text = "Programa giriş yapabilen hesaplar. Sakin hesapları yalnızca kendi bilgilerini görür.";
@@ -53,144 +55,141 @@
             // btnYeni
             // 
             btnYeni.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnYeni.BackColor = Color.FromArgb(15, 118, 110);
-            btnYeni.FlatAppearance.BorderSize = 0;
-            btnYeni.FlatStyle = FlatStyle.Flat;
-            btnYeni.ForeColor = Color.White;
+            btnYeni.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnYeni.Appearance.ForeColor = Color.White;
+            btnYeni.Appearance.Options.UseBackColor = true;
+            btnYeni.Appearance.Options.UseForeColor = true;
             btnYeni.Location = new Point(610, 34);
             btnYeni.Name = "btnYeni";
             btnYeni.Size = new Size(110, 34);
             btnYeni.TabIndex = 1;
             btnYeni.Text = "Yeni Hesap";
-            btnYeni.UseVisualStyleBackColor = false;
             btnYeni.Click += btnYeni_Click;
             // 
             // btnDuzenle
             // 
             btnDuzenle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDuzenle.BackColor = Color.White;
-            btnDuzenle.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnDuzenle.FlatStyle = FlatStyle.Flat;
-            btnDuzenle.ForeColor = Color.FromArgb(31, 41, 55);
             btnDuzenle.Location = new Point(728, 34);
             btnDuzenle.Name = "btnDuzenle";
             btnDuzenle.Size = new Size(90, 34);
             btnDuzenle.TabIndex = 2;
             btnDuzenle.Text = "Düzenle";
-            btnDuzenle.UseVisualStyleBackColor = false;
             btnDuzenle.Click += btnDuzenle_Click;
             // 
             // btnParola
             // 
             btnParola.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnParola.BackColor = Color.White;
-            btnParola.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnParola.FlatStyle = FlatStyle.Flat;
-            btnParola.ForeColor = Color.FromArgb(31, 41, 55);
             btnParola.Location = new Point(826, 34);
             btnParola.Name = "btnParola";
             btnParola.Size = new Size(120, 34);
             btnParola.TabIndex = 3;
             btnParola.Text = "Parola Sıfırla";
-            btnParola.UseVisualStyleBackColor = false;
             btnParola.Click += btnParola_Click;
             // 
             // btnSil
             // 
             btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSil.BackColor = Color.White;
-            btnSil.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnSil.FlatStyle = FlatStyle.Flat;
-            btnSil.ForeColor = Color.FromArgb(180, 35, 24);
+            btnSil.Appearance.ForeColor = Color.FromArgb(180, 35, 24);
+            btnSil.Appearance.Options.UseForeColor = true;
             btnSil.Location = new Point(954, 34);
             btnSil.Name = "btnSil";
             btnSil.Size = new Size(80, 34);
             btnSil.TabIndex = 4;
             btnSil.Text = "Sil";
-            btnSil.UseVisualStyleBackColor = false;
             btnSil.Click += btnSil_Click;
             // 
-            // dgvKullanicilar
+            // grdKullanicilar
             // 
-            dgvKullanicilar.AllowUserToAddRows = false;
-            dgvKullanicilar.AllowUserToDeleteRows = false;
-            dgvKullanicilar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvKullanicilar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvKullanicilar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvKullanicilar.Location = new Point(20, 82);
-            dgvKullanicilar.MultiSelect = false;
-            dgvKullanicilar.Name = "dgvKullanicilar";
-            dgvKullanicilar.ReadOnly = true;
-            dgvKullanicilar.RowHeadersVisible = false;
-            dgvKullanicilar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvKullanicilar.Size = new Size(1014, 523);
-            dgvKullanicilar.TabIndex = 5;
-            dgvKullanicilar.Columns.AddRange(new DataGridViewColumn[] { colKullaniciAdi, colRol, colGorunenAd, colDurum });
-            dgvKullanicilar.CellDoubleClick += dgvKullanicilar_CellDoubleClick;
+            grdKullanicilar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvKullanicilar });
+            grdKullanicilar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdKullanicilar.Location = new Point(20, 82);
+            grdKullanicilar.MainView = gvKullanicilar;
+            grdKullanicilar.Name = "grdKullanicilar";
+            grdKullanicilar.Size = new Size(1014, 523);
+            grdKullanicilar.TabIndex = 5;
+            // 
+            // gvKullanicilar
+            // 
+            gvKullanicilar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colKullaniciAdi, colRol, colGorunenAd, colDurum });
+            gvKullanicilar.GridControl = grdKullanicilar;
+            gvKullanicilar.Name = "gvKullanicilar";
+            gvKullanicilar.OptionsBehavior.Editable = false;
+            gvKullanicilar.OptionsFind.AlwaysVisible = true;
+            gvKullanicilar.OptionsFind.FindDelay = 300;
+            gvKullanicilar.OptionsFind.FindNullPrompt = "Listede ara (kullanıcı adı, ad veya rol)";
+            gvKullanicilar.OptionsFind.ShowFindButton = false;
+            gvKullanicilar.OptionsView.ShowGroupPanel = false;
+            gvKullanicilar.DoubleClick += gvKullanicilar_DoubleClick;
             // 
             // colKullaniciAdi
             // 
-            colKullaniciAdi.DataPropertyName = "KullaniciAdi";
-            colKullaniciAdi.FillWeight = 100F;
-            colKullaniciAdi.HeaderText = "Kullanıcı adı";
+            colKullaniciAdi.Caption = "Kullanıcı adı";
+            colKullaniciAdi.FieldName = "KullaniciAdi";
             colKullaniciAdi.Name = "colKullaniciAdi";
-            colKullaniciAdi.ReadOnly = true;
+            colKullaniciAdi.Visible = true;
+            colKullaniciAdi.VisibleIndex = 0;
+            colKullaniciAdi.Width = 274;
             // 
             // colRol
             // 
-            colRol.DataPropertyName = "RolAdi";
-            colRol.FillWeight = 70F;
-            colRol.HeaderText = "Rol";
+            colRol.Caption = "Rol";
+            colRol.FieldName = "RolAdi";
             colRol.Name = "colRol";
-            colRol.ReadOnly = true;
+            colRol.Visible = true;
+            colRol.VisibleIndex = 1;
+            colRol.Width = 192;
             // 
             // colGorunenAd
             // 
-            colGorunenAd.DataPropertyName = "GorunenAd";
-            colGorunenAd.FillWeight = 140F;
-            colGorunenAd.HeaderText = "Ad";
+            colGorunenAd.Caption = "Ad";
+            colGorunenAd.FieldName = "GorunenAd";
             colGorunenAd.Name = "colGorunenAd";
-            colGorunenAd.ReadOnly = true;
+            colGorunenAd.Visible = true;
+            colGorunenAd.VisibleIndex = 2;
+            colGorunenAd.Width = 384;
             // 
             // colDurum
             // 
-            colDurum.DataPropertyName = "DurumAdi";
-            colDurum.FillWeight = 60F;
-            colDurum.HeaderText = "Durum";
+            colDurum.Caption = "Durum";
+            colDurum.FieldName = "DurumAdi";
             colDurum.Name = "colDurum";
-            colDurum.ReadOnly = true;
+            colDurum.Visible = true;
+            colDurum.VisibleIndex = 3;
+            colDurum.Width = 164;
             // 
             // FrmKullanicilar
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
             Controls.Add(lblBilgi);
             Controls.Add(btnYeni);
             Controls.Add(btnDuzenle);
             Controls.Add(btnParola);
             Controls.Add(btnSil);
-            Controls.Add(dgvKullanicilar);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(grdKullanicilar);
             Name = "FrmKullanicilar";
             Text = "Kullanıcılar";
-            ((System.ComponentModel.ISupportInitialize)dgvKullanicilar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdKullanicilar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvKullanicilar).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label lblBilgi;
-        private Button btnYeni;
-        private Button btnDuzenle;
-        private Button btnParola;
-        private Button btnSil;
-        private DataGridView dgvKullanicilar;
-        private DataGridViewTextBoxColumn colKullaniciAdi;
-        private DataGridViewTextBoxColumn colRol;
-        private DataGridViewTextBoxColumn colGorunenAd;
-        private DataGridViewTextBoxColumn colDurum;
+        private DevExpress.XtraEditors.LabelControl lblBilgi;
+        private DevExpress.XtraEditors.SimpleButton btnYeni;
+        private DevExpress.XtraEditors.SimpleButton btnDuzenle;
+        private DevExpress.XtraEditors.SimpleButton btnParola;
+        private DevExpress.XtraEditors.SimpleButton btnSil;
+        private DevExpress.XtraGrid.GridControl grdKullanicilar;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvKullanicilar;
+        private DevExpress.XtraGrid.Columns.GridColumn colKullaniciAdi;
+        private DevExpress.XtraGrid.Columns.GridColumn colRol;
+        private DevExpress.XtraGrid.Columns.GridColumn colGorunenAd;
+        private DevExpress.XtraGrid.Columns.GridColumn colDurum;
     }
 }

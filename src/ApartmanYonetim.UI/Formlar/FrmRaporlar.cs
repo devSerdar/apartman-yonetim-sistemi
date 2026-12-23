@@ -24,7 +24,8 @@ public partial class FrmRaporlar : FrmTaban
         _aidatServisi = aidatServisi;
         _giderServisi = giderServisi;
         _tahsilatServisi = tahsilatServisi;
-        dtpTarih.MinDate = DateTime.Today;
+        dteTarih.Properties.MinValue = DateTime.Today;
+        dteTarih.DateTime = DateTime.Today;
     }
 
     protected override void VerileriYukle()
@@ -38,13 +39,9 @@ public partial class FrmRaporlar : FrmTaban
             .Select(d => new Secenek<Donem>(d, d.ToString())));
         cmbDonem.DegeriSec(Donem.TarihtenOlustur(DateTime.Today));
 
-        cmbMakbuz.Items.Clear();
-        cmbMakbuz.Items.AddRange(_tahsilatServisi.SonOdemeler(MakbuzSayisi)
-            .Select(o => new Secenek<Odeme>(o, $"{o.MakbuzNo}  {o.DaireEtiketi}, {o.SakinAdi}  {Bicim.Para(o.Tutar)}"))
-            .ToArray());
-        if (cmbMakbuz.Items.Count > 0)
-            cmbMakbuz.SelectedIndex = 0;
-        btnMakbuz.Enabled = cmbMakbuz.Items.Count > 0;
+        List<Odeme> makbuzlar = _tahsilatServisi.SonOdemeler(MakbuzSayisi);
+        lueMakbuz.Doldur(makbuzlar);
+        btnMakbuz.Enabled = makbuzlar.Count > 0;
     }
 
     /// <summary>Hangi rapor olduğuna bakmadan, IRapor arayüzü üzerinden kaydeder.</summary>
@@ -57,11 +54,11 @@ public partial class FrmRaporlar : FrmTaban
     }
 
     private void btnBorclu_Click(object sender, EventArgs e)
-        => Kaydet(() => _raporServisi.BorcluListesiOlustur(dtpTarih.Value.Date));
+        => Kaydet(() => _raporServisi.BorcluListesiOlustur(dteTarih.DateTime.Date));
 
     private void btnMakbuz_Click(object sender, EventArgs e)
     {
-        if (cmbMakbuz.SelectedItem is Secenek<Odeme> secenek)
-            Kaydet(() => _raporServisi.MakbuzOlustur(secenek.Deger));
+        if (lueMakbuz.GetSelectedDataRow() is Odeme odeme)
+            Kaydet(() => _raporServisi.MakbuzOlustur(odeme));
     }
 }

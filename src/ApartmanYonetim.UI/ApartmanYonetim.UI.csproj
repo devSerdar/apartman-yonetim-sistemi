@@ -11,10 +11,16 @@
     <AssemblyTitle>Apartman Yönetim Sistemi</AssemblyTitle>
     <Product>Apartman Yönetim Sistemi</Product>
     <Version>1.0.0</Version>
+    <!-- Yalnızca Türkçe kaynak klasörü kopyalanır (DevExpress metinleri bu klasörden okunur). -->
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="apartman.ico" LogicalName="ApartmanYonetim.UI.Yardimcilar.apartman.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Grid" Version="26.2.3" />
   </ItemGroup>
 
   <ItemGroup>

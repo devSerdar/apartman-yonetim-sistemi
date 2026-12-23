@@ -16,7 +16,7 @@ public partial class FrmSakinler : FrmTaban
         InitializeComponent();
         _sakinServisi = sakinServisi;
         _daireServisi = daireServisi;
-        Tema.TabloyuHazirla(dgvSakinler);
+        Tema.TabloyuHazirla(gvSakinler);
         cmbTip.Doldur(EnumYardimcisi.Secenekler<SakinTipi>(), "Tümü");
         cmbDurum.Doldur([new Secenek<bool>(true, "Aktif"), new Secenek<bool>(false, "Taşındı")], "Tümü");
         cmbDurum.DegeriSec(true);
@@ -24,9 +24,7 @@ public partial class FrmSakinler : FrmTaban
 
     protected override void VerileriYukle()
     {
-        List<Sakin> sakinler = _sakinServisi.Ara(txtAra.Text, cmbTip.SeciliDeger<SakinTipi>(), cmbDurum.SeciliDeger<bool>());
-        dgvSakinler.DataSource = sakinler;
-        lblOzet.Text = $"{sakinler.Count} kayıt";
+        grdSakinler.DataSource = _sakinServisi.Ara(txtAra.Text, cmbTip.SeciliDeger<SakinTipi>(), cmbDurum.SeciliDeger<bool>());
     }
 
     private void Filtre_Degisti(object sender, EventArgs e)
@@ -41,19 +39,19 @@ public partial class FrmSakinler : FrmTaban
 
     private void btnDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvSakinler, out Sakin? sakin))
+        if (SeciliyiAl(gvSakinler, out Sakin? sakin))
             PencereAc(new FrmSakinDetay(_sakinServisi, _daireServisi, sakin));
     }
 
-    private void dgvSakinler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+    private void gvSakinler_DoubleClick(object sender, EventArgs e)
     {
-        if (e.RowIndex >= 0)
+        if (SatiraTiklandi(sender, e))
             btnDuzenle_Click(sender, e);
     }
 
     private void btnTasindi_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvSakinler, out Sakin? sakin)
+        if (SeciliyiAl(gvSakinler, out Sakin? sakin)
             && Onayla($"{sakin.AdSoyad} bugünün tarihiyle taşındı olarak işaretlensin mi?\n\nBorç ve ödeme geçmişi korunur.")
             && Dene(() => _sakinServisi.TasindiYap(sakin.Id, DateTime.Today)))
             Dene(VerileriYukle);
@@ -61,7 +59,7 @@ public partial class FrmSakinler : FrmTaban
 
     private void btnGeriAl_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvSakinler, out Sakin? sakin)
+        if (SeciliyiAl(gvSakinler, out Sakin? sakin)
             && Onayla($"{sakin.AdSoyad} yeniden {sakin.DaireEtiketi} dairesinde oturuyor olarak işaretlensin mi?")
             && Dene(() => _sakinServisi.TasindiGeriAl(sakin.Id)))
             Dene(VerileriYukle);
@@ -69,7 +67,7 @@ public partial class FrmSakinler : FrmTaban
 
     private void btnSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvSakinler, out Sakin? sakin) && Onayla($"{sakin.AdSoyad} kaydı silinsin mi?")
+        if (SeciliyiAl(gvSakinler, out Sakin? sakin) && Onayla($"{sakin.AdSoyad} kaydı silinsin mi?")
             && Dene(() => _sakinServisi.Sil(sakin.Id)))
             Dene(VerileriYukle);
     }

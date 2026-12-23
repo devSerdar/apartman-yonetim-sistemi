@@ -1,9 +1,10 @@
 ﻿using System.ComponentModel;
+using DevExpress.XtraEditors;
 
 namespace ApartmanYonetim.UI.Kontroller;
 
 /// <summary>Başlık, büyük bir değer ve kısa açıklama gösteren gösterge kartı.</summary>
-public partial class BilgiKarti : UserControl
+public partial class BilgiKarti : XtraUserControl
 {
     public BilgiKarti()
     {

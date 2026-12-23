@@ -28,25 +28,31 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlSol = new Panel();
-            lblUygulama = new Label();
-            lblTanitim = new Label();
-            lblHosgeldiniz = new Label();
-            lblBilgi = new Label();
-            lblKullaniciAdi = new Label();
-            txtKullaniciAdi = new TextBox();
-            lblParola = new Label();
-            txtParola = new TextBox();
-            chkGoster = new CheckBox();
-            btnGiris = new Button();
+            pnlSol = new DevExpress.XtraEditors.PanelControl();
+            lblUygulama = new DevExpress.XtraEditors.LabelControl();
+            lblTanitim = new DevExpress.XtraEditors.LabelControl();
+            lblHosgeldiniz = new DevExpress.XtraEditors.LabelControl();
+            lblBilgi = new DevExpress.XtraEditors.LabelControl();
+            lblKullaniciAdi = new DevExpress.XtraEditors.LabelControl();
+            txtKullaniciAdi = new DevExpress.XtraEditors.TextEdit();
+            lblParola = new DevExpress.XtraEditors.LabelControl();
+            txtParola = new DevExpress.XtraEditors.TextEdit();
+            chkGoster = new DevExpress.XtraEditors.CheckEdit();
+            btnGiris = new DevExpress.XtraEditors.SimpleButton();
+            ((System.ComponentModel.ISupportInitialize)pnlSol).BeginInit();
             pnlSol.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)txtKullaniciAdi.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtParola.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)chkGoster.Properties).BeginInit();
             SuspendLayout();
             // 
             // pnlSol
             // 
             pnlSol.Controls.Add(lblUygulama);
             pnlSol.Controls.Add(lblTanitim);
-            pnlSol.BackColor = Color.FromArgb(15, 118, 110);
+            pnlSol.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            pnlSol.Appearance.Options.UseBackColor = true;
+            pnlSol.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlSol.Dock = DockStyle.Left;
             pnlSol.Location = new Point(0, 0);
             pnlSol.Name = "pnlSol";
@@ -55,9 +61,15 @@
             // 
             // lblUygulama
             // 
-            lblUygulama.Font = new Font("Segoe UI Semibold", 20.25F);
-            lblUygulama.ForeColor = Color.White;
-            lblUygulama.Location = new Point(32, 140);
+            lblUygulama.Appearance.Font = new Font("Segoe UI Semibold", 20.25F);
+            lblUygulama.Appearance.ForeColor = Color.White;
+            lblUygulama.Appearance.Options.UseFont = true;
+            lblUygulama.Appearance.Options.UseForeColor = true;
+            lblUygulama.Appearance.Options.UseTextOptions = true;
+            lblUygulama.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            lblUygulama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblUygulama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblUygulama.Location = new Point(36, 141);
             lblUygulama.Name = "lblUygulama";
             lblUygulama.Size = new Size(270, 84);
             lblUygulama.TabIndex = 0;
@@ -65,9 +77,13 @@
             // 
             // lblTanitim
             // 
-            lblTanitim.Font = new Font("Segoe UI", 9.75F);
-            lblTanitim.ForeColor = Color.FromArgb(209, 233, 230);
-            lblTanitim.Location = new Point(35, 234);
+            lblTanitim.Appearance.ForeColor = Color.FromArgb(209, 233, 230);
+            lblTanitim.Appearance.Options.UseForeColor = true;
+            lblTanitim.Appearance.Options.UseTextOptions = true;
+            lblTanitim.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            lblTanitim.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblTanitim.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblTanitim.Location = new Point(37, 235);
             lblTanitim.Name = "lblTanitim";
             lblTanitim.Size = new Size(270, 44);
             lblTanitim.TabIndex = 1;
@@ -75,27 +91,27 @@
             // 
             // lblHosgeldiniz
             // 
-            lblHosgeldiniz.AutoSize = true;
-            lblHosgeldiniz.Font = new Font("Segoe UI Semibold", 18F);
-            lblHosgeldiniz.ForeColor = Color.FromArgb(31, 41, 55);
-            lblHosgeldiniz.Location = new Point(380, 72);
+            lblHosgeldiniz.Appearance.Font = new Font("Segoe UI Semibold", 18F);
+            lblHosgeldiniz.Appearance.ForeColor = Color.FromArgb(31, 41, 55);
+            lblHosgeldiniz.Appearance.Options.UseFont = true;
+            lblHosgeldiniz.Appearance.Options.UseForeColor = true;
+            lblHosgeldiniz.Location = new Point(384, 73);
             lblHosgeldiniz.Name = "lblHosgeldiniz";
             lblHosgeldiniz.TabIndex = 1;
             lblHosgeldiniz.Text = "Hoş geldiniz";
             // 
             // lblBilgi
             // 
-            lblBilgi.AutoSize = true;
-            lblBilgi.ForeColor = Color.FromArgb(91, 103, 115);
-            lblBilgi.Location = new Point(383, 110);
+            lblBilgi.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblBilgi.Appearance.Options.UseForeColor = true;
+            lblBilgi.Location = new Point(385, 111);
             lblBilgi.Name = "lblBilgi";
             lblBilgi.TabIndex = 2;
             lblBilgi.Text = "Devam etmek için giriş yapınız.";
             // 
             // lblKullaniciAdi
             // 
-            lblKullaniciAdi.AutoSize = true;
-            lblKullaniciAdi.Location = new Point(382, 154);
+            lblKullaniciAdi.Location = new Point(384, 155);
             lblKullaniciAdi.Name = "lblKullaniciAdi";
             lblKullaniciAdi.TabIndex = 3;
             lblKullaniciAdi.Text = "Kullanıcı adı";
@@ -103,15 +119,14 @@
             // txtKullaniciAdi
             // 
             txtKullaniciAdi.Location = new Point(384, 176);
-            txtKullaniciAdi.MaxLength = 30;
             txtKullaniciAdi.Name = "txtKullaniciAdi";
+            txtKullaniciAdi.Properties.MaxLength = 30;
             txtKullaniciAdi.Size = new Size(316, 25);
             txtKullaniciAdi.TabIndex = 4;
             // 
             // lblParola
             // 
-            lblParola.AutoSize = true;
-            lblParola.Location = new Point(382, 214);
+            lblParola.Location = new Point(384, 215);
             lblParola.Name = "lblParola";
             lblParola.TabIndex = 5;
             lblParola.Text = "Parola";
@@ -119,34 +134,32 @@
             // txtParola
             // 
             txtParola.Location = new Point(384, 236);
-            txtParola.MaxLength = 100;
             txtParola.Name = "txtParola";
+            txtParola.Properties.MaxLength = 100;
+            txtParola.Properties.UseSystemPasswordChar = true;
             txtParola.Size = new Size(316, 25);
             txtParola.TabIndex = 6;
-            txtParola.UseSystemPasswordChar = true;
             // 
             // chkGoster
             // 
-            chkGoster.AutoSize = true;
             chkGoster.Location = new Point(384, 270);
             chkGoster.Name = "chkGoster";
+            chkGoster.Properties.Caption = "Parolayı göster";
+            chkGoster.Size = new Size(230, 25);
             chkGoster.TabIndex = 7;
-            chkGoster.Text = "Parolayı göster";
-            chkGoster.UseVisualStyleBackColor = true;
             chkGoster.CheckedChanged += chkGoster_CheckedChanged;
             // 
             // btnGiris
             // 
-            btnGiris.BackColor = Color.FromArgb(15, 118, 110);
-            btnGiris.FlatAppearance.BorderSize = 0;
-            btnGiris.FlatStyle = FlatStyle.Flat;
-            btnGiris.ForeColor = Color.White;
+            btnGiris.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnGiris.Appearance.ForeColor = Color.White;
+            btnGiris.Appearance.Options.UseBackColor = true;
+            btnGiris.Appearance.Options.UseForeColor = true;
             btnGiris.Location = new Point(384, 312);
             btnGiris.Name = "btnGiris";
             btnGiris.Size = new Size(316, 40);
             btnGiris.TabIndex = 8;
             btnGiris.Text = "Giriş Yap";
-            btnGiris.UseVisualStyleBackColor = false;
             btnGiris.Click += btnGiris_Click;
             // 
             // FrmGiris
@@ -154,7 +167,8 @@
             AcceptButton = btnGiris;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.White;
+            Appearance.BackColor = Color.White;
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(760, 430);
             Controls.Add(pnlSol);
             Controls.Add(lblHosgeldiniz);
@@ -165,29 +179,33 @@
             Controls.Add(txtParola);
             Controls.Add(chkGoster);
             Controls.Add(btnGiris);
-            Font = new Font("Segoe UI", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             Name = "FrmGiris";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Apartman Yönetim Sistemi - Giriş";
+            ((System.ComponentModel.ISupportInitialize)pnlSol).EndInit();
             pnlSol.ResumeLayout(false);
+            pnlSol.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)txtKullaniciAdi.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtParola.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)chkGoster.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Panel pnlSol;
-        private Label lblUygulama;
-        private Label lblTanitim;
-        private Label lblHosgeldiniz;
-        private Label lblBilgi;
-        private Label lblKullaniciAdi;
-        private TextBox txtKullaniciAdi;
-        private Label lblParola;
-        private TextBox txtParola;
-        private CheckBox chkGoster;
-        private Button btnGiris;
+        private DevExpress.XtraEditors.PanelControl pnlSol;
+        private DevExpress.XtraEditors.LabelControl lblUygulama;
+        private DevExpress.XtraEditors.LabelControl lblTanitim;
+        private DevExpress.XtraEditors.LabelControl lblHosgeldiniz;
+        private DevExpress.XtraEditors.LabelControl lblBilgi;
+        private DevExpress.XtraEditors.LabelControl lblKullaniciAdi;
+        private DevExpress.XtraEditors.TextEdit txtKullaniciAdi;
+        private DevExpress.XtraEditors.LabelControl lblParola;
+        private DevExpress.XtraEditors.TextEdit txtParola;
+        private DevExpress.XtraEditors.CheckEdit chkGoster;
+        private DevExpress.XtraEditors.SimpleButton btnGiris;
     }
 }

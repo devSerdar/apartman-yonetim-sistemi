@@ -28,36 +28,47 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlIcerik = new Panel();
-            pnlUst = new Panel();
-            lblBaslik = new Label();
-            lblKullanici = new Label();
-            pnlMenu = new Panel();
-            flpMenu = new FlowLayoutPanel();
-            btnGosterge = new Button();
-            btnBorclarim = new Button();
-            btnDaireler = new Button();
-            btnSakinler = new Button();
-            btnAidatlar = new Button();
-            btnTahsilat = new Button();
-            btnGiderler = new Button();
-            btnDuyurular = new Button();
-            btnTalepler = new Button();
-            btnRaporlar = new Button();
-            btnKullanicilar = new Button();
-            btnParola = new Button();
-            btnCikis = new Button();
-            pnlLogo = new Panel();
-            lblLogo = new Label();
-            lblApartman = new Label();
+            components = new System.ComponentModel.Container();
+            pnlIcerik = new DevExpress.XtraEditors.PanelControl();
+            pnlUst = new DevExpress.XtraEditors.PanelControl();
+            lblBaslik = new DevExpress.XtraEditors.LabelControl();
+            lblKullanici = new DevExpress.XtraEditors.LabelControl();
+            pnlMenu = new DevExpress.XtraEditors.PanelControl();
+            accMenu = new DevExpress.XtraBars.Navigation.AccordionControl();
+            mnuGosterge = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuBorclarim = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuDaireler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuSakinler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuAidatlar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuTahsilat = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuGiderler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuDuyurular = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuTalepler = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuRaporlar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuKullanicilar = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            accOturum = new DevExpress.XtraBars.Navigation.AccordionControl();
+            mnuParola = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            mnuCikis = new DevExpress.XtraBars.Navigation.AccordionControlElement();
+            pnlLogo = new DevExpress.XtraEditors.PanelControl();
+            lblLogo = new DevExpress.XtraEditors.LabelControl();
+            lblApartman = new DevExpress.XtraEditors.LabelControl();
+            bildirim = new DevExpress.XtraBars.Alerter.AlertControl(components);
+            ((System.ComponentModel.ISupportInitialize)pnlIcerik).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlUst).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlMenu).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)accMenu).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)accOturum).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pnlLogo).BeginInit();
             pnlUst.SuspendLayout();
             pnlMenu.SuspendLayout();
-            flpMenu.SuspendLayout();
             pnlLogo.SuspendLayout();
             SuspendLayout();
             // 
             // pnlIcerik
             // 
+            pnlIcerik.Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            pnlIcerik.Appearance.Options.UseBackColor = true;
+            pnlIcerik.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlIcerik.Dock = DockStyle.Fill;
             pnlIcerik.Location = new Point(210, 56);
             pnlIcerik.Name = "pnlIcerik";
@@ -68,7 +79,9 @@
             // 
             pnlUst.Controls.Add(lblBaslik);
             pnlUst.Controls.Add(lblKullanici);
-            pnlUst.BackColor = Color.White;
+            pnlUst.Appearance.BackColor = Color.FromArgb(255, 255, 255);
+            pnlUst.Appearance.Options.UseBackColor = true;
+            pnlUst.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlUst.Dock = DockStyle.Top;
             pnlUst.Location = new Point(210, 0);
             pnlUst.Name = "pnlUst";
@@ -77,9 +90,10 @@
             // 
             // lblBaslik
             // 
-            lblBaslik.AutoSize = true;
-            lblBaslik.Font = new Font("Segoe UI Semibold", 14.25F);
-            lblBaslik.ForeColor = Color.FromArgb(31, 41, 55);
+            lblBaslik.Appearance.Font = new Font("Segoe UI Semibold", 14.25F);
+            lblBaslik.Appearance.Options.UseFont = true;
+            lblBaslik.Appearance.ForeColor = Color.FromArgb(31, 41, 55);
+            lblBaslik.Appearance.Options.UseForeColor = true;
             lblBaslik.Location = new Point(20, 14);
             lblBaslik.Name = "lblBaslik";
             lblBaslik.TabIndex = 0;
@@ -88,333 +102,233 @@
             // lblKullanici
             // 
             lblKullanici.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblKullanici.ForeColor = Color.FromArgb(91, 103, 115);
+            lblKullanici.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblKullanici.Appearance.Options.UseForeColor = true;
+            lblKullanici.Appearance.Options.UseTextOptions = true;
+            lblKullanici.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            lblKullanici.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
             lblKullanici.Location = new Point(594, 10);
             lblKullanici.Name = "lblKullanici";
             lblKullanici.Size = new Size(440, 36);
             lblKullanici.TabIndex = 1;
             lblKullanici.Text = "Kullanıcı";
-            lblKullanici.TextAlign = ContentAlignment.MiddleRight;
             // 
             // pnlMenu
             // 
-            pnlMenu.Controls.Add(flpMenu);
-            pnlMenu.Controls.Add(btnParola);
-            pnlMenu.Controls.Add(btnCikis);
+            pnlMenu.Controls.Add(accMenu);
+            pnlMenu.Controls.Add(accOturum);
             pnlMenu.Controls.Add(pnlLogo);
-            pnlMenu.BackColor = Color.FromArgb(17, 42, 51);
+            pnlMenu.Appearance.BackColor = Color.FromArgb(17, 42, 51);
+            pnlMenu.Appearance.Options.UseBackColor = true;
+            pnlMenu.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlMenu.Dock = DockStyle.Left;
             pnlMenu.Location = new Point(0, 0);
             pnlMenu.Name = "pnlMenu";
             pnlMenu.Size = new Size(210, 681);
             pnlMenu.TabIndex = 2;
             // 
-            // flpMenu
+            // accMenu
             // 
-            flpMenu.Controls.Add(btnGosterge);
-            flpMenu.Controls.Add(btnBorclarim);
-            flpMenu.Controls.Add(btnDaireler);
-            flpMenu.Controls.Add(btnSakinler);
-            flpMenu.Controls.Add(btnAidatlar);
-            flpMenu.Controls.Add(btnTahsilat);
-            flpMenu.Controls.Add(btnGiderler);
-            flpMenu.Controls.Add(btnDuyurular);
-            flpMenu.Controls.Add(btnTalepler);
-            flpMenu.Controls.Add(btnRaporlar);
-            flpMenu.Controls.Add(btnKullanicilar);
-            flpMenu.Dock = DockStyle.Fill;
-            flpMenu.FlowDirection = FlowDirection.TopDown;
-            flpMenu.Location = new Point(0, 72);
-            flpMenu.Name = "flpMenu";
-            flpMenu.Size = new Size(210, 529);
-            flpMenu.TabIndex = 0;
-            flpMenu.WrapContents = false;
+            accMenu.AllowItemSelection = true;
+            accMenu.AnimationType = DevExpress.XtraBars.Navigation.AnimationType.None;
+            accMenu.Appearance.AccordionControl.BackColor = Color.FromArgb(17, 42, 51);
+            accMenu.Appearance.AccordionControl.Options.UseBackColor = true;
+            accMenu.Appearance.Item.Normal.BackColor = Color.FromArgb(17, 42, 51);
+            accMenu.Appearance.Item.Normal.ForeColor = Color.FromArgb(214, 226, 230);
+            accMenu.Appearance.Item.Normal.Options.UseBackColor = true;
+            accMenu.Appearance.Item.Normal.Options.UseForeColor = true;
+            accMenu.Appearance.Item.Hovered.BackColor = Color.FromArgb(29, 63, 74);
+            accMenu.Appearance.Item.Hovered.ForeColor = Color.FromArgb(255, 255, 255);
+            accMenu.Appearance.Item.Hovered.Options.UseBackColor = true;
+            accMenu.Appearance.Item.Hovered.Options.UseForeColor = true;
+            accMenu.Appearance.Item.Pressed.BackColor = Color.FromArgb(15, 118, 110);
+            accMenu.Appearance.Item.Pressed.ForeColor = Color.FromArgb(255, 255, 255);
+            accMenu.Appearance.Item.Pressed.Options.UseBackColor = true;
+            accMenu.Appearance.Item.Pressed.Options.UseForeColor = true;
+            accMenu.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            accMenu.DistanceBetweenRootGroups = 0;
+            accMenu.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            accMenu.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { mnuGosterge, mnuBorclarim, mnuDaireler, mnuSakinler, mnuAidatlar, mnuTahsilat, mnuGiderler, mnuDuyurular, mnuTalepler, mnuRaporlar, mnuKullanicilar });
+            accMenu.ItemHeight = 40;
+            accMenu.Location = new Point(0, 72);
+            accMenu.Name = "accMenu";
+            accMenu.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
+            accMenu.Size = new Size(228, 529);
+            accMenu.TabIndex = 0;
+            accMenu.ElementClick += accMenu_ElementClick;
             // 
-            // btnGosterge
+            // mnuGosterge
             // 
-            btnGosterge.BackColor = Color.FromArgb(17, 42, 51);
-            btnGosterge.FlatAppearance.BorderSize = 0;
-            btnGosterge.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnGosterge.FlatStyle = FlatStyle.Flat;
-            btnGosterge.ForeColor = Color.FromArgb(214, 226, 230);
-            btnGosterge.Location = new Point(0, 0);
-            btnGosterge.Margin = new Padding(0);
-            btnGosterge.Name = "btnGosterge";
-            btnGosterge.Padding = new Padding(18, 0, 0, 0);
-            btnGosterge.Size = new Size(210, 40);
-            btnGosterge.TabIndex = 0;
-            btnGosterge.Text = "Ana Sayfa";
-            btnGosterge.TextAlign = ContentAlignment.MiddleLeft;
-            btnGosterge.UseVisualStyleBackColor = false;
-            btnGosterge.Click += btnMenu_Click;
+            mnuGosterge.Name = "mnuGosterge";
+            mnuGosterge.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuGosterge.Text = "Ana Sayfa";
             // 
-            // btnBorclarim
+            // mnuBorclarim
             // 
-            btnBorclarim.BackColor = Color.FromArgb(17, 42, 51);
-            btnBorclarim.FlatAppearance.BorderSize = 0;
-            btnBorclarim.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnBorclarim.FlatStyle = FlatStyle.Flat;
-            btnBorclarim.ForeColor = Color.FromArgb(214, 226, 230);
-            btnBorclarim.Location = new Point(0, 0);
-            btnBorclarim.Margin = new Padding(0);
-            btnBorclarim.Name = "btnBorclarim";
-            btnBorclarim.Padding = new Padding(18, 0, 0, 0);
-            btnBorclarim.Size = new Size(210, 40);
-            btnBorclarim.TabIndex = 1;
-            btnBorclarim.Text = "Borçlarım ve Ödemelerim";
-            btnBorclarim.TextAlign = ContentAlignment.MiddleLeft;
-            btnBorclarim.UseVisualStyleBackColor = false;
-            btnBorclarim.Click += btnMenu_Click;
+            mnuBorclarim.Name = "mnuBorclarim";
+            mnuBorclarim.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuBorclarim.Text = "Borçlarım ve Ödemelerim";
             // 
-            // btnDaireler
+            // mnuDaireler
             // 
-            btnDaireler.BackColor = Color.FromArgb(17, 42, 51);
-            btnDaireler.FlatAppearance.BorderSize = 0;
-            btnDaireler.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnDaireler.FlatStyle = FlatStyle.Flat;
-            btnDaireler.ForeColor = Color.FromArgb(214, 226, 230);
-            btnDaireler.Location = new Point(0, 0);
-            btnDaireler.Margin = new Padding(0);
-            btnDaireler.Name = "btnDaireler";
-            btnDaireler.Padding = new Padding(18, 0, 0, 0);
-            btnDaireler.Size = new Size(210, 40);
-            btnDaireler.TabIndex = 2;
-            btnDaireler.Text = "Blok ve Daireler";
-            btnDaireler.TextAlign = ContentAlignment.MiddleLeft;
-            btnDaireler.UseVisualStyleBackColor = false;
-            btnDaireler.Click += btnMenu_Click;
+            mnuDaireler.Name = "mnuDaireler";
+            mnuDaireler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuDaireler.Text = "Blok ve Daireler";
             // 
-            // btnSakinler
+            // mnuSakinler
             // 
-            btnSakinler.BackColor = Color.FromArgb(17, 42, 51);
-            btnSakinler.FlatAppearance.BorderSize = 0;
-            btnSakinler.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnSakinler.FlatStyle = FlatStyle.Flat;
-            btnSakinler.ForeColor = Color.FromArgb(214, 226, 230);
-            btnSakinler.Location = new Point(0, 0);
-            btnSakinler.Margin = new Padding(0);
-            btnSakinler.Name = "btnSakinler";
-            btnSakinler.Padding = new Padding(18, 0, 0, 0);
-            btnSakinler.Size = new Size(210, 40);
-            btnSakinler.TabIndex = 3;
-            btnSakinler.Text = "Sakinler";
-            btnSakinler.TextAlign = ContentAlignment.MiddleLeft;
-            btnSakinler.UseVisualStyleBackColor = false;
-            btnSakinler.Click += btnMenu_Click;
+            mnuSakinler.Name = "mnuSakinler";
+            mnuSakinler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuSakinler.Text = "Sakinler";
             // 
-            // btnAidatlar
+            // mnuAidatlar
             // 
-            btnAidatlar.BackColor = Color.FromArgb(17, 42, 51);
-            btnAidatlar.FlatAppearance.BorderSize = 0;
-            btnAidatlar.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnAidatlar.FlatStyle = FlatStyle.Flat;
-            btnAidatlar.ForeColor = Color.FromArgb(214, 226, 230);
-            btnAidatlar.Location = new Point(0, 0);
-            btnAidatlar.Margin = new Padding(0);
-            btnAidatlar.Name = "btnAidatlar";
-            btnAidatlar.Padding = new Padding(18, 0, 0, 0);
-            btnAidatlar.Size = new Size(210, 40);
-            btnAidatlar.TabIndex = 4;
-            btnAidatlar.Text = "Aidatlar";
-            btnAidatlar.TextAlign = ContentAlignment.MiddleLeft;
-            btnAidatlar.UseVisualStyleBackColor = false;
-            btnAidatlar.Click += btnMenu_Click;
+            mnuAidatlar.Name = "mnuAidatlar";
+            mnuAidatlar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuAidatlar.Text = "Aidatlar";
             // 
-            // btnTahsilat
+            // mnuTahsilat
             // 
-            btnTahsilat.BackColor = Color.FromArgb(17, 42, 51);
-            btnTahsilat.FlatAppearance.BorderSize = 0;
-            btnTahsilat.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnTahsilat.FlatStyle = FlatStyle.Flat;
-            btnTahsilat.ForeColor = Color.FromArgb(214, 226, 230);
-            btnTahsilat.Location = new Point(0, 0);
-            btnTahsilat.Margin = new Padding(0);
-            btnTahsilat.Name = "btnTahsilat";
-            btnTahsilat.Padding = new Padding(18, 0, 0, 0);
-            btnTahsilat.Size = new Size(210, 40);
-            btnTahsilat.TabIndex = 5;
-            btnTahsilat.Text = "Tahsilat";
-            btnTahsilat.TextAlign = ContentAlignment.MiddleLeft;
-            btnTahsilat.UseVisualStyleBackColor = false;
-            btnTahsilat.Click += btnMenu_Click;
+            mnuTahsilat.Name = "mnuTahsilat";
+            mnuTahsilat.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuTahsilat.Text = "Tahsilat";
             // 
-            // btnGiderler
+            // mnuGiderler
             // 
-            btnGiderler.BackColor = Color.FromArgb(17, 42, 51);
-            btnGiderler.FlatAppearance.BorderSize = 0;
-            btnGiderler.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnGiderler.FlatStyle = FlatStyle.Flat;
-            btnGiderler.ForeColor = Color.FromArgb(214, 226, 230);
-            btnGiderler.Location = new Point(0, 0);
-            btnGiderler.Margin = new Padding(0);
-            btnGiderler.Name = "btnGiderler";
-            btnGiderler.Padding = new Padding(18, 0, 0, 0);
-            btnGiderler.Size = new Size(210, 40);
-            btnGiderler.TabIndex = 6;
-            btnGiderler.Text = "Giderler";
-            btnGiderler.TextAlign = ContentAlignment.MiddleLeft;
-            btnGiderler.UseVisualStyleBackColor = false;
-            btnGiderler.Click += btnMenu_Click;
+            mnuGiderler.Name = "mnuGiderler";
+            mnuGiderler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuGiderler.Text = "Giderler";
             // 
-            // btnDuyurular
+            // mnuDuyurular
             // 
-            btnDuyurular.BackColor = Color.FromArgb(17, 42, 51);
-            btnDuyurular.FlatAppearance.BorderSize = 0;
-            btnDuyurular.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnDuyurular.FlatStyle = FlatStyle.Flat;
-            btnDuyurular.ForeColor = Color.FromArgb(214, 226, 230);
-            btnDuyurular.Location = new Point(0, 0);
-            btnDuyurular.Margin = new Padding(0);
-            btnDuyurular.Name = "btnDuyurular";
-            btnDuyurular.Padding = new Padding(18, 0, 0, 0);
-            btnDuyurular.Size = new Size(210, 40);
-            btnDuyurular.TabIndex = 7;
-            btnDuyurular.Text = "Duyurular";
-            btnDuyurular.TextAlign = ContentAlignment.MiddleLeft;
-            btnDuyurular.UseVisualStyleBackColor = false;
-            btnDuyurular.Click += btnMenu_Click;
+            mnuDuyurular.Name = "mnuDuyurular";
+            mnuDuyurular.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuDuyurular.Text = "Duyurular";
             // 
-            // btnTalepler
+            // mnuTalepler
             // 
-            btnTalepler.BackColor = Color.FromArgb(17, 42, 51);
-            btnTalepler.FlatAppearance.BorderSize = 0;
-            btnTalepler.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnTalepler.FlatStyle = FlatStyle.Flat;
-            btnTalepler.ForeColor = Color.FromArgb(214, 226, 230);
-            btnTalepler.Location = new Point(0, 0);
-            btnTalepler.Margin = new Padding(0);
-            btnTalepler.Name = "btnTalepler";
-            btnTalepler.Padding = new Padding(18, 0, 0, 0);
-            btnTalepler.Size = new Size(210, 40);
-            btnTalepler.TabIndex = 8;
-            btnTalepler.Text = "Talepler";
-            btnTalepler.TextAlign = ContentAlignment.MiddleLeft;
-            btnTalepler.UseVisualStyleBackColor = false;
-            btnTalepler.Click += btnMenu_Click;
+            mnuTalepler.Name = "mnuTalepler";
+            mnuTalepler.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuTalepler.Text = "Talepler";
             // 
-            // btnRaporlar
+            // mnuRaporlar
             // 
-            btnRaporlar.BackColor = Color.FromArgb(17, 42, 51);
-            btnRaporlar.FlatAppearance.BorderSize = 0;
-            btnRaporlar.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnRaporlar.FlatStyle = FlatStyle.Flat;
-            btnRaporlar.ForeColor = Color.FromArgb(214, 226, 230);
-            btnRaporlar.Location = new Point(0, 0);
-            btnRaporlar.Margin = new Padding(0);
-            btnRaporlar.Name = "btnRaporlar";
-            btnRaporlar.Padding = new Padding(18, 0, 0, 0);
-            btnRaporlar.Size = new Size(210, 40);
-            btnRaporlar.TabIndex = 9;
-            btnRaporlar.Text = "Raporlar";
-            btnRaporlar.TextAlign = ContentAlignment.MiddleLeft;
-            btnRaporlar.UseVisualStyleBackColor = false;
-            btnRaporlar.Click += btnMenu_Click;
+            mnuRaporlar.Name = "mnuRaporlar";
+            mnuRaporlar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuRaporlar.Text = "Raporlar";
             // 
-            // btnKullanicilar
+            // mnuKullanicilar
             // 
-            btnKullanicilar.BackColor = Color.FromArgb(17, 42, 51);
-            btnKullanicilar.FlatAppearance.BorderSize = 0;
-            btnKullanicilar.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnKullanicilar.FlatStyle = FlatStyle.Flat;
-            btnKullanicilar.ForeColor = Color.FromArgb(214, 226, 230);
-            btnKullanicilar.Location = new Point(0, 0);
-            btnKullanicilar.Margin = new Padding(0);
-            btnKullanicilar.Name = "btnKullanicilar";
-            btnKullanicilar.Padding = new Padding(18, 0, 0, 0);
-            btnKullanicilar.Size = new Size(210, 40);
-            btnKullanicilar.TabIndex = 10;
-            btnKullanicilar.Text = "Kullanıcılar";
-            btnKullanicilar.TextAlign = ContentAlignment.MiddleLeft;
-            btnKullanicilar.UseVisualStyleBackColor = false;
-            btnKullanicilar.Click += btnMenu_Click;
+            mnuKullanicilar.Name = "mnuKullanicilar";
+            mnuKullanicilar.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuKullanicilar.Text = "Kullanıcılar";
             // 
-            // btnParola
+            // accOturum
             // 
-            btnParola.BackColor = Color.FromArgb(17, 42, 51);
-            btnParola.Dock = DockStyle.Bottom;
-            btnParola.FlatAppearance.BorderSize = 0;
-            btnParola.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnParola.FlatStyle = FlatStyle.Flat;
-            btnParola.ForeColor = Color.FromArgb(214, 226, 230);
-            btnParola.Location = new Point(0, 601);
-            btnParola.Margin = new Padding(0);
-            btnParola.Name = "btnParola";
-            btnParola.Padding = new Padding(18, 0, 0, 0);
-            btnParola.Size = new Size(210, 40);
-            btnParola.TabIndex = 1;
-            btnParola.Text = "Parola Değiştir";
-            btnParola.TextAlign = ContentAlignment.MiddleLeft;
-            btnParola.UseVisualStyleBackColor = false;
-            btnParola.Click += btnParola_Click;
+            accOturum.AllowItemSelection = false;
+            accOturum.AnimationType = DevExpress.XtraBars.Navigation.AnimationType.None;
+            accOturum.Appearance.AccordionControl.BackColor = Color.FromArgb(17, 42, 51);
+            accOturum.Appearance.AccordionControl.Options.UseBackColor = true;
+            accOturum.Appearance.Item.Normal.BackColor = Color.FromArgb(17, 42, 51);
+            accOturum.Appearance.Item.Normal.ForeColor = Color.FromArgb(214, 226, 230);
+            accOturum.Appearance.Item.Normal.Options.UseBackColor = true;
+            accOturum.Appearance.Item.Normal.Options.UseForeColor = true;
+            accOturum.Appearance.Item.Hovered.BackColor = Color.FromArgb(29, 63, 74);
+            accOturum.Appearance.Item.Hovered.ForeColor = Color.FromArgb(255, 255, 255);
+            accOturum.Appearance.Item.Hovered.Options.UseBackColor = true;
+            accOturum.Appearance.Item.Hovered.Options.UseForeColor = true;
+            accOturum.Appearance.Item.Pressed.BackColor = Color.FromArgb(15, 118, 110);
+            accOturum.Appearance.Item.Pressed.ForeColor = Color.FromArgb(255, 255, 255);
+            accOturum.Appearance.Item.Pressed.Options.UseBackColor = true;
+            accOturum.Appearance.Item.Pressed.Options.UseForeColor = true;
+            accOturum.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
+            accOturum.DistanceBetweenRootGroups = 0;
+            accOturum.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            accOturum.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { mnuParola, mnuCikis });
+            accOturum.ItemHeight = 40;
+            accOturum.Location = new Point(0, 601);
+            accOturum.Name = "accOturum";
+            accOturum.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
+            accOturum.Size = new Size(228, 80);
+            accOturum.TabIndex = 1;
             // 
-            // btnCikis
+            // mnuParola
             // 
-            btnCikis.BackColor = Color.FromArgb(17, 42, 51);
-            btnCikis.Dock = DockStyle.Bottom;
-            btnCikis.FlatAppearance.BorderSize = 0;
-            btnCikis.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 63, 74);
-            btnCikis.FlatStyle = FlatStyle.Flat;
-            btnCikis.ForeColor = Color.FromArgb(214, 226, 230);
-            btnCikis.Location = new Point(0, 641);
-            btnCikis.Margin = new Padding(0);
-            btnCikis.Name = "btnCikis";
-            btnCikis.Padding = new Padding(18, 0, 0, 0);
-            btnCikis.Size = new Size(210, 40);
-            btnCikis.TabIndex = 2;
-            btnCikis.Text = "Oturumu Kapat";
-            btnCikis.TextAlign = ContentAlignment.MiddleLeft;
-            btnCikis.UseVisualStyleBackColor = false;
-            btnCikis.Click += btnCikis_Click;
+            mnuParola.Name = "mnuParola";
+            mnuParola.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuParola.Text = "Parola Değiştir";
+            mnuParola.Click += mnuParola_Click;
+            // 
+            // mnuCikis
+            // 
+            mnuCikis.Name = "mnuCikis";
+            mnuCikis.Style = DevExpress.XtraBars.Navigation.ElementStyle.Item;
+            mnuCikis.Text = "Oturumu Kapat";
+            mnuCikis.Click += mnuCikis_Click;
             // 
             // pnlLogo
             // 
             pnlLogo.Controls.Add(lblLogo);
             pnlLogo.Controls.Add(lblApartman);
+            pnlLogo.Appearance.BackColor = Color.FromArgb(17, 42, 51);
+            pnlLogo.Appearance.Options.UseBackColor = true;
+            pnlLogo.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             pnlLogo.Dock = DockStyle.Top;
             pnlLogo.Location = new Point(0, 0);
             pnlLogo.Name = "pnlLogo";
             pnlLogo.Size = new Size(210, 72);
-            pnlLogo.TabIndex = 3;
+            pnlLogo.TabIndex = 2;
             // 
             // lblLogo
             // 
-            lblLogo.AutoSize = true;
-            lblLogo.Font = new Font("Segoe UI Semibold", 12F);
-            lblLogo.ForeColor = Color.White;
-            lblLogo.Location = new Point(18, 16);
+            lblLogo.Appearance.Font = new Font("Segoe UI Semibold", 12F);
+            lblLogo.Appearance.Options.UseFont = true;
+            lblLogo.Appearance.ForeColor = Color.FromArgb(255, 255, 255);
+            lblLogo.Appearance.Options.UseForeColor = true;
+            lblLogo.Location = new Point(12, 16);
             lblLogo.Name = "lblLogo";
             lblLogo.TabIndex = 0;
             lblLogo.Text = "Apartman Yönetimi";
             // 
             // lblApartman
             // 
+            lblApartman.Appearance.Font = new Font("Segoe UI", 8.25F);
+            lblApartman.Appearance.Options.UseFont = true;
+            lblApartman.Appearance.ForeColor = Color.FromArgb(159, 183, 190);
+            lblApartman.Appearance.Options.UseForeColor = true;
             lblApartman.AutoEllipsis = true;
-            lblApartman.Font = new Font("Segoe UI", 8.25F);
-            lblApartman.ForeColor = Color.FromArgb(159, 183, 190);
-            lblApartman.Location = new Point(19, 40);
+            lblApartman.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblApartman.Location = new Point(12, 40);
             lblApartman.Name = "lblApartman";
-            lblApartman.Size = new Size(185, 18);
+            lblApartman.Size = new Size(183, 18);
             lblApartman.TabIndex = 1;
             lblApartman.Text = "Apartman";
+            // 
+            // bildirim
+            // 
+            bildirim.AutoFormDelay = 3000;
             // 
             // FrmAna
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
             ClientSize = new Size(1264, 681);
             Controls.Add(pnlIcerik);
             Controls.Add(pnlUst);
             Controls.Add(pnlMenu);
-            Font = new Font("Segoe UI", 9.75F);
             MinimumSize = new Size(1180, 700);
             Name = "FrmAna";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Apartman Yönetim Sistemi";
+            ((System.ComponentModel.ISupportInitialize)pnlIcerik).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlUst).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlMenu).EndInit();
+            ((System.ComponentModel.ISupportInitialize)accMenu).EndInit();
+            ((System.ComponentModel.ISupportInitialize)accOturum).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pnlLogo).EndInit();
             pnlUst.ResumeLayout(false);
             pnlUst.PerformLayout();
             pnlMenu.ResumeLayout(false);
-            flpMenu.ResumeLayout(false);
             pnlLogo.ResumeLayout(false);
             pnlLogo.PerformLayout();
             ResumeLayout(false);
@@ -422,27 +336,29 @@
 
         #endregion
 
-        private Panel pnlIcerik;
-        private Panel pnlUst;
-        private Label lblBaslik;
-        private Label lblKullanici;
-        private Panel pnlMenu;
-        private FlowLayoutPanel flpMenu;
-        private Button btnGosterge;
-        private Button btnBorclarim;
-        private Button btnDaireler;
-        private Button btnSakinler;
-        private Button btnAidatlar;
-        private Button btnTahsilat;
-        private Button btnGiderler;
-        private Button btnDuyurular;
-        private Button btnTalepler;
-        private Button btnRaporlar;
-        private Button btnKullanicilar;
-        private Button btnParola;
-        private Button btnCikis;
-        private Panel pnlLogo;
-        private Label lblLogo;
-        private Label lblApartman;
+        private DevExpress.XtraEditors.PanelControl pnlIcerik;
+        private DevExpress.XtraEditors.PanelControl pnlUst;
+        private DevExpress.XtraEditors.LabelControl lblBaslik;
+        private DevExpress.XtraEditors.LabelControl lblKullanici;
+        private DevExpress.XtraEditors.PanelControl pnlMenu;
+        private DevExpress.XtraBars.Navigation.AccordionControl accMenu;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuGosterge;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuBorclarim;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuDaireler;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuSakinler;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuAidatlar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuTahsilat;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuGiderler;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuDuyurular;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuTalepler;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuRaporlar;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuKullanicilar;
+        private DevExpress.XtraBars.Navigation.AccordionControl accOturum;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuParola;
+        private DevExpress.XtraBars.Navigation.AccordionControlElement mnuCikis;
+        private DevExpress.XtraEditors.PanelControl pnlLogo;
+        private DevExpress.XtraEditors.LabelControl lblLogo;
+        private DevExpress.XtraEditors.LabelControl lblApartman;
+        private DevExpress.XtraBars.Alerter.AlertControl bildirim;
     }
 }

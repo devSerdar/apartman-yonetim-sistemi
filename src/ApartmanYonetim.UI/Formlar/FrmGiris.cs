@@ -24,10 +24,10 @@ public partial class FrmGiris : FrmTaban
             Close();
             return;
         }
-        txtParola.Clear();
+        txtParola.Text = "";
         txtParola.Focus();
     }
 
     private void chkGoster_CheckedChanged(object sender, EventArgs e)
-        => txtParola.UseSystemPasswordChar = !chkGoster.Checked;
+        => txtParola.Properties.UseSystemPasswordChar = !chkGoster.Checked;
 }

@@ -28,271 +28,273 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlGelirGider = new Panel();
-            lblGelirGider = new Label();
-            lblGelirGiderAciklama = new Label();
-            lblDonem = new Label();
-            cmbDonem = new ComboBox();
-            btnGelirGider = new Button();
-            pnlBorclu = new Panel();
-            lblBorclu = new Label();
-            lblBorcluAciklama = new Label();
-            lblTarih = new Label();
-            dtpTarih = new DateTimePicker();
-            btnBorclu = new Button();
-            pnlMakbuz = new Panel();
-            lblMakbuz = new Label();
-            lblMakbuzAciklama = new Label();
-            lblMakbuzSec = new Label();
-            cmbMakbuz = new ComboBox();
-            btnMakbuz = new Button();
-            pnlGelirGider.SuspendLayout();
-            pnlBorclu.SuspendLayout();
-            pnlMakbuz.SuspendLayout();
+            grpGelirGider = new DevExpress.XtraEditors.GroupControl();
+            lblGelirGiderAciklama = new DevExpress.XtraEditors.LabelControl();
+            lblDonem = new DevExpress.XtraEditors.LabelControl();
+            cmbDonem = new DevExpress.XtraEditors.ComboBoxEdit();
+            btnGelirGider = new DevExpress.XtraEditors.SimpleButton();
+            grpBorclu = new DevExpress.XtraEditors.GroupControl();
+            lblBorcluAciklama = new DevExpress.XtraEditors.LabelControl();
+            lblTarih = new DevExpress.XtraEditors.LabelControl();
+            dteTarih = new DevExpress.XtraEditors.DateEdit();
+            btnBorclu = new DevExpress.XtraEditors.SimpleButton();
+            grpMakbuz = new DevExpress.XtraEditors.GroupControl();
+            lblMakbuzAciklama = new DevExpress.XtraEditors.LabelControl();
+            lblMakbuzSec = new DevExpress.XtraEditors.LabelControl();
+            lueMakbuz = new DevExpress.XtraEditors.LookUpEdit();
+            btnMakbuz = new DevExpress.XtraEditors.SimpleButton();
+            ((System.ComponentModel.ISupportInitialize)grpGelirGider).BeginInit();
+            grpGelirGider.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)cmbDonem.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpBorclu).BeginInit();
+            grpBorclu.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpMakbuz).BeginInit();
+            grpMakbuz.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)lueMakbuz.Properties).BeginInit();
             SuspendLayout();
             // 
-            // pnlGelirGider
+            // grpGelirGider
             // 
-            pnlGelirGider.Controls.Add(lblGelirGider);
-            pnlGelirGider.Controls.Add(lblGelirGiderAciklama);
-            pnlGelirGider.Controls.Add(lblDonem);
-            pnlGelirGider.Controls.Add(cmbDonem);
-            pnlGelirGider.Controls.Add(btnGelirGider);
-            pnlGelirGider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlGelirGider.BackColor = Color.White;
-            pnlGelirGider.Location = new Point(20, 18);
-            pnlGelirGider.Name = "pnlGelirGider";
-            pnlGelirGider.Size = new Size(1014, 132);
-            pnlGelirGider.TabIndex = 0;
-            // 
-            // lblGelirGider
-            // 
-            lblGelirGider.AutoSize = true;
-            lblGelirGider.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblGelirGider.ForeColor = Color.FromArgb(31, 41, 55);
-            lblGelirGider.Location = new Point(18, 16);
-            lblGelirGider.Name = "lblGelirGider";
-            lblGelirGider.TabIndex = 0;
-            lblGelirGider.Text = "Aylık gelir - gider raporu";
+            grpGelirGider.Controls.Add(lblGelirGiderAciklama);
+            grpGelirGider.Controls.Add(lblDonem);
+            grpGelirGider.Controls.Add(cmbDonem);
+            grpGelirGider.Controls.Add(btnGelirGider);
+            grpGelirGider.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpGelirGider.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpGelirGider.AppearanceCaption.Options.UseFont = true;
+            grpGelirGider.Location = new Point(20, 18);
+            grpGelirGider.Name = "grpGelirGider";
+            grpGelirGider.Size = new Size(1014, 104);
+            grpGelirGider.TabIndex = 0;
+            grpGelirGider.Text = "Aylık gelir - gider raporu";
             // 
             // lblGelirGiderAciklama
             // 
-            lblGelirGiderAciklama.ForeColor = Color.FromArgb(91, 103, 115);
-            lblGelirGiderAciklama.Location = new Point(19, 44);
+            lblGelirGiderAciklama.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblGelirGiderAciklama.Appearance.Options.UseForeColor = true;
+            lblGelirGiderAciklama.Appearance.Options.UseTextOptions = true;
+            lblGelirGiderAciklama.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            lblGelirGiderAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblGelirGiderAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblGelirGiderAciklama.Location = new Point(14, 40);
             lblGelirGiderAciklama.Name = "lblGelirGiderAciklama";
-            lblGelirGiderAciklama.Size = new Size(560, 66);
+            lblGelirGiderAciklama.Size = new Size(480, 50);
             lblGelirGiderAciklama.TabIndex = 1;
             lblGelirGiderAciklama.Text = "Seçilen ayın tahsilatları, giderleri, kategori dağılımı ve\r\nay sonu kasa bakiyesi.";
             // 
             // lblDonem
             // 
             lblDonem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblDonem.AutoSize = true;
-            lblDonem.Location = new Point(598, 30);
+            lblDonem.Location = new Point(600, 37);
             lblDonem.Name = "lblDonem";
             lblDonem.TabIndex = 2;
             lblDonem.Text = "Dönem";
             // 
             // cmbDonem
             // 
+            cmbDonem.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbDonem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            cmbDonem.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbDonem.FormattingEnabled = true;
-            cmbDonem.Location = new Point(600, 52);
+            cmbDonem.Location = new Point(600, 58);
             cmbDonem.Name = "cmbDonem";
+            cmbDonem.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             cmbDonem.Size = new Size(240, 25);
             cmbDonem.TabIndex = 3;
             // 
             // btnGelirGider
             // 
             btnGelirGider.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnGelirGider.BackColor = Color.FromArgb(15, 118, 110);
-            btnGelirGider.FlatAppearance.BorderSize = 0;
-            btnGelirGider.FlatStyle = FlatStyle.Flat;
-            btnGelirGider.ForeColor = Color.White;
-            btnGelirGider.Location = new Point(858, 48);
+            btnGelirGider.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnGelirGider.Appearance.ForeColor = Color.White;
+            btnGelirGider.Appearance.Options.UseBackColor = true;
+            btnGelirGider.Appearance.Options.UseForeColor = true;
+            btnGelirGider.Location = new Point(858, 54);
             btnGelirGider.Name = "btnGelirGider";
             btnGelirGider.Size = new Size(138, 34);
             btnGelirGider.TabIndex = 4;
             btnGelirGider.Text = "PDF Oluştur";
-            btnGelirGider.UseVisualStyleBackColor = false;
             btnGelirGider.Click += btnGelirGider_Click;
             // 
-            // pnlBorclu
+            // grpBorclu
             // 
-            pnlBorclu.Controls.Add(lblBorclu);
-            pnlBorclu.Controls.Add(lblBorcluAciklama);
-            pnlBorclu.Controls.Add(lblTarih);
-            pnlBorclu.Controls.Add(dtpTarih);
-            pnlBorclu.Controls.Add(btnBorclu);
-            pnlBorclu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlBorclu.BackColor = Color.White;
-            pnlBorclu.Location = new Point(20, 164);
-            pnlBorclu.Name = "pnlBorclu";
-            pnlBorclu.Size = new Size(1014, 132);
-            pnlBorclu.TabIndex = 1;
-            // 
-            // lblBorclu
-            // 
-            lblBorclu.AutoSize = true;
-            lblBorclu.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblBorclu.ForeColor = Color.FromArgb(31, 41, 55);
-            lblBorclu.Location = new Point(18, 16);
-            lblBorclu.Name = "lblBorclu";
-            lblBorclu.TabIndex = 0;
-            lblBorclu.Text = "Borçlu daireler listesi";
+            grpBorclu.Controls.Add(lblBorcluAciklama);
+            grpBorclu.Controls.Add(lblTarih);
+            grpBorclu.Controls.Add(dteTarih);
+            grpBorclu.Controls.Add(btnBorclu);
+            grpBorclu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpBorclu.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpBorclu.AppearanceCaption.Options.UseFont = true;
+            grpBorclu.Location = new Point(20, 136);
+            grpBorclu.Name = "grpBorclu";
+            grpBorclu.Size = new Size(1014, 104);
+            grpBorclu.TabIndex = 1;
+            grpBorclu.Text = "Borçlu daireler listesi";
             // 
             // lblBorcluAciklama
             // 
-            lblBorcluAciklama.ForeColor = Color.FromArgb(91, 103, 115);
-            lblBorcluAciklama.Location = new Point(19, 44);
+            lblBorcluAciklama.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblBorcluAciklama.Appearance.Options.UseForeColor = true;
+            lblBorcluAciklama.Appearance.Options.UseTextOptions = true;
+            lblBorcluAciklama.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            lblBorcluAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblBorcluAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblBorcluAciklama.Location = new Point(14, 40);
             lblBorcluAciklama.Name = "lblBorcluAciklama";
-            lblBorcluAciklama.Size = new Size(560, 66);
+            lblBorcluAciklama.Size = new Size(480, 50);
             lblBorcluAciklama.TabIndex = 1;
             lblBorcluAciklama.Text = "Şu an borcu bulunan daireler, borçlu ay sayısı ve borç toplamları.\r\nGecikme bedeli, seçilen tarihe göre hesaplanır.";
             // 
             // lblTarih
             // 
             lblTarih.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblTarih.AutoSize = true;
-            lblTarih.Location = new Point(598, 30);
+            lblTarih.Location = new Point(600, 37);
             lblTarih.Name = "lblTarih";
             lblTarih.TabIndex = 2;
             lblTarih.Text = "Hesaplama tarihi";
             // 
-            // dtpTarih
+            // dteTarih
             // 
-            dtpTarih.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            dtpTarih.CustomFormat = "dd.MM.yyyy";
-            dtpTarih.Format = DateTimePickerFormat.Custom;
-            dtpTarih.Location = new Point(600, 52);
-            dtpTarih.Name = "dtpTarih";
-            dtpTarih.Size = new Size(240, 25);
-            dtpTarih.TabIndex = 3;
+            dteTarih.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dteTarih.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dteTarih.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.DateTimeMaskManager));
+            dteTarih.Properties.MaskSettings.Set("mask", "dd.MM.yyyy");
+            dteTarih.Properties.MaskSettings.Set("useAdvancingCaret", true);
+            dteTarih.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            dteTarih.EditValue = null;
+            dteTarih.Location = new Point(600, 58);
+            dteTarih.Name = "dteTarih";
+            dteTarih.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
+            dteTarih.Properties.DisplayFormat.FormatString = "dd.MM.yyyy";
+            dteTarih.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            dteTarih.Properties.EditFormat.FormatString = "dd.MM.yyyy";
+            dteTarih.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            dteTarih.Size = new Size(240, 25);
+            dteTarih.TabIndex = 3;
             // 
             // btnBorclu
             // 
             btnBorclu.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnBorclu.BackColor = Color.FromArgb(15, 118, 110);
-            btnBorclu.FlatAppearance.BorderSize = 0;
-            btnBorclu.FlatStyle = FlatStyle.Flat;
-            btnBorclu.ForeColor = Color.White;
-            btnBorclu.Location = new Point(858, 48);
+            btnBorclu.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnBorclu.Appearance.ForeColor = Color.White;
+            btnBorclu.Appearance.Options.UseBackColor = true;
+            btnBorclu.Appearance.Options.UseForeColor = true;
+            btnBorclu.Location = new Point(858, 54);
             btnBorclu.Name = "btnBorclu";
             btnBorclu.Size = new Size(138, 34);
             btnBorclu.TabIndex = 4;
             btnBorclu.Text = "PDF Oluştur";
-            btnBorclu.UseVisualStyleBackColor = false;
             btnBorclu.Click += btnBorclu_Click;
             // 
-            // pnlMakbuz
+            // grpMakbuz
             // 
-            pnlMakbuz.Controls.Add(lblMakbuz);
-            pnlMakbuz.Controls.Add(lblMakbuzAciklama);
-            pnlMakbuz.Controls.Add(lblMakbuzSec);
-            pnlMakbuz.Controls.Add(cmbMakbuz);
-            pnlMakbuz.Controls.Add(btnMakbuz);
-            pnlMakbuz.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlMakbuz.BackColor = Color.White;
-            pnlMakbuz.Location = new Point(20, 310);
-            pnlMakbuz.Name = "pnlMakbuz";
-            pnlMakbuz.Size = new Size(1014, 132);
-            pnlMakbuz.TabIndex = 2;
-            // 
-            // lblMakbuz
-            // 
-            lblMakbuz.AutoSize = true;
-            lblMakbuz.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblMakbuz.ForeColor = Color.FromArgb(31, 41, 55);
-            lblMakbuz.Location = new Point(18, 16);
-            lblMakbuz.Name = "lblMakbuz";
-            lblMakbuz.TabIndex = 0;
-            lblMakbuz.Text = "Tahsilat makbuzu";
+            grpMakbuz.Controls.Add(lblMakbuzAciklama);
+            grpMakbuz.Controls.Add(lblMakbuzSec);
+            grpMakbuz.Controls.Add(lueMakbuz);
+            grpMakbuz.Controls.Add(btnMakbuz);
+            grpMakbuz.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpMakbuz.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpMakbuz.AppearanceCaption.Options.UseFont = true;
+            grpMakbuz.Location = new Point(20, 254);
+            grpMakbuz.Name = "grpMakbuz";
+            grpMakbuz.Size = new Size(1014, 104);
+            grpMakbuz.TabIndex = 2;
+            grpMakbuz.Text = "Tahsilat makbuzu";
             // 
             // lblMakbuzAciklama
             // 
-            lblMakbuzAciklama.ForeColor = Color.FromArgb(91, 103, 115);
-            lblMakbuzAciklama.Location = new Point(19, 44);
+            lblMakbuzAciklama.Appearance.ForeColor = Color.FromArgb(91, 103, 115);
+            lblMakbuzAciklama.Appearance.Options.UseForeColor = true;
+            lblMakbuzAciklama.Appearance.Options.UseTextOptions = true;
+            lblMakbuzAciklama.Appearance.TextOptions.VAlignment = DevExpress.Utils.VertAlignment.Top;
+            lblMakbuzAciklama.Appearance.TextOptions.WordWrap = DevExpress.Utils.WordWrap.Wrap;
+            lblMakbuzAciklama.AutoSizeMode = DevExpress.XtraEditors.LabelAutoSizeMode.None;
+            lblMakbuzAciklama.Location = new Point(14, 40);
             lblMakbuzAciklama.Name = "lblMakbuzAciklama";
-            lblMakbuzAciklama.Size = new Size(560, 66);
+            lblMakbuzAciklama.Size = new Size(480, 50);
             lblMakbuzAciklama.TabIndex = 1;
             lblMakbuzAciklama.Text = "Daha önce kesilmiş bir makbuzun PDF çıktısı.";
             // 
             // lblMakbuzSec
             // 
             lblMakbuzSec.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            lblMakbuzSec.AutoSize = true;
-            lblMakbuzSec.Location = new Point(598, 30);
+            lblMakbuzSec.Location = new Point(600, 37);
             lblMakbuzSec.Name = "lblMakbuzSec";
             lblMakbuzSec.TabIndex = 2;
             lblMakbuzSec.Text = "Makbuz";
             // 
-            // cmbMakbuz
+            // lueMakbuz
             // 
-            cmbMakbuz.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            cmbMakbuz.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbMakbuz.DropDownWidth = 380;
-            cmbMakbuz.FormattingEnabled = true;
-            cmbMakbuz.Location = new Point(600, 52);
-            cmbMakbuz.Name = "cmbMakbuz";
-            cmbMakbuz.Size = new Size(240, 25);
-            cmbMakbuz.TabIndex = 3;
+            lueMakbuz.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            lueMakbuz.Properties.Columns.AddRange(new DevExpress.XtraEditors.Controls.LookUpColumnInfo[] { new DevExpress.XtraEditors.Controls.LookUpColumnInfo("MakbuzNo", "Makbuz no", 80, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Tarih", "Tarih", 75, DevExpress.Utils.FormatType.DateTime, "dd.MM.yyyy", true, DevExpress.Utils.HorzAlignment.Near), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("DaireEtiketi", "Daire", 75, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("SakinAdi", "Ödeyen", 120, DevExpress.Utils.FormatType.None, "", true, DevExpress.Utils.HorzAlignment.Near), new DevExpress.XtraEditors.Controls.LookUpColumnInfo("Tutar", "Tutar", 80, DevExpress.Utils.FormatType.Numeric, "#,##0.00 ₺", true, DevExpress.Utils.HorzAlignment.Far) });
+            lueMakbuz.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lueMakbuz.Location = new Point(600, 58);
+            lueMakbuz.Name = "lueMakbuz";
+            lueMakbuz.Properties.DisplayMember = "MakbuzNo";
+            lueMakbuz.Properties.NullText = "";
+            lueMakbuz.Properties.PopupWidth = 520;
+            lueMakbuz.Properties.ValueMember = "Id";
+            lueMakbuz.Size = new Size(240, 25);
+            lueMakbuz.TabIndex = 3;
             // 
             // btnMakbuz
             // 
             btnMakbuz.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnMakbuz.BackColor = Color.FromArgb(15, 118, 110);
-            btnMakbuz.FlatAppearance.BorderSize = 0;
-            btnMakbuz.FlatStyle = FlatStyle.Flat;
-            btnMakbuz.ForeColor = Color.White;
-            btnMakbuz.Location = new Point(858, 48);
+            btnMakbuz.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnMakbuz.Appearance.ForeColor = Color.White;
+            btnMakbuz.Appearance.Options.UseBackColor = true;
+            btnMakbuz.Appearance.Options.UseForeColor = true;
+            btnMakbuz.Location = new Point(858, 54);
             btnMakbuz.Name = "btnMakbuz";
             btnMakbuz.Size = new Size(138, 34);
             btnMakbuz.TabIndex = 4;
             btnMakbuz.Text = "PDF Oluştur";
-            btnMakbuz.UseVisualStyleBackColor = false;
             btnMakbuz.Click += btnMakbuz_Click;
             // 
             // FrmRaporlar
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
-            Controls.Add(pnlGelirGider);
-            Controls.Add(pnlBorclu);
-            Controls.Add(pnlMakbuz);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(grpGelirGider);
+            Controls.Add(grpBorclu);
+            Controls.Add(grpMakbuz);
             Name = "FrmRaporlar";
             Text = "Raporlar";
-            pnlGelirGider.ResumeLayout(false);
-            pnlGelirGider.PerformLayout();
-            pnlBorclu.ResumeLayout(false);
-            pnlBorclu.PerformLayout();
-            pnlMakbuz.ResumeLayout(false);
-            pnlMakbuz.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)grpGelirGider).EndInit();
+            grpGelirGider.ResumeLayout(false);
+            grpGelirGider.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)cmbDonem.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpBorclu).EndInit();
+            grpBorclu.ResumeLayout(false);
+            grpBorclu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpMakbuz).EndInit();
+            grpMakbuz.ResumeLayout(false);
+            grpMakbuz.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)lueMakbuz.Properties).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Panel pnlGelirGider;
-        private Label lblGelirGider;
-        private Label lblGelirGiderAciklama;
-        private Label lblDonem;
-        private ComboBox cmbDonem;
-        private Button btnGelirGider;
-        private Panel pnlBorclu;
-        private Label lblBorclu;
-        private Label lblBorcluAciklama;
-        private Label lblTarih;
-        private DateTimePicker dtpTarih;
-        private Button btnBorclu;
-        private Panel pnlMakbuz;
-        private Label lblMakbuz;
-        private Label lblMakbuzAciklama;
-        private Label lblMakbuzSec;
-        private ComboBox cmbMakbuz;
-        private Button btnMakbuz;
+        private DevExpress.XtraEditors.GroupControl grpGelirGider;
+        private DevExpress.XtraEditors.LabelControl lblGelirGiderAciklama;
+        private DevExpress.XtraEditors.LabelControl lblDonem;
+        private DevExpress.XtraEditors.ComboBoxEdit cmbDonem;
+        private DevExpress.XtraEditors.SimpleButton btnGelirGider;
+        private DevExpress.XtraEditors.GroupControl grpBorclu;
+        private DevExpress.XtraEditors.LabelControl lblBorcluAciklama;
+        private DevExpress.XtraEditors.LabelControl lblTarih;
+        private DevExpress.XtraEditors.DateEdit dteTarih;
+        private DevExpress.XtraEditors.SimpleButton btnBorclu;
+        private DevExpress.XtraEditors.GroupControl grpMakbuz;
+        private DevExpress.XtraEditors.LabelControl lblMakbuzAciklama;
+        private DevExpress.XtraEditors.LabelControl lblMakbuzSec;
+        private DevExpress.XtraEditors.LookUpEdit lueMakbuz;
+        private DevExpress.XtraEditors.SimpleButton btnMakbuz;
     }
 }

@@ -24,9 +24,9 @@ public partial class FrmKullaniciDetay : FrmTaban
 
     protected override void VerileriYukle()
     {
-        cmbSakin.Doldur(_sakinServisi.Ara(null, null, null)
+        lueSakin.Doldur(_sakinServisi.Ara(null, null, null)
             .Where(s => s.Aktif || s.Id == _mevcut?.BagliSakinId)
-            .Select(s => new Secenek<int>(s.Id, $"{s.AdSoyad} ({s.DaireEtiketi})")));
+            .ToList());
         cmbRol.Doldur(EnumYardimcisi.Secenekler<KullaniciRolu>());
         cmbRol.DegeriSec(_mevcut?.Rol ?? KullaniciRolu.Sakin);
         if (_mevcut is null)
@@ -36,7 +36,7 @@ public partial class FrmKullaniciDetay : FrmTaban
         txtKullaniciAdi.Text = _mevcut.KullaniciAdi;
         chkAktif.Checked = _mevcut.Aktif;
         if (_mevcut.BagliSakinId is int sakinId)
-            cmbSakin.DegeriSec(sakinId);
+            lueSakin.EditValue = sakinId;
 
         // Mevcut hesabın parolası "Parola Sıfırla" ile değiştirilir.
         txtParola.Enabled = false;
@@ -45,7 +45,14 @@ public partial class FrmKullaniciDetay : FrmTaban
 
     private bool SakinHesabiMi => cmbRol.SeciliDeger<KullaniciRolu>() == KullaniciRolu.Sakin;
 
-    private void cmbRol_SelectedIndexChanged(object sender, EventArgs e) => cmbSakin.Enabled = SakinHesabiMi;
+    private void cmbRol_SelectedIndexChanged(object sender, EventArgs e) => lueSakin.Enabled = SakinHesabiMi;
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Kullanıcı adı" => txtKullaniciAdi,
+        "Parola" => txtParola,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
@@ -55,7 +62,7 @@ public partial class FrmKullaniciDetay : FrmTaban
             kullanici.KullaniciAdi = txtKullaniciAdi.Text;
             kullanici.Aktif = chkAktif.Checked;
             if (kullanici is SakinKullanici sakinHesabi)
-                sakinHesabi.SakinId = cmbSakin.SeciliDeger<int>() ?? 0;
+                sakinHesabi.SakinId = lueSakin.SeciliId() ?? 0;
             if (_mevcut is null)
                 kullanici.ParolaBelirle(txtParola.Text);
             _kullaniciServisi.Kaydet(kullanici);

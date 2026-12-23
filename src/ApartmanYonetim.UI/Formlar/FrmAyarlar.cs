@@ -19,10 +19,20 @@ public partial class FrmAyarlar : FrmTaban
         ApartmanAyari ayar = _aidatServisi.AyarGetir();
         txtApartmanAdi.Text = ayar.ApartmanAdi;
         txtAdres.Text = ayar.Adres;
-        nudAidat.Value = ayar.AylikAidat;
-        nudGun.Value = ayar.SonOdemeGunu;
-        nudOran.Value = ayar.AylikGecikmeOrani;
+        spnAidat.Value = ayar.AylikAidat;
+        spnGun.Value = ayar.SonOdemeGunu;
+        spnOran.Value = ayar.AylikGecikmeOrani;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Apartman adı" => txtApartmanAdi,
+        "Adres" => txtAdres,
+        "Aylık aidat" => spnAidat,
+        "Son ödeme günü" => spnGun,
+        "Gecikme oranı" => spnOran,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
@@ -30,9 +40,9 @@ public partial class FrmAyarlar : FrmTaban
         {
             ApartmanAdi = txtApartmanAdi.Text,
             Adres = txtAdres.Text,
-            AylikAidat = nudAidat.Value,
-            SonOdemeGunu = (int)nudGun.Value,
-            AylikGecikmeOrani = nudOran.Value
+            AylikAidat = spnAidat.Value,
+            SonOdemeGunu = (int)spnGun.Value,
+            AylikGecikmeOrani = spnOran.Value
         }));
         if (kaydedildi)
             DialogResult = DialogResult.OK;

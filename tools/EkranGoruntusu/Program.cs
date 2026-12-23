@@ -10,6 +10,8 @@ namespace EkranGoruntusu;
 /// <summary>
 /// Rapor için yardımcı araç: geçici bir örnek veritabanı kurar, tüm formların görüntüsünü
 /// docs/ekran-goruntuleri, örnek PDF'leri docs/ornek-pdf klasörüne kaydeder.
+/// Görüntü ekrandan değil doğrudan formun kendisinden alındığı için DevExpress'in deneme sürümü
+/// penceresi açılsa bile görüntülere girmez; pencere kapatılınca araç devam eder.
 /// </summary>
 internal static class Program
 {
@@ -17,7 +19,7 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        ApartmanYonetim.UI.Program.TurkceKulturAyarla();
+        ApartmanYonetim.UI.Program.ArayuzuHazirla();
 
         string kok = ProjeKokunuBul();
         string resimKlasoru = Path.Combine(kok, "docs", "ekran-goruntuleri");
@@ -149,6 +151,7 @@ internal static class Program
     /// <summary>Formu, çalışan kişiyi rahatsız etmemesi için ekranın dışında açar.</summary>
     private static void Goster(Form form)
     {
+        form.ShowInTaskbar = false;
         form.StartPosition = FormStartPosition.Manual;
         form.Location = new Point(-5000, 100);
         form.Show();

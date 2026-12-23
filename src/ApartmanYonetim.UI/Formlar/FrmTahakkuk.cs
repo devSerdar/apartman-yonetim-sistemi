@@ -28,7 +28,7 @@ public partial class FrmTahakkuk : FrmTaban
         List<Donem> donemler = _aidatServisi.DonemleriListele();
         Donem oneri = donemler.Count > 0 ? donemler[0].AyEkle(1) : Donem.TarihtenOlustur(DateTime.Today);
         cmbAy.DegeriSec(oneri.Ay);
-        nudYil.Value = oneri.Yil;
+        spnYil.Value = oneri.Yil;
 
         ApartmanAyari ayar = _aidatServisi.AyarGetir();
         lblBilgi.Text = $"Seçilen ayda oturulan her daireye {Bicim.Para(ayar.AylikAidat)} aidat yazılır. " +
@@ -36,9 +36,16 @@ public partial class FrmTahakkuk : FrmTaban
             "Bu döneme ait borcu bulunan daireler atlanır.";
     }
 
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Ay" => cmbAy,
+        "Yıl" => spnYil,
+        _ => null
+    };
+
     private void btnKaydet_Click(object sender, EventArgs e)
     {
-        var donem = new Donem((int)nudYil.Value, cmbAy.SeciliDeger<int>() ?? 1);
+        var donem = new Donem((int)spnYil.Value, cmbAy.SeciliDeger<int>() ?? 1);
         if (Dene(() => Sonuc = _aidatServisi.TopluTahakkuk(donem)))
             DialogResult = DialogResult.OK;
     }

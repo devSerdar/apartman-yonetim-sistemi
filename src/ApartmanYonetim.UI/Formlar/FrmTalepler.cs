@@ -2,6 +2,8 @@
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraGrid.Views.Base;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -21,22 +23,22 @@ public partial class FrmTalepler : FrmTaban
         btnYeni.Visible = yalnizKendisi;
         btnYanitla.Visible = kullanici.TalepYanitlayabilir;
         colDaire.Visible = colSakin.Visible = !yalnizKendisi;
-        Tema.TabloyuHazirla(dgvTalepler);
+        Tema.TabloyuHazirla(gvTalepler);
         cmbDurum.Doldur(EnumYardimcisi.Secenekler<TalepDurumu>(), "Tümü");
     }
 
     protected override void VerileriYukle()
     {
-        dgvTalepler.DataSource = _talepServisi.Listele(_sakinId, cmbDurum.SeciliDeger<TalepDurumu>());
+        grdTalepler.DataSource = _talepServisi.Listele(_sakinId, cmbDurum.SeciliDeger<TalepDurumu>());
         SeciliyiGoster();
     }
 
     private void SeciliyiGoster()
     {
-        var talep = dgvTalepler.CurrentRow?.DataBoundItem as Talep;
-        rtbAciklama.Text = talep?.Aciklama ?? "";
-        rtbYanit.Text = talep is null ? "" : talep.Yanit.Length > 0 ? talep.Yanit : "Henüz yanıt verilmedi.";
-        lblYanit.Text = talep?.YanitTarihi is DateTime tarih ? $"Yönetici yanıtı ({Bicim.Tarih(tarih)})" : "Yönetici yanıtı";
+        var talep = gvTalepler.GetFocusedRow() as Talep;
+        mmoAciklama.Text = talep?.Aciklama ?? "";
+        mmoYanit.Text = talep is null ? "" : talep.Yanit.Length > 0 ? talep.Yanit : "Henüz yanıt verilmedi.";
+        grpYanit.Text = talep?.YanitTarihi is DateTime tarih ? $"Yönetici yanıtı ({Bicim.Tarih(tarih)})" : "Yönetici yanıtı";
     }
 
     private void Filtre_Degisti(object sender, EventArgs e)
@@ -45,7 +47,7 @@ public partial class FrmTalepler : FrmTaban
             Dene(VerileriYukle);
     }
 
-    private void dgvTalepler_SelectionChanged(object sender, EventArgs e) => SeciliyiGoster();
+    private void gvTalepler_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => SeciliyiGoster();
 
     private void btnYeni_Click(object sender, EventArgs e)
     {
@@ -55,15 +57,15 @@ public partial class FrmTalepler : FrmTaban
 
     private void btnYanitla_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvTalepler, out Talep? talep))
+        if (SeciliyiAl(gvTalepler, out Talep? talep))
             PencereAc(new FrmTalepYanit(_talepServisi, talep));
     }
 
-    private void dgvTalepler_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+    private void gvTalepler_RowCellStyle(object sender, RowCellStyleEventArgs e)
     {
-        if (e.ColumnIndex != colDurum.Index || dgvTalepler.Rows[e.RowIndex].DataBoundItem is not Talep talep)
+        if (e.Column != colDurum || gvTalepler.GetRow(e.RowHandle) is not Talep talep)
             return;
-        e.CellStyle!.ForeColor = e.CellStyle.SelectionForeColor = talep.Durum switch
+        e.Appearance.ForeColor = talep.Durum switch
         {
             TalepDurumu.Acik => Tema.Uyari,
             TalepDurumu.Islemde => Tema.Bekliyor,

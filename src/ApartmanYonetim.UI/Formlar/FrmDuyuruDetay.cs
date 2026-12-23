@@ -24,6 +24,13 @@ public partial class FrmDuyuruDetay : FrmTaban
         chkOnemli.Checked = _duyuru.Onemli;
     }
 
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Başlık" => txtBaslik,
+        "İçerik" => txtIcerik,
+        _ => null
+    };
+
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() =>

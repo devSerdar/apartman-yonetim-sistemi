@@ -1,9 +1,13 @@
 ﻿using System.Globalization;
+using System.Resources;
 using ApartmanYonetim.Core.Servisler;
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Veri;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Formlar;
+using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.Utils.Localization;
+using DevExpress.XtraEditors;
 
 namespace ApartmanYonetim.UI;
 
@@ -13,7 +17,7 @@ public static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        TurkceKulturAyarla();
+        ArayuzuHazirla();
 
         // Beklenmeyen bir hata olursa program kapanmaz, kullanıcıya bilgi verilir.
         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
@@ -75,6 +79,15 @@ public static class Program
         return servisler;
     }
 
+    /// <summary>Dil ve tema ayarları; ilk DevExpress kontrolü oluşturulmadan önce çağrılmalıdır.</summary>
+    public static void ArayuzuHazirla()
+    {
+        TurkceKulturAyarla();
+        // DevExpress'in kendi metinleri (takvim, arama paneli, Evet / Hayır düğmeleri) projedeki Türkçe kaynaktan okunur.
+        XtraLocalizer.UserResourceManager = new ResourceManager("ApartmanYonetim.UI.DevExpress_Localization", typeof(Program).Assembly);
+        Tema.Uygula();
+    }
+
     /// <summary>Para ve tarihlerin bilgisayarın dilinden bağımsız olarak Türkçe görünmesini sağlar.</summary>
     public static void TurkceKulturAyarla()
     {
@@ -106,6 +119,8 @@ public static class Program
     }
 
     private static void HataGoster(Exception hata)
-        => MessageBox.Show($"Beklenmeyen bir hata oluştu:\n\n{hata.Message}", "Apartman Yönetim Sistemi",
+    {
+        XtraMessageBox.Show($"Beklenmeyen bir hata oluştu:\n\n{hata.Message}", "Apartman Yönetim Sistemi",
             MessageBoxButtons.OK, MessageBoxIcon.Error);
+    }
 }

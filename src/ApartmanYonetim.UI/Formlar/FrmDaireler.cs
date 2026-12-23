@@ -1,6 +1,7 @@
 ﻿using ApartmanYonetim.Core.Servisler;
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraGrid.Views.Base;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -13,30 +14,30 @@ public partial class FrmDaireler : FrmTaban
     {
         InitializeComponent();
         _daireServisi = daireServisi;
-        Tema.TabloyuHazirla(dgvBloklar);
-        Tema.TabloyuHazirla(dgvDaireler);
+        Tema.TabloyuHazirla(gvBloklar);
+        Tema.TabloyuHazirla(gvDaireler);
     }
 
-    private Blok? SeciliBlok => dgvBloklar.CurrentRow?.DataBoundItem as Blok;
+    private Blok? SeciliBlok => gvBloklar.GetFocusedRow() as Blok;
 
     protected override void VerileriYukle()
     {
-        int seciliSatir = dgvBloklar.CurrentRow?.Index ?? 0;
+        int seciliSatir = gvBloklar.FocusedRowHandle;
         List<Blok> bloklar = _daireServisi.BloklariListele();
-        dgvBloklar.DataSource = bloklar;
-        if (seciliSatir < bloklar.Count)
-            dgvBloklar.CurrentCell = dgvBloklar.Rows[seciliSatir].Cells[0];
+        grdBloklar.DataSource = bloklar;
+        if (seciliSatir >= 0 && seciliSatir < bloklar.Count)
+            gvBloklar.FocusedRowHandle = seciliSatir;
         DaireleriGoster();
     }
 
     private void DaireleriGoster()
     {
         bool tumu = chkTumBloklar.Checked || SeciliBlok is null;
-        dgvDaireler.DataSource = _daireServisi.DaireleriListele(tumu ? null : SeciliBlok!.Id);
-        lblDaireler.Text = tumu ? "Daireler - Tüm bloklar" : $"Daireler - {SeciliBlok!.Ad}";
+        grdDaireler.DataSource = _daireServisi.DaireleriListele(tumu ? null : SeciliBlok!.Id);
+        grpDaireler.Text = tumu ? "Daireler - Tüm bloklar" : $"Daireler - {SeciliBlok!.Ad}";
     }
 
-    private void dgvBloklar_SelectionChanged(object sender, EventArgs e) => Dene(DaireleriGoster);
+    private void gvBloklar_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => Dene(DaireleriGoster);
 
     private void chkTumBloklar_CheckedChanged(object sender, EventArgs e) => Dene(DaireleriGoster);
 
@@ -45,13 +46,13 @@ public partial class FrmDaireler : FrmTaban
 
     private void btnBlokDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvBloklar, out Blok? blok))
+        if (SeciliyiAl(gvBloklar, out Blok? blok))
             PencereAc(new FrmBlokDetay(_daireServisi, blok));
     }
 
     private void btnBlokSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvBloklar, out Blok? blok) && Onayla($"{blok.Ad} silinsin mi?")
+        if (SeciliyiAl(gvBloklar, out Blok? blok) && Onayla($"{blok.Ad} silinsin mi?")
             && Dene(() => _daireServisi.BlokSil(blok.Id)))
             Dene(VerileriYukle);
     }
@@ -66,19 +67,19 @@ public partial class FrmDaireler : FrmTaban
 
     private void btnDaireDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvDaireler, out Daire? daire))
+        if (SeciliyiAl(gvDaireler, out Daire? daire))
             PencereAc(new FrmDaireDetay(_daireServisi, daire));
     }
 
-    private void dgvDaireler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+    private void gvDaireler_DoubleClick(object sender, EventArgs e)
     {
-        if (e.RowIndex >= 0)
+        if (SatiraTiklandi(sender, e))
             btnDaireDuzenle_Click(sender, e);
     }
 
     private void btnDaireSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvDaireler, out Daire? daire) && Onayla($"{daire.Etiket} silinsin mi?")
+        if (SeciliyiAl(gvDaireler, out Daire? daire) && Onayla($"{daire.Etiket} silinsin mi?")
             && Dene(() => _daireServisi.DaireSil(daire.Id)))
             Dene(VerileriYukle);
     }

@@ -22,11 +22,17 @@ public partial class FrmTalepYanit : FrmTaban
     {
         lblKonu.Text = _talep.Baslik;
         lblGonderen.Text = $"{_talep.SakinAdi}, {_talep.DaireEtiketi}  |  {Bicim.Tarih(_talep.Tarih)}  |  {_talep.TurAdi}";
-        rtbTalep.Text = _talep.Aciklama;
+        mmoTalep.Text = _talep.Aciklama;
         cmbDurum.Doldur(EnumYardimcisi.Secenekler<TalepDurumu>());
         cmbDurum.DegeriSec(_talep.Durum);
         txtYanit.Text = _talep.Yanit;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Yanıt" => txtYanit,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {

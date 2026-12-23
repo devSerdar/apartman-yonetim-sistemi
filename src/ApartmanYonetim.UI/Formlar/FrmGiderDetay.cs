@@ -16,7 +16,7 @@ public partial class FrmGiderDetay : FrmTaban
         InitializeComponent();
         _giderServisi = giderServisi;
         _gider = gider;
-        dtpTarih.MinDate = Donem.EnErkenTarih;
+        dteTarih.Properties.MinValue = Donem.EnErkenTarih;
         Text = gider.YeniMi ? "Yeni Gider" : "Gider Düzenle";
     }
 
@@ -24,18 +24,26 @@ public partial class FrmGiderDetay : FrmTaban
     {
         cmbKategori.Doldur(EnumYardimcisi.Secenekler<GiderKategorisi>());
         cmbKategori.DegeriSec(_gider.Kategori);
-        dtpTarih.Value = _gider.Tarih;
-        nudTutar.Value = _gider.Tutar;
+        dteTarih.DateTime = _gider.Tarih;
+        spnTutar.Value = _gider.Tutar;
         txtAciklama.Text = _gider.Aciklama;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Tarih" => dteTarih,
+        "Tutar" => spnTutar,
+        "Açıklama" => txtAciklama,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() =>
         {
             _gider.Kategori = cmbKategori.SeciliDeger<GiderKategorisi>() ?? GiderKategorisi.Diger;
-            _gider.Tarih = dtpTarih.Value;
-            _gider.TutarBelirle(nudTutar.Value);
+            _gider.Tarih = dteTarih.DateTime;
+            _gider.TutarBelirle(spnTutar.Value);
             _gider.Aciklama = txtAciklama.Text;
             _giderServisi.Kaydet(_gider);
         });

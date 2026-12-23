@@ -27,50 +27,59 @@ public partial class FrmSakinDetay : FrmTaban
     protected override void VerileriYukle()
     {
         cmbTip.Doldur(EnumYardimcisi.Secenekler<SakinTipi>());
-        cmbDaire.Doldur(_daireServisi.DaireleriListele().Select(d => new Secenek<int>(d.Id, $"{d.Etiket} ({d.DurumAdi})")));
+        lueDaire.Doldur(_daireServisi.DaireleriListele());
+        dteGiris.DateTime = DateTime.Today;
         if (_mevcut is null)
             return;
 
         cmbTip.DegeriSec(_mevcut.Tip);
         cmbTip.Enabled = false; // Tip, nesnenin sınıfını belirlediği için sonradan değiştirilemez.
-        cmbDaire.DegeriSec(_mevcut.DaireId);
+        lueDaire.EditValue = _mevcut.DaireId;
         txtAd.Text = _mevcut.Ad;
         txtSoyad.Text = _mevcut.Soyad;
         txtTelefon.Text = _mevcut.Telefon;
         txtEposta.Text = _mevcut.Eposta;
-        dtpGiris.Value = _mevcut.GirisTarihi;
+        dteGiris.DateTime = _mevcut.GirisTarihi;
         if (_mevcut is EvSahibi evSahibi)
             txtTapuNo.Text = evSahibi.TapuNo;
-        else if (_mevcut is Kiraci { SozlesmeBitisTarihi: DateTime bitis })
-        {
-            dtpSozlesme.Value = bitis;
-            dtpSozlesme.Checked = true;
-        }
+        else if (_mevcut is Kiraci kiraci)
+            dteSozlesme.EditValue = kiraci.SozlesmeBitisTarihi;
     }
 
     /// <summary>Seçilen tipe göre tapu no veya sözleşme alanını gösterir.</summary>
     private void cmbTip_SelectedIndexChanged(object sender, EventArgs e)
     {
         bool kiraci = SeciliTip == SakinTipi.Kiraci;
-        lblSozlesme.Visible = dtpSozlesme.Visible = kiraci;
+        lblSozlesme.Visible = dteSozlesme.Visible = kiraci;
         lblTapuNo.Visible = txtTapuNo.Visible = !kiraci;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Ad" => txtAd,
+        "Soyad" => txtSoyad,
+        "Telefon" => txtTelefon,
+        "E-posta" => txtEposta,
+        "Giriş tarihi" => dteGiris,
+        "Tapu no" => txtTapuNo,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() =>
         {
             Sakin sakin = _mevcut ?? (SeciliTip == SakinTipi.Kiraci ? new Kiraci() : new EvSahibi());
-            sakin.DaireId = cmbDaire.SeciliDeger<int>() ?? 0;
+            sakin.DaireId = lueDaire.SeciliId() ?? 0;
             sakin.Ad = txtAd.Text;
             sakin.Soyad = txtSoyad.Text;
             sakin.Telefon = txtTelefon.Text;
             sakin.Eposta = txtEposta.Text;
-            sakin.GirisTarihi = dtpGiris.Value;
+            sakin.GirisTarihi = dteGiris.DateTime;
             if (sakin is EvSahibi evSahibi)
                 evSahibi.TapuNo = txtTapuNo.Text;
             else if (sakin is Kiraci kiraci)
-                kiraci.SozlesmeBitisTarihi = dtpSozlesme.Checked ? dtpSozlesme.Value.Date : null;
+                kiraci.SozlesmeBitisTarihi = (dteSozlesme.EditValue as DateTime?)?.Date;
             _sakinServisi.Kaydet(sakin);
         });
         if (kaydedildi)
