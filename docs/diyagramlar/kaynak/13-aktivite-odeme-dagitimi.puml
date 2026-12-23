@@ -1,7 +1,10 @@
 @startuml
 !include stil.iuml
 start
-:Seçilen borçları dönem sırasına diz (en eski önce)
+:Tekrarları ayıklanmış borç listesini
+dönem sırasıyla al (en eski önce);
+:Odeme nesnesini oluştur
+(tarih 01.01.2000 – 31.12.2100 arasında olmalı)
 kalanPara = ödenen tutar;
 while (kalanPara > 0 ve sırada borç var mı?) is (evet)
   :Sıradaki aidatı al

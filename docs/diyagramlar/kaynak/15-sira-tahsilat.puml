@@ -15,10 +15,12 @@ participant ":IOdeme\nRepository" as OR
 U -> F ++ : btnTahsilEt_\nClick()
 F -> U : Onayla(soru)
 F -> T ++ : TahsilatYap(\naidatIdleri, tutar,\nyontem, tarih,\naciklama)
-loop her aidat Id için
+loop tekrarsız her aidat Id için
   T -> AR ++ : Getir(id)
   AR --> T -- : aidat
 end
+T -> A ++ : AyniMakbuzaYazilabilir(diger)
+A --> T -- : bool
 T -> Y ++ : Getir()
 Y --> T -- : ApartmanAyari
 T -> A ++ : ToplamBorc(tarih, oran)

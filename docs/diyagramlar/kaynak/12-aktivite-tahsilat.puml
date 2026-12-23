@@ -6,10 +6,11 @@ start
 :Tahsilat ekranında
 daireyi seçer;
 |Sistem|
-:Ödenmemiş borçları gecikme bedeliyle listele;
+:Ödenmemiş borçları listele, en eski borç ile aynı
+daire ve sakine ait olanları işaretli getir;
 |Yönetici|
 repeat
-:Borçları işaretler,
+:Seçimi düzenler,
 tutar, yöntem ve
 tarihi girip onaylar;
 |Sistem|

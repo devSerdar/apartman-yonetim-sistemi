@@ -20,10 +20,10 @@ if (Dönem, gelecek aydan\ndaha ileri mi?) then (evet)
 else (hayır)
   :Aylık aidatı ve son ödeme gününü
   ayarlardan oku;
-  :Giriş tarihi dönem sonunu geçmeyen aktif
-  sakinleri getir, daireye göre grupla;
-  :Her daire için sorumluyu seç
-  (kiracı varsa kiracı, yoksa ev sahibi);
+  :Tüm sakinlerden seçilen dönemde oturanları
+  bul (DonemdeOturduMu), daireye göre grupla;
+  :Her daire için sorumluyu seç: önce kiracı,
+  yoksa ev sahibi. Birden çoksa en son oturan;
   if (Oturulan\ndaire var mı?) then (hayır)
     #FDECEC:Uyarı:
     Oturulan daire

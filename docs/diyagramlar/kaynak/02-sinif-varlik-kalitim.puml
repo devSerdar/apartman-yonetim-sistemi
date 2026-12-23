@@ -28,7 +28,9 @@ abstract class Sakin {
   {abstract} + AidatSorumlulukSirasi : int
   {abstract} + EkBilgi : string
   + Unvan : string
+  + DonemdeOturduMu(donem) : bool
   + CikisYap(tarih)
+  + CikisiGeriAl()
 }
 class EvSahibi {
   + TapuNo : string
@@ -45,18 +47,25 @@ abstract class Kullanici {
   ~ ParolaTuzu : string
   {abstract} + Rol : KullaniciRolu
   {abstract} + GorunenAd : string
+  {abstract} + DuyuruYonetebilir : bool
+  {abstract} + TalepYanitlayabilir : bool
+  {abstract} + BagliSakinId : int?
   {abstract} + YetkisiVarMi(modul) : bool
   + ParolaBelirle(parola)
   + ParolaDogruMu(parola) : bool
 }
 class YoneticiKullanici {
-  + Rol : KullaniciRolu
-  + GorunenAd : string
+  + DuyuruYonetebilir = true
+  + TalepYanitlayabilir = true
+  + BagliSakinId = null
   + YetkisiVarMi(modul) : bool
 }
 class SakinKullanici {
   + SakinId : int
   + SakinAdi : string
+  + DuyuruYonetebilir = false
+  + TalepYanitlayabilir = false
+  + BagliSakinId = SakinId
   + YetkisiVarMi(modul) : bool
 }
 abstract class HesapKalemi {

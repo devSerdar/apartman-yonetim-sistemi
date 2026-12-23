@@ -15,13 +15,17 @@ class Daire {
   + Metrekare : int
   + Durum : DaireDurumu
   + Etiket : string
+  + DoluluguGuncelle(sakinler)
+  + TadilatBelirle(tadilatta)
 }
 abstract class Sakin {
   + DaireId : int
   + AdSoyad : string
   {abstract} + Tip : SakinTipi
   {abstract} + AidatSorumlulukSirasi : int
+  + DonemdeOturduMu(donem)
   + CikisYap(tarih)
+  + CikisiGeriAl()
 }
 class SakinKullanici {
   + SakinId : int
@@ -46,6 +50,7 @@ class Aidat {
   + DevredenGecikme : decimal
   + KalanAnapara : decimal
   + Durum : OdemeDurumu
+  + AyniMakbuzaYazilabilir(diger) : bool
   + GecikmeBedeli(tarih, aylikOran) : decimal
   + ToplamBorc(tarih, aylikOran) : decimal
   + OdemeUygula(odenen, tarih, aylikOran) : OdemeKalemi
@@ -66,6 +71,8 @@ class OdemeKalemi {
   + Toplam : decimal
 }
 class Donem <<struct>> {
+  {static} + EnErkenTarih : DateTime
+  {static} + EnGecTarih : DateTime
   + Yil : int
   + Ay : int
   + Kod : string

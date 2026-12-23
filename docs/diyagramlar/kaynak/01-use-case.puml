@@ -21,6 +21,7 @@ rectangle "Apartman Yönetim Sistemi" {
   usecase "Tahsilat yap" as TH
   usecase "Kullanıcı parolasını\nsıfırla" as PS
   usecase "Sakini taşındı\nolarak işaretle" as TA
+  usecase "Taşındı işlemini\ngeri al" as TA2
   usecase "Gecikme bedelini\nhesapla" as GB
   usecase "Makbuzu PDF\nolarak kaydet" as MK
   usecase "Borç ve ödeme\ngeçmişini görüntüle" as BG
@@ -49,6 +50,7 @@ Y -- PD
 Y -- G
 KY <.. PS : <<extend>>
 SY <.. TA : <<extend>>
+SY <.. TA2 : <<extend>>
 RB ..> GB : <<include>>
 AL ..> GB : <<include>>
 TH ..> GB : <<include>>

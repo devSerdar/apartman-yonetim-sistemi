@@ -13,9 +13,11 @@ class SakinServisi {
   + Ara(metin, tip, aktif) : List<Sakin>
   + Kaydet(sakin)
   + TasindiYap(sakinId, tarih)
+  + TasindiGeriAl(sakinId)
   + Sil(sakinId)
 }
 class AidatServisi {
+  + AyarlarDegisti : EventHandler <<event>>
   + TopluTahakkuk(donem) : TahakkukSonucu
   + Listele(filtre, tarih) : List<BorcSatiri>
   + DaireninBorclari(daireId, tarih)
@@ -24,6 +26,7 @@ class AidatServisi {
   + Sil(aidatId)
 }
 class TahsilatServisi {
+  {static} + VarsayilanSecim(borclar)
   + TahsilatYap(aidatIdleri, tutar,
   yontem, tarih, aciklama) : Odeme
   + SonOdemeler(adet) : List<Odeme>

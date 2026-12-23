@@ -2,11 +2,13 @@
 !include stil.iuml
 left to right direction
 skinparam nodesep 12
-skinparam ranksep 38
-interface "IRepository<T>" as IR <<interface>> {
+skinparam ranksep 34
+interface "IEklemeliRepository<T>" as IER <<interface>> {
   + Getir(id) : T?
   + TumunuGetir() : List<T>
   + Ekle(varlik)
+}
+interface "IRepository<T>" as IR <<interface>> {
   + Guncelle(varlik)
   + Sil(id)
 }
@@ -25,55 +27,61 @@ interface IAidatRepository <<interface>> {
   + DaireyeGoreGetir(daireId)
   + SakineGoreGetir(sakinId)
 }
+interface ITalepRepository <<interface>> {
+  + SakineGoreGetir(sakinId)
+}
 interface IOdemeRepository <<interface>> {
   + SakineGoreGetir(sakinId)
   + SonrakiMakbuzNo(yil)
 }
-interface ITalepRepository <<interface>> {
-  + SakineGoreGetir(sakinId)
-}
+class BlokRepository
+class GiderRepository
+class DuyuruRepository
 class DaireRepository
 class SakinRepository
 class KullaniciRepository
 class AidatRepository
-class OdemeRepository
 class TalepRepository
-class BlokRepository
-class GiderRepository
-class DuyuruRepository
+class OdemeRepository
 abstract class "SqliteRepository<T>" as SR {
+  + Guncelle(varlik)
+  + Sil(id)
+}
+abstract class "SqliteEklemeliRepository<T>" as SER {
   # Vt : Veritabani
   {abstract} # Tablo : string
   # SecimSorgusu : string
+  # Siralama : string
   {abstract} # Donustur(okuyucu) : T
   {abstract} # KolonDegerleri(varlik)
   # Sorgula(kosul, parametreler)
   + Getir(id) : T?
   + TumunuGetir() : List<T>
   + Ekle(varlik)
-  + Guncelle(varlik)
-  + Sil(id)
 }
+IER <|-- IR
 IR <|-- IDaireRepository
 IR <|-- ISakinRepository
 IR <|-- IKullaniciRepository
 IR <|-- IAidatRepository
-IR <|-- IOdemeRepository
 IR <|-- ITalepRepository
+IER <|-- IOdemeRepository
 IDaireRepository <|.. DaireRepository
 ISakinRepository <|.. SakinRepository
 IKullaniciRepository <|.. KullaniciRepository
 IAidatRepository <|.. AidatRepository
-IOdemeRepository <|.. OdemeRepository
 ITalepRepository <|.. TalepRepository
+IOdemeRepository <|.. OdemeRepository
+BlokRepository --|> SR
+GiderRepository --|> SR
+DuyuruRepository --|> SR
 DaireRepository --|> SR
 SakinRepository --|> SR
 KullaniciRepository --|> SR
 AidatRepository --|> SR
-OdemeRepository --|> SR
 TalepRepository --|> SR
-BlokRepository --|> SR
-GiderRepository --|> SR
-DuyuruRepository --|> SR
+SR --|> SER
+OdemeRepository --|> SER
 IR <|.. SR
+IER <|.. SER
 @enduml

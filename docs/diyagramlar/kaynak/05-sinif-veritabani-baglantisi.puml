@@ -21,9 +21,10 @@ class Veritabani <<sealed>> {
   + IslemYap(islem : Action)
   + Dispose()
 }
-abstract class "SqliteRepository<T>" as SR {
+abstract class "SqliteEklemeliRepository<T>" as SER {
   # Vt : Veritabani
 }
+abstract class "SqliteRepository<T>" as SR
 class AyarRepository {
   - _vt : Veritabani
   + Getir() : ApartmanAyari
@@ -36,7 +37,8 @@ class VeritabaniSemasi <<static>> {
 IIslemYoneticisi <|.. Veritabani
 IDisposable <|.. Veritabani
 IAyarRepository <|.. AyarRepository
-SR -up-> Veritabani
+SER -up-> Veritabani
+SER <|-- SR
 AyarRepository -up-> Veritabani
 VeritabaniSemasi .up.> Veritabani
 @enduml
