@@ -1,0 +1,19 @@
+# Derleme çıktıları
+bin/
+obj/
+publish/
+TestResults/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Yerel veritabanı
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Rapor şablonu
+NTP-Rapor Dosyası.docx

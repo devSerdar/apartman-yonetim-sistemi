@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationDefaultFont>Segoe UI, 9.75pt</ApplicationDefaultFont>
+    <ApplicationIcon>apartman.ico</ApplicationIcon>
+    <AssemblyTitle>Apartman Yönetim Sistemi</AssemblyTitle>
+    <Product>Apartman Yönetim Sistemi</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="apartman.ico" LogicalName="ApartmanYonetim.UI.Yardimcilar.apartman.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ApartmanYonetim.Core\ApartmanYonetim.Core.csproj" />
+  </ItemGroup>
+
+</Project>
