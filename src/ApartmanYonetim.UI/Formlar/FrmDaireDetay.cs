@@ -21,8 +21,8 @@ public partial class FrmDaireDetay : FrmTaban
 
     protected override void VerileriYukle()
     {
-        cmbBlok.Doldur(_daireServisi.BloklariListele().Select(b => new Secenek<int>(b.Id, b.Ad)));
-        cmbTip.Items.AddRange(Daire.Tipler.ToArray());
+        lueBlok.Doldur(_daireServisi.BloklariListele());
+        cmbTip.Properties.Items.AddRange(Daire.Tipler.ToArray());
 
         // "Dolu" durumu sakin kaydıyla belirlenir; elle yalnızca Boş / Tadilatta seçilebilir.
         bool dolu = _daire.Durum == DaireDurumu.Dolu;
@@ -30,23 +30,32 @@ public partial class FrmDaireDetay : FrmTaban
             .Where(s => dolu == (s.Deger == DaireDurumu.Dolu)));
         cmbDurum.Enabled = !dolu;
 
-        cmbBlok.DegeriSec(_daire.BlokId);
+        lueBlok.EditValue = _daire.BlokId;
         cmbTip.SelectedItem = _daire.Tip;
         cmbDurum.DegeriSec(_daire.Durum);
-        nudNo.Value = _daire.No;
-        nudKat.Value = _daire.Kat;
-        nudMetrekare.Value = _daire.Metrekare;
+        spnNo.Value = _daire.No;
+        spnKat.Value = _daire.Kat;
+        spnMetrekare.Value = _daire.Metrekare;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Daire no" => spnNo,
+        "Kat" => spnKat,
+        "Daire tipi" => cmbTip,
+        "Metrekare" => spnMetrekare,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() =>
         {
-            _daire.BlokId = cmbBlok.SeciliDeger<int>() ?? 0;
-            _daire.No = (int)nudNo.Value;
-            _daire.Kat = (int)nudKat.Value;
+            _daire.BlokId = lueBlok.SeciliId() ?? 0;
+            _daire.No = (int)spnNo.Value;
+            _daire.Kat = (int)spnKat.Value;
             _daire.Tip = cmbTip.Text;
-            _daire.Metrekare = (int)nudMetrekare.Value;
+            _daire.Metrekare = (int)spnMetrekare.Value;
             if (cmbDurum.Enabled) // Dolu dairede durum seçilemez.
                 _daire.TadilatBelirle(cmbDurum.SeciliDeger<DaireDurumu>() == DaireDurumu.Tadilatta);
             _daireServisi.DaireKaydet(_daire);

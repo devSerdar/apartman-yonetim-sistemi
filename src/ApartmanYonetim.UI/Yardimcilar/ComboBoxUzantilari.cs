@@ -1,32 +1,36 @@
-﻿using ApartmanYonetim.Core.Yardimcilar;
+﻿using ApartmanYonetim.Core.Varliklar;
+using ApartmanYonetim.Core.Yardimcilar;
+using DevExpress.XtraEditors;
 
 namespace ApartmanYonetim.UI.Yardimcilar;
 
-/// <summary>ComboBox'ları <see cref="Secenek{T}"/> nesneleriyle doldurup okumak için uzantı metotları.</summary>
+/// <summary>
+/// Açılır listeleri doldurup okumak için uzantı metotları: ComboBoxEdit sabit seçenekleri
+/// (<see cref="Secenek{T}"/>), LookUpEdit ise veritabanı kayıtlarını gösterir.
+/// </summary>
 public static class ComboBoxUzantilari
 {
     /// <summary>Listeyi doldurur. "tumu" verilirse en üste seçim yapılmadığını belirten satır ekler.</summary>
-    public static void Doldur<T>(this ComboBox liste, IEnumerable<Secenek<T>> secenekler, string? tumu = null)
+    public static void Doldur<T>(this ComboBoxEdit liste, IEnumerable<Secenek<T>> secenekler, string? tumu = null)
     {
-        liste.BeginUpdate();
-        liste.Items.Clear();
+        liste.Properties.Items.BeginUpdate();
+        liste.Properties.Items.Clear();
         if (tumu is not null)
-            liste.Items.Add(tumu);
+            liste.Properties.Items.Add(tumu);
         foreach (Secenek<T> secenek in secenekler)
-            liste.Items.Add(secenek);
-        liste.EndUpdate();
-        if (liste.Items.Count > 0)
-            liste.SelectedIndex = 0;
+            liste.Properties.Items.Add(secenek);
+        liste.Properties.Items.EndUpdate();
+        liste.SelectedIndex = liste.Properties.Items.Count > 0 ? 0 : -1;
     }
 
     /// <summary>Seçili değeri verir; "Tümü" satırı seçiliyse veya liste boşsa null döner.</summary>
-    public static T? SeciliDeger<T>(this ComboBox liste) where T : struct
+    public static T? SeciliDeger<T>(this ComboBoxEdit liste) where T : struct
         => liste.SelectedItem is Secenek<T> secenek ? secenek.Deger : null;
 
     /// <summary>Verilen değere sahip satırı seçer; bulunamazsa seçim değişmez.</summary>
-    public static void DegeriSec<T>(this ComboBox liste, T deger)
+    public static void DegeriSec<T>(this ComboBoxEdit liste, T deger)
     {
-        foreach (object oge in liste.Items)
+        foreach (object oge in liste.Properties.Items)
         {
             if (oge is Secenek<T> secenek && Equals(secenek.Deger, deger))
             {
@@ -35,4 +39,14 @@ public static class ComboBoxUzantilari
             }
         }
     }
+
+    /// <summary>LookUpEdit'e kayıtları bağlar ve ilk kaydı seçer. ValueMember tüm formlarda "Id"dir.</summary>
+    public static void Doldur<T>(this LookUpEdit liste, List<T> kayitlar) where T : Varlik
+    {
+        liste.Properties.DataSource = kayitlar;
+        liste.EditValue = kayitlar.Count > 0 ? kayitlar[0].Id : null;
+    }
+
+    /// <summary>LookUpEdit'te seçili kaydın kimliği; seçim yoksa null.</summary>
+    public static int? SeciliId(this LookUpEdit liste) => liste.EditValue as int?;
 }

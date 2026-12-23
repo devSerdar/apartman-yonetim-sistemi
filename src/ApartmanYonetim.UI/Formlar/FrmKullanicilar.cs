@@ -17,29 +17,29 @@ public partial class FrmKullanicilar : FrmTaban
         _kullaniciServisi = kullaniciServisi;
         _sakinServisi = sakinServisi;
         _oturumdaki = oturumdaki;
-        Tema.TabloyuHazirla(dgvKullanicilar);
+        Tema.TabloyuHazirla(gvKullanicilar);
     }
 
-    protected override void VerileriYukle() => dgvKullanicilar.DataSource = _kullaniciServisi.Listele();
+    protected override void VerileriYukle() => grdKullanicilar.DataSource = _kullaniciServisi.Listele();
 
     private void btnYeni_Click(object sender, EventArgs e)
         => PencereAc(new FrmKullaniciDetay(_kullaniciServisi, _sakinServisi, null));
 
     private void btnDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvKullanicilar, out Kullanici? kullanici))
+        if (SeciliyiAl(gvKullanicilar, out Kullanici? kullanici))
             PencereAc(new FrmKullaniciDetay(_kullaniciServisi, _sakinServisi, kullanici));
     }
 
-    private void dgvKullanicilar_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+    private void gvKullanicilar_DoubleClick(object sender, EventArgs e)
     {
-        if (e.RowIndex >= 0)
+        if (SatiraTiklandi(sender, e))
             btnDuzenle_Click(sender, e);
     }
 
     private void btnParola_Click(object sender, EventArgs e)
     {
-        if (!SeciliyiAl(dgvKullanicilar, out Kullanici? kullanici))
+        if (!SeciliyiAl(gvKullanicilar, out Kullanici? kullanici))
             return;
         using var pencere = new FrmParola(_kullaniciServisi, kullanici, eskiParolaIste: false);
         if (pencere.ShowDialog(this) != DialogResult.OK)
@@ -50,7 +50,7 @@ public partial class FrmKullanicilar : FrmTaban
 
     private void btnSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvKullanicilar, out Kullanici? kullanici)
+        if (SeciliyiAl(gvKullanicilar, out Kullanici? kullanici)
             && Onayla($"{kullanici.KullaniciAdi} hesabı silinsin mi?")
             && Dene(() => _kullaniciServisi.Sil(kullanici.Id, _oturumdaki.Id)))
             Dene(VerileriYukle);

@@ -28,21 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            hataSaglayici = new DevExpress.XtraEditors.DXErrorProvider.DXErrorProvider(components);
+            ((System.ComponentModel.ISupportInitialize)hataSaglayici).BeginInit();
             SuspendLayout();
+            // 
+            // hataSaglayici
+            // 
+            hataSaglayici.ContainerControl = this;
             // 
             // FrmTaban
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(800, 450);
-            Font = new Font("Segoe UI", 9.75F);
             Name = "FrmTaban";
             Text = "FrmTaban";
+            ((System.ComponentModel.ISupportInitialize)hataSaglayici).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
+        private DevExpress.XtraEditors.DXErrorProvider.DXErrorProvider hataSaglayici;
     }
 }

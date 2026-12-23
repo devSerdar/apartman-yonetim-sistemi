@@ -35,7 +35,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish başarısız oldu (kod $LASTEXITCODE)." }
 
     # Eksik olduğunda program ancak çalışırken hata vereceği için baştan denetlenir.
-    foreach ($ad in 'ApartmanYonetim.UI.exe', 'coreclr.dll', 'e_sqlite3.dll', 'questpdf_skia.dll', 'questpdf_qpdf.dll', 'questpdf_fonts_lato.br') {
+    foreach ($ad in 'ApartmanYonetim.UI.exe', 'coreclr.dll', 'e_sqlite3.dll', 'questpdf_skia.dll', 'questpdf_qpdf.dll', 'questpdf_fonts_lato.br',
+                     'DevExpress.XtraGrid.v26.2.dll', 'DevExpress.XtraBars.v26.2.dll', 'DevExpress.XtraEditors.v26.2.dll', 'ApartmanYonetim.UI.resources.dll') {
         if (-not (Get-ChildItem $publish -Recurse -Filter $ad)) { throw "Yayın çıktısında $ad yok." }
     }
 

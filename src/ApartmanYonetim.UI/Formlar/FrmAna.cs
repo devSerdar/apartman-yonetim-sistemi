@@ -1,13 +1,13 @@
 ﻿using ApartmanYonetim.Core.Varliklar;
-using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraBars.Navigation;
 
 namespace ApartmanYonetim.UI.Formlar;
 
 /// <summary>Ana pencere: solda menü, sağda seçilen bölümün formu.</summary>
 public partial class FrmAna : FrmTaban
 {
-    /// <summary>Menüdeki bir bölümün düğmesi ve o bölümün formunu üreten fonksiyon.</summary>
-    private record MenuOgesi(Button Dugme, Func<FrmTaban> FormUret);
+    /// <summary>Menüdeki bir bölümün öğesi ve o bölümün formunu üreten fonksiyon.</summary>
+    private record MenuOgesi(AccordionControlElement Oge, Func<FrmTaban> FormUret);
 
     private readonly UygulamaServisleri _servisler;
     private readonly Kullanici _kullanici;
@@ -35,17 +35,17 @@ public partial class FrmAna : FrmTaban
 
     private Dictionary<Modul, MenuOgesi> MenuyuOlustur() => new()
     {
-        [Modul.Gosterge] = new(btnGosterge, () => new FrmGosterge(_servisler.Ozet, _servisler.Duyurular, _servisler.Talepler)),
-        [Modul.Borclarim] = new(btnBorclarim, () => new FrmBorclarim(_servisler.Aidatlar, _servisler.Tahsilat, _servisler.Raporlar, (SakinKullanici)_kullanici)),
-        [Modul.Daireler] = new(btnDaireler, () => new FrmDaireler(_servisler.Daireler)),
-        [Modul.Sakinler] = new(btnSakinler, () => new FrmSakinler(_servisler.Sakinler, _servisler.Daireler)),
-        [Modul.Aidatlar] = new(btnAidatlar, () => new FrmAidatlar(_servisler.Aidatlar, _servisler.Daireler)),
-        [Modul.Tahsilat] = new(btnTahsilat, () => new FrmTahsilat(_servisler.Tahsilat, _servisler.Aidatlar, _servisler.Daireler, _servisler.Raporlar)),
-        [Modul.Giderler] = new(btnGiderler, () => new FrmGiderler(_servisler.Giderler)),
-        [Modul.Duyurular] = new(btnDuyurular, () => new FrmDuyurular(_servisler.Duyurular, _kullanici)),
-        [Modul.Talepler] = new(btnTalepler, () => new FrmTalepler(_servisler.Talepler, _kullanici)),
-        [Modul.Raporlar] = new(btnRaporlar, () => new FrmRaporlar(_servisler.Raporlar, _servisler.Aidatlar, _servisler.Giderler, _servisler.Tahsilat)),
-        [Modul.Kullanicilar] = new(btnKullanicilar, () => new FrmKullanicilar(_servisler.Kullanicilar, _servisler.Sakinler, _kullanici))
+        [Modul.Gosterge] = new(mnuGosterge, () => new FrmGosterge(_servisler.Ozet, _servisler.Duyurular, _servisler.Talepler)),
+        [Modul.Borclarim] = new(mnuBorclarim, () => new FrmBorclarim(_servisler.Aidatlar, _servisler.Tahsilat, _servisler.Raporlar, (SakinKullanici)_kullanici)),
+        [Modul.Daireler] = new(mnuDaireler, () => new FrmDaireler(_servisler.Daireler)),
+        [Modul.Sakinler] = new(mnuSakinler, () => new FrmSakinler(_servisler.Sakinler, _servisler.Daireler)),
+        [Modul.Aidatlar] = new(mnuAidatlar, () => new FrmAidatlar(_servisler.Aidatlar, _servisler.Daireler)),
+        [Modul.Tahsilat] = new(mnuTahsilat, () => new FrmTahsilat(_servisler.Tahsilat, _servisler.Aidatlar, _servisler.Daireler, _servisler.Raporlar)),
+        [Modul.Giderler] = new(mnuGiderler, () => new FrmGiderler(_servisler.Giderler)),
+        [Modul.Duyurular] = new(mnuDuyurular, () => new FrmDuyurular(_servisler.Duyurular, _kullanici)),
+        [Modul.Talepler] = new(mnuTalepler, () => new FrmTalepler(_servisler.Talepler, _kullanici)),
+        [Modul.Raporlar] = new(mnuRaporlar, () => new FrmRaporlar(_servisler.Raporlar, _servisler.Aidatlar, _servisler.Giderler, _servisler.Tahsilat)),
+        [Modul.Kullanicilar] = new(mnuKullanicilar, () => new FrmKullanicilar(_servisler.Kullanicilar, _servisler.Sakinler, _kullanici))
     };
 
     protected override void VerileriYukle()
@@ -54,7 +54,7 @@ public partial class FrmAna : FrmTaban
 
         // Hangi bölümlerin görüneceğine kullanıcı nesnesi karar verir (çok biçimlilik).
         foreach (var (modul, oge) in _menu)
-            oge.Dugme.Visible = _kullanici.YetkisiVarMi(modul);
+            oge.Oge.Visible = _kullanici.YetkisiVarMi(modul);
 
         SayfaAc(_kullanici.YetkisiVarMi(Modul.Gosterge) ? Modul.Gosterge : Modul.Borclarim);
     }
@@ -78,25 +78,23 @@ public partial class FrmAna : FrmTaban
         sayfa.SelectNextControl(null, forward: true, tabStopOnly: true, nested: true, wrap: false);
 
         lblBaslik.Text = sayfa.Text;
-        foreach (MenuOgesi oge in _menu.Values)
-        {
-            bool secili = oge == _menu[modul];
-            oge.Dugme.BackColor = secili ? Tema.Vurgu : Tema.MenuZemin;
-            oge.Dugme.ForeColor = secili ? Color.White : Tema.MenuYazi;
-        }
+        accMenu.SelectedElement = _menu[modul].Oge;
     }
 
-    private void btnMenu_Click(object sender, EventArgs e)
-        => SayfaAc(_menu.First(o => o.Value.Dugme == sender).Key);
+    private void accMenu_ElementClick(object sender, ElementClickEventArgs e)
+        => SayfaAc(_menu.First(o => o.Value.Oge == e.Element).Key);
 
-    private void btnParola_Click(object sender, EventArgs e)
+    /// <summary>Ekranın sağ alt köşesinde birkaç saniye görünen bildirim (AlertControl).</summary>
+    public void BildirimGoster(string baslik, string mesaj) => bildirim.Show(this, baslik, mesaj);
+
+    private void mnuParola_Click(object sender, EventArgs e)
     {
         using var pencere = new FrmParola(_servisler.Kullanicilar, _kullanici, eskiParolaIste: true);
         if (pencere.ShowDialog(this) == DialogResult.OK)
             Bilgilendir("Parolanız değiştirildi.");
     }
 
-    private void btnCikis_Click(object sender, EventArgs e)
+    private void mnuCikis_Click(object sender, EventArgs e)
     {
         OturumKapatildi = true;
         Close();

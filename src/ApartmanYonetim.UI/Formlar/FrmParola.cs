@@ -23,10 +23,17 @@ public partial class FrmParola : FrmTaban
             lblEski.Text = "Mevcut parola (sıfırlamada gerekmez)";
     }
 
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Parola" => txtYeni,
+        _ => null
+    };
+
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         if (txtYeni.Text != txtTekrar.Text)
         {
+            HatayiGoster(txtTekrar, "Yeni parolalar birbiriyle aynı değil.");
             Uyar("Yeni parolalar birbiriyle aynı değil.");
             return;
         }

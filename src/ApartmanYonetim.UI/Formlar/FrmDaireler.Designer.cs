@@ -28,337 +28,324 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            pnlBloklar = new Panel();
-            lblBloklar = new Label();
-            dgvBloklar = new DataGridView();
-            colBlokAd = new DataGridViewTextBoxColumn();
-            colBlokKat = new DataGridViewTextBoxColumn();
-            btnBlokEkle = new Button();
-            btnBlokDuzenle = new Button();
-            btnBlokSil = new Button();
-            pnlDaireler = new Panel();
-            lblDaireler = new Label();
-            chkTumBloklar = new CheckBox();
-            dgvDaireler = new DataGridView();
-            colBlok = new DataGridViewTextBoxColumn();
-            colNo = new DataGridViewTextBoxColumn();
-            colKat = new DataGridViewTextBoxColumn();
-            colTip = new DataGridViewTextBoxColumn();
-            colMetrekare = new DataGridViewTextBoxColumn();
-            colDurum = new DataGridViewTextBoxColumn();
-            btnDaireEkle = new Button();
-            btnDaireDuzenle = new Button();
-            btnDaireSil = new Button();
-            pnlBloklar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvBloklar).BeginInit();
-            pnlDaireler.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvDaireler).BeginInit();
+            grpBloklar = new DevExpress.XtraEditors.GroupControl();
+            grdBloklar = new DevExpress.XtraGrid.GridControl();
+            gvBloklar = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colBlokAd = new DevExpress.XtraGrid.Columns.GridColumn();
+            colBlokKat = new DevExpress.XtraGrid.Columns.GridColumn();
+            btnBlokEkle = new DevExpress.XtraEditors.SimpleButton();
+            btnBlokDuzenle = new DevExpress.XtraEditors.SimpleButton();
+            btnBlokSil = new DevExpress.XtraEditors.SimpleButton();
+            grpDaireler = new DevExpress.XtraEditors.GroupControl();
+            chkTumBloklar = new DevExpress.XtraEditors.CheckEdit();
+            grdDaireler = new DevExpress.XtraGrid.GridControl();
+            gvDaireler = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colBlok = new DevExpress.XtraGrid.Columns.GridColumn();
+            colNo = new DevExpress.XtraGrid.Columns.GridColumn();
+            colKat = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTip = new DevExpress.XtraGrid.Columns.GridColumn();
+            colMetrekare = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+            btnDaireEkle = new DevExpress.XtraEditors.SimpleButton();
+            btnDaireDuzenle = new DevExpress.XtraEditors.SimpleButton();
+            btnDaireSil = new DevExpress.XtraEditors.SimpleButton();
+            ((System.ComponentModel.ISupportInitialize)grpBloklar).BeginInit();
+            grpBloklar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdBloklar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvBloklar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpDaireler).BeginInit();
+            grpDaireler.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chkTumBloklar.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdDaireler).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvDaireler).BeginInit();
             SuspendLayout();
             // 
-            // pnlBloklar
+            // grpBloklar
             // 
-            pnlBloklar.Controls.Add(lblBloklar);
-            pnlBloklar.Controls.Add(dgvBloklar);
-            pnlBloklar.Controls.Add(btnBlokEkle);
-            pnlBloklar.Controls.Add(btnBlokDuzenle);
-            pnlBloklar.Controls.Add(btnBlokSil);
-            pnlBloklar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            pnlBloklar.BackColor = Color.White;
-            pnlBloklar.Location = new Point(20, 18);
-            pnlBloklar.Name = "pnlBloklar";
-            pnlBloklar.Size = new Size(330, 587);
-            pnlBloklar.TabIndex = 0;
+            grpBloklar.Controls.Add(grdBloklar);
+            grpBloklar.Controls.Add(btnBlokEkle);
+            grpBloklar.Controls.Add(btnBlokDuzenle);
+            grpBloklar.Controls.Add(btnBlokSil);
+            grpBloklar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            grpBloklar.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpBloklar.AppearanceCaption.Options.UseFont = true;
+            grpBloklar.Location = new Point(20, 18);
+            grpBloklar.Name = "grpBloklar";
+            grpBloklar.Size = new Size(330, 587);
+            grpBloklar.TabIndex = 0;
+            grpBloklar.Text = "Bloklar";
             // 
-            // lblBloklar
+            // grdBloklar
             // 
-            lblBloklar.AutoSize = true;
-            lblBloklar.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblBloklar.ForeColor = Color.FromArgb(31, 41, 55);
-            lblBloklar.Location = new Point(14, 14);
-            lblBloklar.Name = "lblBloklar";
-            lblBloklar.TabIndex = 0;
-            lblBloklar.Text = "Bloklar";
+            grdBloklar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvBloklar });
+            grdBloklar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdBloklar.Location = new Point(14, 36);
+            grdBloklar.MainView = gvBloklar;
+            grdBloklar.Name = "grdBloklar";
+            grdBloklar.Size = new Size(302, 492);
+            grdBloklar.TabIndex = 1;
             // 
-            // dgvBloklar
+            // gvBloklar
             // 
-            dgvBloklar.AllowUserToAddRows = false;
-            dgvBloklar.AllowUserToDeleteRows = false;
-            dgvBloklar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvBloklar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvBloklar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvBloklar.Location = new Point(14, 48);
-            dgvBloklar.MultiSelect = false;
-            dgvBloklar.Name = "dgvBloklar";
-            dgvBloklar.ReadOnly = true;
-            dgvBloklar.RowHeadersVisible = false;
-            dgvBloklar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvBloklar.Size = new Size(302, 480);
-            dgvBloklar.TabIndex = 1;
-            dgvBloklar.Columns.AddRange(new DataGridViewColumn[] { colBlokAd, colBlokKat });
-            dgvBloklar.SelectionChanged += dgvBloklar_SelectionChanged;
+            gvBloklar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colBlokAd, colBlokKat });
+            gvBloklar.GridControl = grdBloklar;
+            gvBloklar.Name = "gvBloklar";
+            gvBloklar.OptionsBehavior.Editable = false;
+            gvBloklar.OptionsView.ShowGroupPanel = false;
+            gvBloklar.FocusedRowChanged += gvBloklar_FocusedRowChanged;
             // 
             // colBlokAd
             // 
-            colBlokAd.DataPropertyName = "Ad";
-            colBlokAd.FillWeight = 80F;
-            colBlokAd.HeaderText = "Blok";
+            colBlokAd.Caption = "Blok";
+            colBlokAd.FieldName = "Ad";
             colBlokAd.Name = "colBlokAd";
-            colBlokAd.ReadOnly = true;
+            colBlokAd.Visible = true;
+            colBlokAd.VisibleIndex = 0;
+            colBlokAd.Width = 173;
             // 
             // colBlokKat
             // 
-            colBlokKat.DataPropertyName = "KatSayisi";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colBlokKat.DefaultCellStyle = dataGridViewCellStyle1;
-            colBlokKat.FillWeight = 60F;
-            colBlokKat.HeaderText = "Kat sayısı";
+            colBlokKat.AppearanceCell.Options.UseTextOptions = true;
+            colBlokKat.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colBlokKat.AppearanceHeader.Options.UseTextOptions = true;
+            colBlokKat.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colBlokKat.Caption = "Kat sayısı";
+            colBlokKat.FieldName = "KatSayisi";
             colBlokKat.Name = "colBlokKat";
-            colBlokKat.ReadOnly = true;
+            colBlokKat.Visible = true;
+            colBlokKat.VisibleIndex = 1;
+            colBlokKat.Width = 129;
             // 
             // btnBlokEkle
             // 
             btnBlokEkle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnBlokEkle.BackColor = Color.FromArgb(15, 118, 110);
-            btnBlokEkle.FlatAppearance.BorderSize = 0;
-            btnBlokEkle.FlatStyle = FlatStyle.Flat;
-            btnBlokEkle.ForeColor = Color.White;
+            btnBlokEkle.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnBlokEkle.Appearance.ForeColor = Color.White;
+            btnBlokEkle.Appearance.Options.UseBackColor = true;
+            btnBlokEkle.Appearance.Options.UseForeColor = true;
             btnBlokEkle.Location = new Point(14, 540);
             btnBlokEkle.Name = "btnBlokEkle";
             btnBlokEkle.Size = new Size(98, 34);
             btnBlokEkle.TabIndex = 2;
             btnBlokEkle.Text = "Yeni Blok";
-            btnBlokEkle.UseVisualStyleBackColor = false;
             btnBlokEkle.Click += btnBlokEkle_Click;
             // 
             // btnBlokDuzenle
             // 
             btnBlokDuzenle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnBlokDuzenle.BackColor = Color.White;
-            btnBlokDuzenle.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnBlokDuzenle.FlatStyle = FlatStyle.Flat;
-            btnBlokDuzenle.ForeColor = Color.FromArgb(31, 41, 55);
             btnBlokDuzenle.Location = new Point(118, 540);
             btnBlokDuzenle.Name = "btnBlokDuzenle";
             btnBlokDuzenle.Size = new Size(96, 34);
             btnBlokDuzenle.TabIndex = 3;
             btnBlokDuzenle.Text = "Düzenle";
-            btnBlokDuzenle.UseVisualStyleBackColor = false;
             btnBlokDuzenle.Click += btnBlokDuzenle_Click;
             // 
             // btnBlokSil
             // 
             btnBlokSil.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnBlokSil.BackColor = Color.White;
-            btnBlokSil.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnBlokSil.FlatStyle = FlatStyle.Flat;
-            btnBlokSil.ForeColor = Color.FromArgb(180, 35, 24);
+            btnBlokSil.Appearance.ForeColor = Color.FromArgb(180, 35, 24);
+            btnBlokSil.Appearance.Options.UseForeColor = true;
             btnBlokSil.Location = new Point(220, 540);
             btnBlokSil.Name = "btnBlokSil";
             btnBlokSil.Size = new Size(96, 34);
             btnBlokSil.TabIndex = 4;
             btnBlokSil.Text = "Sil";
-            btnBlokSil.UseVisualStyleBackColor = false;
             btnBlokSil.Click += btnBlokSil_Click;
             // 
-            // pnlDaireler
+            // grpDaireler
             // 
-            pnlDaireler.Controls.Add(lblDaireler);
-            pnlDaireler.Controls.Add(chkTumBloklar);
-            pnlDaireler.Controls.Add(dgvDaireler);
-            pnlDaireler.Controls.Add(btnDaireEkle);
-            pnlDaireler.Controls.Add(btnDaireDuzenle);
-            pnlDaireler.Controls.Add(btnDaireSil);
-            pnlDaireler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlDaireler.BackColor = Color.White;
-            pnlDaireler.Location = new Point(364, 18);
-            pnlDaireler.Name = "pnlDaireler";
-            pnlDaireler.Size = new Size(670, 587);
-            pnlDaireler.TabIndex = 1;
-            // 
-            // lblDaireler
-            // 
-            lblDaireler.AutoSize = true;
-            lblDaireler.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblDaireler.ForeColor = Color.FromArgb(31, 41, 55);
-            lblDaireler.Location = new Point(14, 14);
-            lblDaireler.Name = "lblDaireler";
-            lblDaireler.TabIndex = 0;
-            lblDaireler.Text = "Daireler";
+            grpDaireler.Controls.Add(chkTumBloklar);
+            grpDaireler.Controls.Add(grdDaireler);
+            grpDaireler.Controls.Add(btnDaireEkle);
+            grpDaireler.Controls.Add(btnDaireDuzenle);
+            grpDaireler.Controls.Add(btnDaireSil);
+            grpDaireler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grpDaireler.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpDaireler.AppearanceCaption.Options.UseFont = true;
+            grpDaireler.Location = new Point(364, 18);
+            grpDaireler.Name = "grpDaireler";
+            grpDaireler.Size = new Size(670, 587);
+            grpDaireler.TabIndex = 1;
+            grpDaireler.Text = "Daireler";
             // 
             // chkTumBloklar
             // 
-            chkTumBloklar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chkTumBloklar.AutoSize = true;
-            chkTumBloklar.Location = new Point(428, 16);
+            chkTumBloklar.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            chkTumBloklar.Location = new Point(426, 545);
             chkTumBloklar.Name = "chkTumBloklar";
+            chkTumBloklar.Properties.Caption = "Tüm blokların dairelerini göster";
+            chkTumBloklar.Size = new Size(230, 25);
             chkTumBloklar.TabIndex = 1;
-            chkTumBloklar.Text = "Tüm blokların dairelerini göster";
-            chkTumBloklar.UseVisualStyleBackColor = true;
             chkTumBloklar.CheckedChanged += chkTumBloklar_CheckedChanged;
             // 
-            // dgvDaireler
+            // grdDaireler
             // 
-            dgvDaireler.AllowUserToAddRows = false;
-            dgvDaireler.AllowUserToDeleteRows = false;
-            dgvDaireler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvDaireler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvDaireler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvDaireler.Location = new Point(14, 48);
-            dgvDaireler.MultiSelect = false;
-            dgvDaireler.Name = "dgvDaireler";
-            dgvDaireler.ReadOnly = true;
-            dgvDaireler.RowHeadersVisible = false;
-            dgvDaireler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvDaireler.Size = new Size(642, 480);
-            dgvDaireler.TabIndex = 2;
-            dgvDaireler.Columns.AddRange(new DataGridViewColumn[] { colBlok, colNo, colKat, colTip, colMetrekare, colDurum });
-            dgvDaireler.CellDoubleClick += dgvDaireler_CellDoubleClick;
+            grdDaireler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvDaireler });
+            grdDaireler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdDaireler.Location = new Point(14, 36);
+            grdDaireler.MainView = gvDaireler;
+            grdDaireler.Name = "grdDaireler";
+            grdDaireler.Size = new Size(642, 492);
+            grdDaireler.TabIndex = 2;
+            // 
+            // gvDaireler
+            // 
+            gvDaireler.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colBlok, colNo, colKat, colTip, colMetrekare, colDurum });
+            gvDaireler.GridControl = grdDaireler;
+            gvDaireler.Name = "gvDaireler";
+            gvDaireler.OptionsBehavior.Editable = false;
+            gvDaireler.OptionsView.ShowGroupPanel = false;
+            gvDaireler.DoubleClick += gvDaireler_DoubleClick;
             // 
             // colBlok
             // 
-            colBlok.DataPropertyName = "BlokAdi";
-            colBlok.FillWeight = 100F;
-            colBlok.HeaderText = "Blok";
+            colBlok.Caption = "Blok";
+            colBlok.FieldName = "BlokAdi";
             colBlok.Name = "colBlok";
-            colBlok.ReadOnly = true;
+            colBlok.Visible = true;
+            colBlok.VisibleIndex = 0;
+            colBlok.Width = 137;
             // 
             // colNo
             // 
-            colNo.DataPropertyName = "No";
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colNo.DefaultCellStyle = dataGridViewCellStyle2;
-            colNo.FillWeight = 70F;
-            colNo.HeaderText = "Daire no";
+            colNo.AppearanceCell.Options.UseTextOptions = true;
+            colNo.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colNo.AppearanceHeader.Options.UseTextOptions = true;
+            colNo.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colNo.Caption = "Daire no";
+            colNo.FieldName = "No";
             colNo.Name = "colNo";
-            colNo.ReadOnly = true;
+            colNo.Visible = true;
+            colNo.VisibleIndex = 1;
+            colNo.Width = 96;
             // 
             // colKat
             // 
-            colKat.DataPropertyName = "Kat";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colKat.DefaultCellStyle = dataGridViewCellStyle3;
-            colKat.FillWeight = 60F;
-            colKat.HeaderText = "Kat";
+            colKat.AppearanceCell.Options.UseTextOptions = true;
+            colKat.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colKat.AppearanceHeader.Options.UseTextOptions = true;
+            colKat.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colKat.Caption = "Kat";
+            colKat.FieldName = "Kat";
             colKat.Name = "colKat";
-            colKat.ReadOnly = true;
+            colKat.Visible = true;
+            colKat.VisibleIndex = 2;
+            colKat.Width = 82;
             // 
             // colTip
             // 
-            colTip.DataPropertyName = "Tip";
-            colTip.FillWeight = 70F;
-            colTip.HeaderText = "Tip";
+            colTip.Caption = "Tip";
+            colTip.FieldName = "Tip";
             colTip.Name = "colTip";
-            colTip.ReadOnly = true;
+            colTip.Visible = true;
+            colTip.VisibleIndex = 3;
+            colTip.Width = 96;
             // 
             // colMetrekare
             // 
-            colMetrekare.DataPropertyName = "Metrekare";
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            colMetrekare.DefaultCellStyle = dataGridViewCellStyle4;
-            colMetrekare.FillWeight = 80F;
-            colMetrekare.HeaderText = "Metrekare";
+            colMetrekare.AppearanceCell.Options.UseTextOptions = true;
+            colMetrekare.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colMetrekare.AppearanceHeader.Options.UseTextOptions = true;
+            colMetrekare.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colMetrekare.Caption = "Metrekare";
+            colMetrekare.FieldName = "Metrekare";
             colMetrekare.Name = "colMetrekare";
-            colMetrekare.ReadOnly = true;
+            colMetrekare.Visible = true;
+            colMetrekare.VisibleIndex = 4;
+            colMetrekare.Width = 109;
             // 
             // colDurum
             // 
-            colDurum.DataPropertyName = "DurumAdi";
-            colDurum.FillWeight = 90F;
-            colDurum.HeaderText = "Durum";
+            colDurum.Caption = "Durum";
+            colDurum.FieldName = "DurumAdi";
             colDurum.Name = "colDurum";
-            colDurum.ReadOnly = true;
+            colDurum.Visible = true;
+            colDurum.VisibleIndex = 5;
+            colDurum.Width = 123;
             // 
             // btnDaireEkle
             // 
             btnDaireEkle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnDaireEkle.BackColor = Color.FromArgb(15, 118, 110);
-            btnDaireEkle.FlatAppearance.BorderSize = 0;
-            btnDaireEkle.FlatStyle = FlatStyle.Flat;
-            btnDaireEkle.ForeColor = Color.White;
+            btnDaireEkle.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnDaireEkle.Appearance.ForeColor = Color.White;
+            btnDaireEkle.Appearance.Options.UseBackColor = true;
+            btnDaireEkle.Appearance.Options.UseForeColor = true;
             btnDaireEkle.Location = new Point(14, 540);
             btnDaireEkle.Name = "btnDaireEkle";
             btnDaireEkle.Size = new Size(110, 34);
             btnDaireEkle.TabIndex = 3;
             btnDaireEkle.Text = "Yeni Daire";
-            btnDaireEkle.UseVisualStyleBackColor = false;
             btnDaireEkle.Click += btnDaireEkle_Click;
             // 
             // btnDaireDuzenle
             // 
             btnDaireDuzenle.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnDaireDuzenle.BackColor = Color.White;
-            btnDaireDuzenle.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnDaireDuzenle.FlatStyle = FlatStyle.Flat;
-            btnDaireDuzenle.ForeColor = Color.FromArgb(31, 41, 55);
             btnDaireDuzenle.Location = new Point(130, 540);
             btnDaireDuzenle.Name = "btnDaireDuzenle";
             btnDaireDuzenle.Size = new Size(100, 34);
             btnDaireDuzenle.TabIndex = 4;
             btnDaireDuzenle.Text = "Düzenle";
-            btnDaireDuzenle.UseVisualStyleBackColor = false;
             btnDaireDuzenle.Click += btnDaireDuzenle_Click;
             // 
             // btnDaireSil
             // 
             btnDaireSil.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            btnDaireSil.BackColor = Color.White;
-            btnDaireSil.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnDaireSil.FlatStyle = FlatStyle.Flat;
-            btnDaireSil.ForeColor = Color.FromArgb(180, 35, 24);
+            btnDaireSil.Appearance.ForeColor = Color.FromArgb(180, 35, 24);
+            btnDaireSil.Appearance.Options.UseForeColor = true;
             btnDaireSil.Location = new Point(236, 540);
             btnDaireSil.Name = "btnDaireSil";
             btnDaireSil.Size = new Size(100, 34);
             btnDaireSil.TabIndex = 5;
             btnDaireSil.Text = "Sil";
-            btnDaireSil.UseVisualStyleBackColor = false;
             btnDaireSil.Click += btnDaireSil_Click;
             // 
             // FrmDaireler
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
-            Controls.Add(pnlBloklar);
-            Controls.Add(pnlDaireler);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(grpBloklar);
+            Controls.Add(grpDaireler);
             Name = "FrmDaireler";
             Text = "Blok ve Daireler";
-            pnlBloklar.ResumeLayout(false);
-            pnlBloklar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvBloklar).EndInit();
-            pnlDaireler.ResumeLayout(false);
-            pnlDaireler.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvDaireler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpBloklar).EndInit();
+            grpBloklar.ResumeLayout(false);
+            grpBloklar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)grdBloklar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvBloklar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpDaireler).EndInit();
+            grpDaireler.ResumeLayout(false);
+            grpDaireler.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chkTumBloklar.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdDaireler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvDaireler).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private Panel pnlBloklar;
-        private Label lblBloklar;
-        private DataGridView dgvBloklar;
-        private Button btnBlokEkle;
-        private Button btnBlokDuzenle;
-        private Button btnBlokSil;
-        private Panel pnlDaireler;
-        private Label lblDaireler;
-        private CheckBox chkTumBloklar;
-        private DataGridView dgvDaireler;
-        private Button btnDaireEkle;
-        private Button btnDaireDuzenle;
-        private Button btnDaireSil;
-        private DataGridViewTextBoxColumn colBlokAd;
-        private DataGridViewTextBoxColumn colBlokKat;
-        private DataGridViewTextBoxColumn colBlok;
-        private DataGridViewTextBoxColumn colNo;
-        private DataGridViewTextBoxColumn colKat;
-        private DataGridViewTextBoxColumn colTip;
-        private DataGridViewTextBoxColumn colMetrekare;
-        private DataGridViewTextBoxColumn colDurum;
+        private DevExpress.XtraEditors.GroupControl grpBloklar;
+        private DevExpress.XtraGrid.GridControl grdBloklar;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvBloklar;
+        private DevExpress.XtraGrid.Columns.GridColumn colBlokAd;
+        private DevExpress.XtraGrid.Columns.GridColumn colBlokKat;
+        private DevExpress.XtraEditors.SimpleButton btnBlokEkle;
+        private DevExpress.XtraEditors.SimpleButton btnBlokDuzenle;
+        private DevExpress.XtraEditors.SimpleButton btnBlokSil;
+        private DevExpress.XtraEditors.GroupControl grpDaireler;
+        private DevExpress.XtraEditors.CheckEdit chkTumBloklar;
+        private DevExpress.XtraGrid.GridControl grdDaireler;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvDaireler;
+        private DevExpress.XtraGrid.Columns.GridColumn colBlok;
+        private DevExpress.XtraGrid.Columns.GridColumn colNo;
+        private DevExpress.XtraGrid.Columns.GridColumn colKat;
+        private DevExpress.XtraGrid.Columns.GridColumn colTip;
+        private DevExpress.XtraGrid.Columns.GridColumn colMetrekare;
+        private DevExpress.XtraGrid.Columns.GridColumn colDurum;
+        private DevExpress.XtraEditors.SimpleButton btnDaireEkle;
+        private DevExpress.XtraEditors.SimpleButton btnDaireDuzenle;
+        private DevExpress.XtraEditors.SimpleButton btnDaireSil;
     }
 }

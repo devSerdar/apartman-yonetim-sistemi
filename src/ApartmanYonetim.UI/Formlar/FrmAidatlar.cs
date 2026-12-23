@@ -2,6 +2,7 @@
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraGrid.Views.Grid;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -14,7 +15,7 @@ public partial class FrmAidatlar : FrmTaban
     {
         InitializeComponent();
         _aidatServisi = aidatServisi;
-        Tema.TabloyuHazirla(dgvAidatlar);
+        Tema.TabloyuHazirla(gvAidatlar);
         cmbBlok.Doldur(daireServisi.BloklariListele().Select(b => new Secenek<int>(b.Id, b.Ad)), "Tümü");
         cmbDurum.Doldur([new Secenek<bool>(false, "Borcu kalan"), new Secenek<bool>(true, "Ödenmiş")], "Tümü");
         DonemleriDoldur();
@@ -31,11 +32,8 @@ public partial class FrmAidatlar : FrmTaban
             BlokId = cmbBlok.SeciliDeger<int>(),
             Odendi = cmbDurum.SeciliDeger<bool>()
         };
-        List<BorcSatiri> satirlar = _aidatServisi.Listele(filtre, DateTime.Today);
-        dgvAidatlar.DataSource = satirlar;
-        lblOzet.Text = $"{satirlar.Count} kayıt   |   Aidat: {Bicim.Para(satirlar.Sum(s => s.Tutar))}   |   " +
-            $"Ödenen: {Bicim.Para(satirlar.Sum(s => s.Odenen))}   |   Gecikme: {Bicim.Para(satirlar.Sum(s => s.Gecikme))}   |   " +
-            $"Toplam borç: {Bicim.Para(satirlar.Sum(s => s.Toplam))}";
+        // Kayıt sayısı ve toplamlar tablonun alt satırında (footer) hesaplanır.
+        grdAidatlar.DataSource = _aidatServisi.Listele(filtre, DateTime.Today);
     }
 
     private void Filtre_Degisti(object sender, EventArgs e)
@@ -60,16 +58,16 @@ public partial class FrmAidatlar : FrmTaban
 
     private void btnSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvAidatlar, out BorcSatiri? satir)
+        if (SeciliyiAl(gvAidatlar, out BorcSatiri? satir)
             && Onayla($"{satir.DaireEtiketi} dairesinin {satir.DonemAdi} aidat borcu silinsin mi?")
             && Dene(() => _aidatServisi.Sil(satir.AidatId)))
             Dene(VerileriYukle);
     }
 
-    private void dgvAidatlar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+    private void gvAidatlar_RowCellStyle(object sender, RowCellStyleEventArgs e)
     {
-        if (e.ColumnIndex == colDurum.Index && dgvAidatlar.Rows[e.RowIndex].DataBoundItem is BorcSatiri satir)
-            e.CellStyle!.ForeColor = e.CellStyle.SelectionForeColor = DurumRengi(satir);
+        if (e.Column == colDurum && gvAidatlar.GetRow(e.RowHandle) is BorcSatiri satir)
+            e.Appearance.ForeColor = DurumRengi(satir);
     }
 
     /// <summary>Ödenmiş yeşil, gecikmiş kırmızı, bekleyen turuncu gösterilir.</summary>

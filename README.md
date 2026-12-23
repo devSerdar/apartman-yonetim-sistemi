@@ -1,6 +1,6 @@
 # Apartman Yönetim Sistemi
 
-Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru ve talepleri tek programdan takip etmesini sağlayan masaüstü uygulaması. YMH219 – Nesne Tabanlı Programlama dersi projesi olarak C# ve Windows Forms ile geliştirilmiştir.
+Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru ve talepleri tek programdan takip etmesini sağlayan masaüstü uygulaması. YMH219 – Nesne Tabanlı Programlama dersi projesi olarak C#, Windows Forms ve DevExpress WinForms bileşenleriyle geliştirilmiştir.
 
 ![Ana sayfa](docs/ekran-goruntuleri/02-ana-sayfa.png)
 
@@ -33,10 +33,29 @@ Son ödeme tarihinden sonraki her gün için `kalan aidat x aylık oran / 30` ka
 | Teknoloji | Kullanım amacı |
 |---|---|
 | C# / .NET 10 | Uygulama dili ve çalışma ortamı |
-| Windows Forms | Kullanıcı arayüzü |
+| Windows Forms | Masaüstü uygulama altyapısı |
+| DevExpress WinForms 26.2 (`DevExpress.Win.Grid` paketi) | Kullanıcı arayüzü bileşenleri |
 | SQLite, Microsoft.Data.Sqlite (ADO.NET) | Veritabanı |
 | QuestPDF (Community lisansı) | PDF çıktıları |
 | xUnit | Birim testleri |
+
+## Kullanılan DevExpress bileşenleri
+
+| Bileşen | Kullanım yeri ve amacı |
+|---|---|
+| `XtraForm`, `XtraUserControl` | Tüm formların atası `FrmTaban` ve özet kartı `BilgiKarti` |
+| `GridControl` + `GridView` | Tüm listeler: sıralama, footer toplamları, arama paneli (Aidatlar, Kullanıcılar), otomatik filtre satırı (Giderler), onay kutulu satır seçimi (Tahsilat) |
+| `AccordionControl` | Ana penceredeki, role göre süzülen sol menü |
+| `TextEdit`, `MemoEdit`, `SearchControl` | Metin, çok satırlı metin ve sakin arama alanları |
+| `ComboBoxEdit`, `LookUpEdit` | Sabit seçenekler; veritabanı kayıtlarından (daire, blok, sakin, makbuz) çok kolonlu seçim |
+| `DateEdit`, `SpinEdit`, `CheckEdit` | Tarih, sayı ve evet - hayır alanları. `TarihKutusu` (`DateEdit`) ve `ParaKutusu` (`SpinEdit`) bunlardan türetilir: para alanında nokta yalnızca binlik ayırıcıdır, silme tuşları tarihi yanlış bir güne çevirmez |
+| `SimpleButton`, `LabelControl`, `PanelControl`, `GroupControl`, `TablePanel` | Düğmeler, yazılar ve yerleşim |
+| `XtraMessageBox`, `DXErrorProvider`, `AlertControl` | Mesaj ve onay kutuları, hatalı alanı işaretleme, "Kaydedildi" bildirimi |
+| `SplashScreenManager` | PDF hazırlanırken bekleme animasyonu |
+
+Tema (WXI Compact skin ve vurgu rengi) `Yardimcilar/Tema.cs` içinde tek yerden ayarlanır. DevExpress'in kendi metinleri projedeki `DevExpress_Localization.tr.resx` dosyasından Türkçe okunur. PDF raporları DevExpress ile değil QuestPDF ile üretilir.
+
+Paket nuget.org'dan iner. Bilgisayarda DevExpress lisans anahtarı yoksa derleme `DX1000` ve `DX1001` deneme sürümü uyarılarını verir ve program açılırken DevExpress'in deneme sürümü penceresi görünebilir.
 
 ## Derleme ve çalıştırma
 
@@ -47,7 +66,7 @@ dotnet build ApartmanYonetim.sln -c Release
 dotnet run --project src/ApartmanYonetim.UI
 ```
 
-Visual Studio'da `ApartmanYonetim.sln` açılıp `ApartmanYonetim.UI` başlangıç projesi yapılır. Formları tasarımcıda açmadan önce çözüm bir kez derlenmelidir; çünkü formlar ortak `FrmTaban` sınıfından türer.
+Visual Studio'da `ApartmanYonetim.sln` açılıp `ApartmanYonetim.UI` başlangıç projesi yapılır. Formları tasarımcıda açmadan önce çözüm bir kez derlenmelidir; çünkü formlar ortak `FrmTaban` sınıfından türer. Tasarımcı için DevExpress WinForms bileşenlerinin de kurulu olması gerekir.
 
 Testler:
 
@@ -89,6 +108,7 @@ src/
     Formlar/                Tüm formlar
     Kontroller/             Özel kontroller
     Yardimcilar/            Tema, liste ve PDF kaydetme yardımcıları
+    DevExpress_Localization*.resx  DevExpress metinlerinin Türkçesi
 tests/ApartmanYonetim.Tests/  Birim testleri
 tools/EkranGoruntusu/         Ekran görüntüsü ve örnek PDF üreten araç
 docs/                         Ekran görüntüleri ve örnek PDF'ler

@@ -28,21 +28,22 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblAd = new Label();
-            txtAd = new TextBox();
-            lblKatSayisi = new Label();
-            nudKatSayisi = new NumericUpDown();
-            lblAciklama = new Label();
-            txtAciklama = new TextBox();
-            btnKaydet = new Button();
-            btnVazgec = new Button();
-            ((System.ComponentModel.ISupportInitialize)nudKatSayisi).BeginInit();
+            lblAd = new DevExpress.XtraEditors.LabelControl();
+            txtAd = new DevExpress.XtraEditors.TextEdit();
+            lblKatSayisi = new DevExpress.XtraEditors.LabelControl();
+            spnKatSayisi = new DevExpress.XtraEditors.SpinEdit();
+            lblAciklama = new DevExpress.XtraEditors.LabelControl();
+            txtAciklama = new DevExpress.XtraEditors.MemoEdit();
+            btnKaydet = new DevExpress.XtraEditors.SimpleButton();
+            btnVazgec = new DevExpress.XtraEditors.SimpleButton();
+            ((System.ComponentModel.ISupportInitialize)txtAd.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spnKatSayisi.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtAciklama.Properties).BeginInit();
             SuspendLayout();
             // 
             // lblAd
             // 
-            lblAd.AutoSize = true;
-            lblAd.Location = new Point(18, 18);
+            lblAd.Location = new Point(20, 19);
             lblAd.Name = "lblAd";
             lblAd.TabIndex = 0;
             lblAd.Text = "Blok adı";
@@ -50,34 +51,37 @@
             // txtAd
             // 
             txtAd.Location = new Point(20, 40);
-            txtAd.MaxLength = 30;
             txtAd.Name = "txtAd";
+            txtAd.Properties.MaxLength = 30;
             txtAd.Size = new Size(240, 25);
             txtAd.TabIndex = 1;
             // 
             // lblKatSayisi
             // 
-            lblKatSayisi.AutoSize = true;
-            lblKatSayisi.Location = new Point(274, 18);
+            lblKatSayisi.Location = new Point(276, 19);
             lblKatSayisi.Name = "lblKatSayisi";
             lblKatSayisi.TabIndex = 2;
             lblKatSayisi.Text = "Kat sayısı";
             // 
-            // nudKatSayisi
+            // spnKatSayisi
             // 
-            nudKatSayisi.Location = new Point(276, 40);
-            nudKatSayisi.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
-            nudKatSayisi.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
-            nudKatSayisi.Name = "nudKatSayisi";
-            nudKatSayisi.Size = new Size(104, 25);
-            nudKatSayisi.TabIndex = 3;
-            nudKatSayisi.TextAlign = HorizontalAlignment.Right;
-            nudKatSayisi.Value = new decimal(new int[] { 4, 0, 0, 0 });
+            spnKatSayisi.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spnKatSayisi.Properties.MaskSettings.Set("mask", "f0");
+            spnKatSayisi.EditValue = new decimal(new int[] { 4, 0, 0, 0 });
+            spnKatSayisi.Location = new Point(276, 40);
+            spnKatSayisi.Name = "spnKatSayisi";
+            spnKatSayisi.Properties.Appearance.Options.UseTextOptions = true;
+            spnKatSayisi.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            spnKatSayisi.Properties.IsFloatValue = false;
+            spnKatSayisi.Properties.MaxValue = new decimal(new int[] { 60, 0, 0, 0 });
+            spnKatSayisi.Properties.MinValue = new decimal(new int[] { 1, 0, 0, 0 });
+            spnKatSayisi.Properties.UseMaskAsDisplayFormat = true;
+            spnKatSayisi.Size = new Size(104, 25);
+            spnKatSayisi.TabIndex = 3;
             // 
             // lblAciklama
             // 
-            lblAciklama.AutoSize = true;
-            lblAciklama.Location = new Point(18, 78);
+            lblAciklama.Location = new Point(20, 79);
             lblAciklama.Name = "lblAciklama";
             lblAciklama.TabIndex = 4;
             lblAciklama.Text = "Açıklama (isteğe bağlı)";
@@ -85,57 +89,50 @@
             // txtAciklama
             // 
             txtAciklama.Location = new Point(20, 100);
-            txtAciklama.MaxLength = 200;
-            txtAciklama.Multiline = true;
             txtAciklama.Name = "txtAciklama";
+            txtAciklama.Properties.MaxLength = 200;
             txtAciklama.Size = new Size(360, 96);
             txtAciklama.TabIndex = 5;
             // 
             // btnKaydet
             // 
-            btnKaydet.BackColor = Color.FromArgb(15, 118, 110);
-            btnKaydet.FlatAppearance.BorderSize = 0;
-            btnKaydet.FlatStyle = FlatStyle.Flat;
-            btnKaydet.ForeColor = Color.White;
+            btnKaydet.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnKaydet.Appearance.ForeColor = Color.White;
+            btnKaydet.Appearance.Options.UseBackColor = true;
+            btnKaydet.Appearance.Options.UseForeColor = true;
             btnKaydet.Location = new Point(156, 226);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(116, 34);
             btnKaydet.TabIndex = 6;
             btnKaydet.Text = "Kaydet";
-            btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
             // btnVazgec
             // 
-            btnVazgec.BackColor = Color.White;
             btnVazgec.DialogResult = DialogResult.Cancel;
-            btnVazgec.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnVazgec.FlatStyle = FlatStyle.Flat;
-            btnVazgec.ForeColor = Color.FromArgb(31, 41, 55);
             btnVazgec.Location = new Point(280, 226);
             btnVazgec.Name = "btnVazgec";
             btnVazgec.Size = new Size(100, 34);
             btnVazgec.TabIndex = 7;
             btnVazgec.Text = "Vazgeç";
-            btnVazgec.UseVisualStyleBackColor = false;
             // 
             // FrmBlokDetay
             // 
             AcceptButton = btnKaydet;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             CancelButton = btnVazgec;
             ClientSize = new Size(400, 278);
             Controls.Add(lblAd);
             Controls.Add(txtAd);
             Controls.Add(lblKatSayisi);
-            Controls.Add(nudKatSayisi);
+            Controls.Add(spnKatSayisi);
             Controls.Add(lblAciklama);
             Controls.Add(txtAciklama);
             Controls.Add(btnKaydet);
             Controls.Add(btnVazgec);
-            Font = new Font("Segoe UI", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -143,20 +140,22 @@
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Blok Bilgileri";
-            ((System.ComponentModel.ISupportInitialize)nudKatSayisi).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtAd.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spnKatSayisi.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtAciklama.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label lblAd;
-        private TextBox txtAd;
-        private Label lblKatSayisi;
-        private NumericUpDown nudKatSayisi;
-        private Label lblAciklama;
-        private TextBox txtAciklama;
-        private Button btnKaydet;
-        private Button btnVazgec;
+        private DevExpress.XtraEditors.LabelControl lblAd;
+        private DevExpress.XtraEditors.TextEdit txtAd;
+        private DevExpress.XtraEditors.LabelControl lblKatSayisi;
+        private DevExpress.XtraEditors.SpinEdit spnKatSayisi;
+        private DevExpress.XtraEditors.LabelControl lblAciklama;
+        private DevExpress.XtraEditors.MemoEdit txtAciklama;
+        private DevExpress.XtraEditors.SimpleButton btnKaydet;
+        private DevExpress.XtraEditors.SimpleButton btnVazgec;
     }
 }

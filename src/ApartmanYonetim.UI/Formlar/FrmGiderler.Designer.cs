@@ -28,56 +28,55 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            lblDonem = new Label();
-            cmbDonem = new ComboBox();
-            lblKategori = new Label();
-            cmbKategori = new ComboBox();
-            btnYeni = new Button();
-            btnDuzenle = new Button();
-            btnSil = new Button();
-            dgvGiderler = new DataGridView();
-            colTarih = new DataGridViewTextBoxColumn();
-            colKategori = new DataGridViewTextBoxColumn();
-            colAciklama = new DataGridViewTextBoxColumn();
-            colTutar = new DataGridViewTextBoxColumn();
-            lblOzet = new Label();
-            ((System.ComponentModel.ISupportInitialize)dgvGiderler).BeginInit();
+            lblDonem = new DevExpress.XtraEditors.LabelControl();
+            cmbDonem = new DevExpress.XtraEditors.ComboBoxEdit();
+            lblKategori = new DevExpress.XtraEditors.LabelControl();
+            cmbKategori = new DevExpress.XtraEditors.ComboBoxEdit();
+            btnYeni = new DevExpress.XtraEditors.SimpleButton();
+            btnDuzenle = new DevExpress.XtraEditors.SimpleButton();
+            btnSil = new DevExpress.XtraEditors.SimpleButton();
+            grdGiderler = new DevExpress.XtraGrid.GridControl();
+            gvGiderler = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colTarih = new DevExpress.XtraGrid.Columns.GridColumn();
+            colKategori = new DevExpress.XtraGrid.Columns.GridColumn();
+            colAciklama = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTutar = new DevExpress.XtraGrid.Columns.GridColumn();
+            ((System.ComponentModel.ISupportInitialize)cmbDonem.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)cmbKategori.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdGiderler).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvGiderler).BeginInit();
             SuspendLayout();
             // 
             // lblDonem
             // 
-            lblDonem.AutoSize = true;
-            lblDonem.Location = new Point(18, 16);
+            lblDonem.Location = new Point(20, 17);
             lblDonem.Name = "lblDonem";
             lblDonem.TabIndex = 0;
             lblDonem.Text = "Dönem";
             // 
             // cmbDonem
             // 
-            cmbDonem.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbDonem.FormattingEnabled = true;
+            cmbDonem.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbDonem.Location = new Point(20, 38);
             cmbDonem.Name = "cmbDonem";
+            cmbDonem.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             cmbDonem.Size = new Size(160, 25);
             cmbDonem.TabIndex = 1;
             cmbDonem.SelectedIndexChanged += Filtre_Degisti;
             // 
             // lblKategori
             // 
-            lblKategori.AutoSize = true;
-            lblKategori.Location = new Point(190, 16);
+            lblKategori.Location = new Point(192, 17);
             lblKategori.Name = "lblKategori";
             lblKategori.TabIndex = 2;
             lblKategori.Text = "Kategori";
             // 
             // cmbKategori
             // 
-            cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbKategori.FormattingEnabled = true;
+            cmbKategori.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbKategori.Location = new Point(192, 38);
             cmbKategori.Name = "cmbKategori";
+            cmbKategori.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             cmbKategori.Size = new Size(160, 25);
             cmbKategori.TabIndex = 3;
             cmbKategori.SelectedIndexChanged += Filtre_Degisti;
@@ -85,119 +84,113 @@
             // btnYeni
             // 
             btnYeni.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnYeni.BackColor = Color.FromArgb(15, 118, 110);
-            btnYeni.FlatAppearance.BorderSize = 0;
-            btnYeni.FlatStyle = FlatStyle.Flat;
-            btnYeni.ForeColor = Color.White;
+            btnYeni.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnYeni.Appearance.ForeColor = Color.White;
+            btnYeni.Appearance.Options.UseBackColor = true;
+            btnYeni.Appearance.Options.UseForeColor = true;
             btnYeni.Location = new Point(738, 34);
             btnYeni.Name = "btnYeni";
             btnYeni.Size = new Size(110, 34);
             btnYeni.TabIndex = 4;
             btnYeni.Text = "Yeni Gider";
-            btnYeni.UseVisualStyleBackColor = false;
             btnYeni.Click += btnYeni_Click;
             // 
             // btnDuzenle
             // 
             btnDuzenle.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDuzenle.BackColor = Color.White;
-            btnDuzenle.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnDuzenle.FlatStyle = FlatStyle.Flat;
-            btnDuzenle.ForeColor = Color.FromArgb(31, 41, 55);
             btnDuzenle.Location = new Point(856, 34);
             btnDuzenle.Name = "btnDuzenle";
             btnDuzenle.Size = new Size(90, 34);
             btnDuzenle.TabIndex = 5;
             btnDuzenle.Text = "Düzenle";
-            btnDuzenle.UseVisualStyleBackColor = false;
             btnDuzenle.Click += btnDuzenle_Click;
             // 
             // btnSil
             // 
             btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSil.BackColor = Color.White;
-            btnSil.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnSil.FlatStyle = FlatStyle.Flat;
-            btnSil.ForeColor = Color.FromArgb(180, 35, 24);
+            btnSil.Appearance.ForeColor = Color.FromArgb(180, 35, 24);
+            btnSil.Appearance.Options.UseForeColor = true;
             btnSil.Location = new Point(954, 34);
             btnSil.Name = "btnSil";
             btnSil.Size = new Size(80, 34);
             btnSil.TabIndex = 6;
             btnSil.Text = "Sil";
-            btnSil.UseVisualStyleBackColor = false;
             btnSil.Click += btnSil_Click;
             // 
-            // dgvGiderler
+            // grdGiderler
             // 
-            dgvGiderler.AllowUserToAddRows = false;
-            dgvGiderler.AllowUserToDeleteRows = false;
-            dgvGiderler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvGiderler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvGiderler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvGiderler.Location = new Point(20, 82);
-            dgvGiderler.MultiSelect = false;
-            dgvGiderler.Name = "dgvGiderler";
-            dgvGiderler.ReadOnly = true;
-            dgvGiderler.RowHeadersVisible = false;
-            dgvGiderler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvGiderler.Size = new Size(1014, 496);
-            dgvGiderler.TabIndex = 7;
-            dgvGiderler.Columns.AddRange(new DataGridViewColumn[] { colTarih, colKategori, colAciklama, colTutar });
-            dgvGiderler.CellDoubleClick += dgvGiderler_CellDoubleClick;
+            grdGiderler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvGiderler });
+            grdGiderler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdGiderler.Location = new Point(20, 82);
+            grdGiderler.MainView = gvGiderler;
+            grdGiderler.Name = "grdGiderler";
+            grdGiderler.Size = new Size(1014, 496);
+            grdGiderler.TabIndex = 7;
+            // 
+            // gvGiderler
+            // 
+            gvGiderler.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colTarih, colKategori, colAciklama, colTutar });
+            gvGiderler.GridControl = grdGiderler;
+            gvGiderler.Name = "gvGiderler";
+            gvGiderler.OptionsBehavior.Editable = false;
+            gvGiderler.OptionsView.ShowAutoFilterRow = true;
+            gvGiderler.OptionsView.ShowFooter = true;
+            gvGiderler.OptionsView.ShowGroupPanel = false;
+            gvGiderler.DoubleClick += gvGiderler_DoubleClick;
             // 
             // colTarih
             // 
-            colTarih.DataPropertyName = "Tarih";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.Format = "dd.MM.yyyy";
-            colTarih.DefaultCellStyle = dataGridViewCellStyle1;
-            colTarih.FillWeight = 60F;
-            colTarih.HeaderText = "Tarih";
+            colTarih.Caption = "Tarih";
+            colTarih.DisplayFormat.FormatString = "dd.MM.yyyy";
+            colTarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colTarih.FieldName = "Tarih";
+            colTarih.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Count, "Tarih", "{0} kayıt") });
             colTarih.Name = "colTarih";
-            colTarih.ReadOnly = true;
+            colTarih.OptionsFilter.AllowAutoFilter = false;
+            colTarih.Visible = true;
+            colTarih.VisibleIndex = 0;
+            colTarih.Width = 132;
             // 
             // colKategori
             // 
-            colKategori.DataPropertyName = "KategoriAdi";
-            colKategori.FillWeight = 80F;
-            colKategori.HeaderText = "Kategori";
+            colKategori.Caption = "Kategori";
+            colKategori.FieldName = "KategoriAdi";
             colKategori.Name = "colKategori";
-            colKategori.ReadOnly = true;
+            colKategori.Visible = true;
+            colKategori.VisibleIndex = 1;
+            colKategori.Width = 176;
             // 
             // colAciklama
             // 
-            colAciklama.DataPropertyName = "Aciklama";
-            colAciklama.FillWeight = 240F;
-            colAciklama.HeaderText = "Açıklama";
+            colAciklama.Caption = "Açıklama";
+            colAciklama.FieldName = "Aciklama";
             colAciklama.Name = "colAciklama";
-            colAciklama.ReadOnly = true;
+            colAciklama.Visible = true;
+            colAciklama.VisibleIndex = 2;
+            colAciklama.Width = 529;
             // 
             // colTutar
             // 
-            colTutar.DataPropertyName = "Tutar";
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle2.Format = "#,##0.00 ₺";
-            colTutar.DefaultCellStyle = dataGridViewCellStyle2;
-            colTutar.FillWeight = 80F;
-            colTutar.HeaderText = "Tutar";
+            colTutar.AppearanceCell.Options.UseTextOptions = true;
+            colTutar.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colTutar.AppearanceHeader.Options.UseTextOptions = true;
+            colTutar.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colTutar.Caption = "Tutar";
+            colTutar.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colTutar.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colTutar.FieldName = "Tutar";
+            colTutar.Summary.AddRange(new DevExpress.XtraGrid.GridSummaryItem[] { new DevExpress.XtraGrid.GridColumnSummaryItem(DevExpress.Data.SummaryItemType.Sum, "Tutar", "{0:#,##0.00 ₺}") });
             colTutar.Name = "colTutar";
-            colTutar.ReadOnly = true;
-            // 
-            // lblOzet
-            // 
-            lblOzet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            lblOzet.AutoSize = true;
-            lblOzet.ForeColor = Color.FromArgb(91, 103, 115);
-            lblOzet.Location = new Point(18, 590);
-            lblOzet.Name = "lblOzet";
-            lblOzet.TabIndex = 8;
-            lblOzet.Text = "0 kayıt";
+            colTutar.Visible = true;
+            colTutar.VisibleIndex = 3;
+            colTutar.Width = 176;
             // 
             // FrmGiderler
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
             Controls.Add(lblDonem);
             Controls.Add(cmbDonem);
@@ -206,30 +199,31 @@
             Controls.Add(btnYeni);
             Controls.Add(btnDuzenle);
             Controls.Add(btnSil);
-            Controls.Add(dgvGiderler);
-            Controls.Add(lblOzet);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(grdGiderler);
             Name = "FrmGiderler";
             Text = "Giderler";
-            ((System.ComponentModel.ISupportInitialize)dgvGiderler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cmbDonem.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cmbKategori.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdGiderler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvGiderler).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label lblDonem;
-        private ComboBox cmbDonem;
-        private Label lblKategori;
-        private ComboBox cmbKategori;
-        private Button btnYeni;
-        private Button btnDuzenle;
-        private Button btnSil;
-        private DataGridView dgvGiderler;
-        private Label lblOzet;
-        private DataGridViewTextBoxColumn colTarih;
-        private DataGridViewTextBoxColumn colKategori;
-        private DataGridViewTextBoxColumn colAciklama;
-        private DataGridViewTextBoxColumn colTutar;
+        private DevExpress.XtraEditors.LabelControl lblDonem;
+        private DevExpress.XtraEditors.ComboBoxEdit cmbDonem;
+        private DevExpress.XtraEditors.LabelControl lblKategori;
+        private DevExpress.XtraEditors.ComboBoxEdit cmbKategori;
+        private DevExpress.XtraEditors.SimpleButton btnYeni;
+        private DevExpress.XtraEditors.SimpleButton btnDuzenle;
+        private DevExpress.XtraEditors.SimpleButton btnSil;
+        private DevExpress.XtraGrid.GridControl grdGiderler;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvGiderler;
+        private DevExpress.XtraGrid.Columns.GridColumn colTarih;
+        private DevExpress.XtraGrid.Columns.GridColumn colKategori;
+        private DevExpress.XtraGrid.Columns.GridColumn colAciklama;
+        private DevExpress.XtraGrid.Columns.GridColumn colTutar;
     }
 }

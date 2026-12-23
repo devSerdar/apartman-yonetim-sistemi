@@ -2,6 +2,7 @@
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Yardimcilar;
+using DevExpress.XtraGrid.Views.Base;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -14,42 +15,42 @@ public partial class FrmDuyurular : FrmTaban
     {
         InitializeComponent();
         _duyuruServisi = duyuruServisi;
-        Tema.TabloyuHazirla(dgvDuyurular);
+        Tema.TabloyuHazirla(gvDuyurular);
 
         if (!kullanici.DuyuruYonetebilir)
         {
             btnYeni.Visible = btnDuzenle.Visible = btnSil.Visible = false;
-            dgvDuyurular.Height = btnYeni.Bottom - dgvDuyurular.Top;
+            grdDuyurular.Height = btnYeni.Bottom - grdDuyurular.Top;
         }
     }
 
     protected override void VerileriYukle()
     {
-        dgvDuyurular.DataSource = _duyuruServisi.Listele();
+        grdDuyurular.DataSource = _duyuruServisi.Listele();
         SeciliyiGoster();
     }
 
     private void SeciliyiGoster()
     {
-        var duyuru = dgvDuyurular.CurrentRow?.DataBoundItem as Duyuru;
+        var duyuru = gvDuyurular.GetFocusedRow() as Duyuru;
         lblSeciliBaslik.Text = duyuru?.Baslik ?? "Henüz duyuru yok";
         lblSeciliTarih.Text = duyuru is null ? "" : Bicim.Tarih(duyuru.Tarih) + (duyuru.Onemli ? "  |  Önemli" : "");
-        rtbIcerik.Text = duyuru?.Icerik ?? "";
+        mmoIcerik.Text = duyuru?.Icerik ?? "";
     }
 
-    private void dgvDuyurular_SelectionChanged(object sender, EventArgs e) => SeciliyiGoster();
+    private void gvDuyurular_FocusedRowChanged(object sender, FocusedRowChangedEventArgs e) => SeciliyiGoster();
 
     private void btnYeni_Click(object sender, EventArgs e) => PencereAc(new FrmDuyuruDetay(_duyuruServisi, new Duyuru()));
 
     private void btnDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvDuyurular, out Duyuru? duyuru))
+        if (SeciliyiAl(gvDuyurular, out Duyuru? duyuru))
             PencereAc(new FrmDuyuruDetay(_duyuruServisi, duyuru));
     }
 
     private void btnSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvDuyurular, out Duyuru? duyuru) && Onayla($"\"{duyuru.Baslik}\" duyurusu silinsin mi?")
+        if (SeciliyiAl(gvDuyurular, out Duyuru? duyuru) && Onayla($"\"{duyuru.Baslik}\" duyurusu silinsin mi?")
             && Dene(() => _duyuruServisi.Sil(duyuru.Id)))
             Dene(VerileriYukle);
     }

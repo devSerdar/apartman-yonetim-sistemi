@@ -28,62 +28,56 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            tlpKartlar = new TableLayoutPanel();
+            tblKartlar = new DevExpress.Utils.Layout.TablePanel();
             krtBorc = new Kontroller.BilgiKarti();
             krtGecikme = new Kontroller.BilgiKarti();
             krtSonOdeme = new Kontroller.BilgiKarti();
-            pnlAidatlar = new Panel();
-            lblAidatlar = new Label();
-            chkSadeceBorc = new CheckBox();
-            dgvAidatlar = new DataGridView();
-            colDonem = new DataGridViewTextBoxColumn();
-            colSonOdeme = new DataGridViewTextBoxColumn();
-            colTutar = new DataGridViewTextBoxColumn();
-            colOdenen = new DataGridViewTextBoxColumn();
-            colKalan = new DataGridViewTextBoxColumn();
-            colGecikme = new DataGridViewTextBoxColumn();
-            colToplam = new DataGridViewTextBoxColumn();
-            colDurum = new DataGridViewTextBoxColumn();
-            pnlOdemeler = new Panel();
-            lblOdemeler = new Label();
-            btnMakbuzPdf = new Button();
-            dgvOdemeler = new DataGridView();
-            colMakbuzNo = new DataGridViewTextBoxColumn();
-            colTarih = new DataGridViewTextBoxColumn();
-            colDonemler = new DataGridViewTextBoxColumn();
-            colYontem = new DataGridViewTextBoxColumn();
-            colOdemeTutar = new DataGridViewTextBoxColumn();
-            tlpKartlar.SuspendLayout();
-            pnlAidatlar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAidatlar).BeginInit();
-            pnlOdemeler.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvOdemeler).BeginInit();
+            grpAidatlar = new DevExpress.XtraEditors.GroupControl();
+            chkSadeceBorc = new DevExpress.XtraEditors.CheckEdit();
+            grdAidatlar = new DevExpress.XtraGrid.GridControl();
+            gvAidatlar = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colDonem = new DevExpress.XtraGrid.Columns.GridColumn();
+            colSonOdeme = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTutar = new DevExpress.XtraGrid.Columns.GridColumn();
+            colOdenen = new DevExpress.XtraGrid.Columns.GridColumn();
+            colKalan = new DevExpress.XtraGrid.Columns.GridColumn();
+            colGecikme = new DevExpress.XtraGrid.Columns.GridColumn();
+            colToplam = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
+            grpOdemeler = new DevExpress.XtraEditors.GroupControl();
+            btnMakbuzPdf = new DevExpress.XtraEditors.SimpleButton();
+            grdOdemeler = new DevExpress.XtraGrid.GridControl();
+            gvOdemeler = new DevExpress.XtraGrid.Views.Grid.GridView();
+            colMakbuzNo = new DevExpress.XtraGrid.Columns.GridColumn();
+            colTarih = new DevExpress.XtraGrid.Columns.GridColumn();
+            colDonemler = new DevExpress.XtraGrid.Columns.GridColumn();
+            colYontem = new DevExpress.XtraGrid.Columns.GridColumn();
+            colOdemeTutar = new DevExpress.XtraGrid.Columns.GridColumn();
+            ((System.ComponentModel.ISupportInitialize)tblKartlar).BeginInit();
+            tblKartlar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grpAidatlar).BeginInit();
+            grpAidatlar.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)chkSadeceBorc.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grdAidatlar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvAidatlar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)grpOdemeler).BeginInit();
+            grpOdemeler.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)grdOdemeler).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)gvOdemeler).BeginInit();
             SuspendLayout();
             // 
-            // tlpKartlar
+            // tblKartlar
             // 
-            tlpKartlar.Controls.Add(krtBorc, 0, 0);
-            tlpKartlar.Controls.Add(krtGecikme, 1, 0);
-            tlpKartlar.Controls.Add(krtSonOdeme, 2, 0);
-            tlpKartlar.ColumnCount = 3;
-            tlpKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tlpKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tlpKartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tlpKartlar.RowCount = 1;
-            tlpKartlar.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpKartlar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            tlpKartlar.Location = new Point(20, 18);
-            tlpKartlar.Name = "tlpKartlar";
-            tlpKartlar.Size = new Size(1014, 100);
-            tlpKartlar.TabIndex = 0;
+            tblKartlar.Columns.AddRange(new DevExpress.Utils.Layout.TablePanelColumn[] { new DevExpress.Utils.Layout.TablePanelColumn(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 33.3333321F), new DevExpress.Utils.Layout.TablePanelColumn(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 33.3333321F), new DevExpress.Utils.Layout.TablePanelColumn(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 33.3333321F) });
+            tblKartlar.Controls.Add(krtBorc);
+            tblKartlar.Controls.Add(krtGecikme);
+            tblKartlar.Controls.Add(krtSonOdeme);
+            tblKartlar.Rows.AddRange(new DevExpress.Utils.Layout.TablePanelRow[] { new DevExpress.Utils.Layout.TablePanelRow(DevExpress.Utils.Layout.TablePanelEntityStyle.Relative, 100F) });
+            tblKartlar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            tblKartlar.Location = new Point(20, 18);
+            tblKartlar.Name = "tblKartlar";
+            tblKartlar.Size = new Size(1014, 100);
+            tblKartlar.TabIndex = 0;
             // 
             // krtBorc
             // 
@@ -94,6 +88,8 @@
             krtBorc.Name = "krtBorc";
             krtBorc.Size = new Size(243, 88);
             krtBorc.TabIndex = 0;
+            tblKartlar.SetColumn(krtBorc, 0);
+            tblKartlar.SetRow(krtBorc, 0);
             // 
             // krtGecikme
             // 
@@ -104,6 +100,8 @@
             krtGecikme.Name = "krtGecikme";
             krtGecikme.Size = new Size(243, 88);
             krtGecikme.TabIndex = 1;
+            tblKartlar.SetColumn(krtGecikme, 1);
+            tblKartlar.SetRow(krtGecikme, 0);
             // 
             // krtSonOdeme
             // 
@@ -114,288 +112,304 @@
             krtSonOdeme.Name = "krtSonOdeme";
             krtSonOdeme.Size = new Size(243, 88);
             krtSonOdeme.TabIndex = 2;
+            tblKartlar.SetColumn(krtSonOdeme, 2);
+            tblKartlar.SetRow(krtSonOdeme, 0);
             // 
-            // pnlAidatlar
+            // grpAidatlar
             // 
-            pnlAidatlar.Controls.Add(lblAidatlar);
-            pnlAidatlar.Controls.Add(chkSadeceBorc);
-            pnlAidatlar.Controls.Add(dgvAidatlar);
-            pnlAidatlar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlAidatlar.BackColor = Color.White;
-            pnlAidatlar.Location = new Point(20, 122);
-            pnlAidatlar.Name = "pnlAidatlar";
-            pnlAidatlar.Size = new Size(1014, 254);
-            pnlAidatlar.TabIndex = 1;
-            // 
-            // lblAidatlar
-            // 
-            lblAidatlar.AutoSize = true;
-            lblAidatlar.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblAidatlar.ForeColor = Color.FromArgb(31, 41, 55);
-            lblAidatlar.Location = new Point(14, 12);
-            lblAidatlar.Name = "lblAidatlar";
-            lblAidatlar.TabIndex = 0;
-            lblAidatlar.Text = "Aidatlarım";
+            grpAidatlar.Controls.Add(chkSadeceBorc);
+            grpAidatlar.Controls.Add(grdAidatlar);
+            grpAidatlar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            grpAidatlar.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpAidatlar.AppearanceCaption.Options.UseFont = true;
+            grpAidatlar.Location = new Point(20, 122);
+            grpAidatlar.Name = "grpAidatlar";
+            grpAidatlar.Size = new Size(1014, 254);
+            grpAidatlar.TabIndex = 1;
+            grpAidatlar.Text = "Aidatlarım";
             // 
             // chkSadeceBorc
             // 
-            chkSadeceBorc.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            chkSadeceBorc.AutoSize = true;
-            chkSadeceBorc.Location = new Point(800, 14);
+            chkSadeceBorc.Location = new Point(12, 28);
             chkSadeceBorc.Name = "chkSadeceBorc";
+            chkSadeceBorc.Properties.Caption = "Yalnızca ödenmemişleri göster";
+            chkSadeceBorc.Size = new Size(230, 25);
             chkSadeceBorc.TabIndex = 1;
-            chkSadeceBorc.Text = "Yalnızca ödenmemişleri göster";
-            chkSadeceBorc.UseVisualStyleBackColor = true;
             chkSadeceBorc.CheckedChanged += chkSadeceBorc_CheckedChanged;
             // 
-            // dgvAidatlar
+            // grdAidatlar
             // 
-            dgvAidatlar.AllowUserToAddRows = false;
-            dgvAidatlar.AllowUserToDeleteRows = false;
-            dgvAidatlar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvAidatlar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvAidatlar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvAidatlar.Location = new Point(14, 44);
-            dgvAidatlar.MultiSelect = false;
-            dgvAidatlar.Name = "dgvAidatlar";
-            dgvAidatlar.ReadOnly = true;
-            dgvAidatlar.RowHeadersVisible = false;
-            dgvAidatlar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvAidatlar.Size = new Size(986, 196);
-            dgvAidatlar.TabIndex = 2;
-            dgvAidatlar.Columns.AddRange(new DataGridViewColumn[] { colDonem, colSonOdeme, colTutar, colOdenen, colKalan, colGecikme, colToplam, colDurum });
-            dgvAidatlar.CellFormatting += dgvAidatlar_CellFormatting;
+            grdAidatlar.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvAidatlar });
+            grdAidatlar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdAidatlar.Location = new Point(14, 56);
+            grdAidatlar.MainView = gvAidatlar;
+            grdAidatlar.Name = "grdAidatlar";
+            grdAidatlar.Size = new Size(986, 184);
+            grdAidatlar.TabIndex = 2;
+            // 
+            // gvAidatlar
+            // 
+            gvAidatlar.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colDonem, colSonOdeme, colTutar, colOdenen, colKalan, colGecikme, colToplam, colDurum });
+            gvAidatlar.GridControl = grdAidatlar;
+            gvAidatlar.Name = "gvAidatlar";
+            gvAidatlar.OptionsBehavior.Editable = false;
+            gvAidatlar.OptionsView.ShowGroupPanel = false;
+            gvAidatlar.RowCellStyle += gvAidatlar_RowCellStyle;
             // 
             // colDonem
             // 
-            colDonem.DataPropertyName = "DonemAdi";
-            colDonem.FillWeight = 100F;
-            colDonem.HeaderText = "Dönem";
+            colDonem.Caption = "Dönem";
+            colDonem.FieldName = "DonemAdi";
+            colDonem.FieldNameSortGroup = "SonOdemeTarihi";
             colDonem.Name = "colDonem";
-            colDonem.ReadOnly = true;
+            colDonem.Visible = true;
+            colDonem.VisibleIndex = 0;
+            colDonem.Width = 139;
             // 
             // colSonOdeme
             // 
-            colSonOdeme.DataPropertyName = "SonOdemeTarihi";
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.Format = "dd.MM.yyyy";
-            colSonOdeme.DefaultCellStyle = dataGridViewCellStyle1;
-            colSonOdeme.FillWeight = 80F;
-            colSonOdeme.HeaderText = "Son ödeme";
+            colSonOdeme.Caption = "Son ödeme";
+            colSonOdeme.DisplayFormat.FormatString = "dd.MM.yyyy";
+            colSonOdeme.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colSonOdeme.FieldName = "SonOdemeTarihi";
             colSonOdeme.Name = "colSonOdeme";
-            colSonOdeme.ReadOnly = true;
+            colSonOdeme.Visible = true;
+            colSonOdeme.VisibleIndex = 1;
+            colSonOdeme.Width = 111;
             // 
             // colTutar
             // 
-            colTutar.DataPropertyName = "Tutar";
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle2.Format = "#,##0.00 ₺";
-            colTutar.DefaultCellStyle = dataGridViewCellStyle2;
-            colTutar.FillWeight = 80F;
-            colTutar.HeaderText = "Aidat";
+            colTutar.AppearanceCell.Options.UseTextOptions = true;
+            colTutar.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colTutar.AppearanceHeader.Options.UseTextOptions = true;
+            colTutar.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colTutar.Caption = "Aidat";
+            colTutar.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colTutar.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colTutar.FieldName = "Tutar";
             colTutar.Name = "colTutar";
-            colTutar.ReadOnly = true;
+            colTutar.Visible = true;
+            colTutar.VisibleIndex = 2;
+            colTutar.Width = 111;
             // 
             // colOdenen
             // 
-            colOdenen.DataPropertyName = "Odenen";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle3.Format = "#,##0.00 ₺";
-            colOdenen.DefaultCellStyle = dataGridViewCellStyle3;
-            colOdenen.FillWeight = 80F;
-            colOdenen.HeaderText = "Ödenen";
+            colOdenen.AppearanceCell.Options.UseTextOptions = true;
+            colOdenen.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colOdenen.AppearanceHeader.Options.UseTextOptions = true;
+            colOdenen.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colOdenen.Caption = "Ödenen";
+            colOdenen.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colOdenen.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colOdenen.FieldName = "Odenen";
             colOdenen.Name = "colOdenen";
-            colOdenen.ReadOnly = true;
+            colOdenen.Visible = true;
+            colOdenen.VisibleIndex = 3;
+            colOdenen.Width = 111;
             // 
             // colKalan
             // 
-            colKalan.DataPropertyName = "Kalan";
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle4.Format = "#,##0.00 ₺";
-            colKalan.DefaultCellStyle = dataGridViewCellStyle4;
-            colKalan.FillWeight = 80F;
-            colKalan.HeaderText = "Kalan";
+            colKalan.AppearanceCell.Options.UseTextOptions = true;
+            colKalan.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colKalan.AppearanceHeader.Options.UseTextOptions = true;
+            colKalan.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colKalan.Caption = "Kalan";
+            colKalan.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colKalan.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colKalan.FieldName = "Kalan";
             colKalan.Name = "colKalan";
-            colKalan.ReadOnly = true;
+            colKalan.Visible = true;
+            colKalan.VisibleIndex = 4;
+            colKalan.Width = 111;
             // 
             // colGecikme
             // 
-            colGecikme.DataPropertyName = "Gecikme";
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle5.Format = "#,##0.00 ₺";
-            colGecikme.DefaultCellStyle = dataGridViewCellStyle5;
-            colGecikme.FillWeight = 80F;
-            colGecikme.HeaderText = "Gecikme";
+            colGecikme.AppearanceCell.Options.UseTextOptions = true;
+            colGecikme.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colGecikme.AppearanceHeader.Options.UseTextOptions = true;
+            colGecikme.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colGecikme.Caption = "Gecikme";
+            colGecikme.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colGecikme.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colGecikme.FieldName = "Gecikme";
             colGecikme.Name = "colGecikme";
-            colGecikme.ReadOnly = true;
+            colGecikme.Visible = true;
+            colGecikme.VisibleIndex = 5;
+            colGecikme.Width = 111;
             // 
             // colToplam
             // 
-            colToplam.DataPropertyName = "Toplam";
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle6.Format = "#,##0.00 ₺";
-            colToplam.DefaultCellStyle = dataGridViewCellStyle6;
-            colToplam.FillWeight = 80F;
-            colToplam.HeaderText = "Toplam borç";
+            colToplam.AppearanceCell.Options.UseTextOptions = true;
+            colToplam.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colToplam.AppearanceHeader.Options.UseTextOptions = true;
+            colToplam.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colToplam.Caption = "Toplam borç";
+            colToplam.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colToplam.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colToplam.FieldName = "Toplam";
             colToplam.Name = "colToplam";
-            colToplam.ReadOnly = true;
+            colToplam.Visible = true;
+            colToplam.VisibleIndex = 6;
+            colToplam.Width = 111;
             // 
             // colDurum
             // 
-            colDurum.DataPropertyName = "DurumAdi";
-            colDurum.FillWeight = 130F;
-            colDurum.HeaderText = "Durum";
+            colDurum.Caption = "Durum";
+            colDurum.FieldName = "DurumAdi";
             colDurum.Name = "colDurum";
-            colDurum.ReadOnly = true;
+            colDurum.Visible = true;
+            colDurum.VisibleIndex = 7;
+            colDurum.Width = 181;
             // 
-            // pnlOdemeler
+            // grpOdemeler
             // 
-            pnlOdemeler.Controls.Add(lblOdemeler);
-            pnlOdemeler.Controls.Add(btnMakbuzPdf);
-            pnlOdemeler.Controls.Add(dgvOdemeler);
-            pnlOdemeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlOdemeler.BackColor = Color.White;
-            pnlOdemeler.Location = new Point(20, 390);
-            pnlOdemeler.Name = "pnlOdemeler";
-            pnlOdemeler.Size = new Size(1014, 215);
-            pnlOdemeler.TabIndex = 2;
-            // 
-            // lblOdemeler
-            // 
-            lblOdemeler.AutoSize = true;
-            lblOdemeler.Font = new Font("Segoe UI Semibold", 11.25F);
-            lblOdemeler.ForeColor = Color.FromArgb(31, 41, 55);
-            lblOdemeler.Location = new Point(14, 14);
-            lblOdemeler.Name = "lblOdemeler";
-            lblOdemeler.TabIndex = 0;
-            lblOdemeler.Text = "Ödeme geçmişim";
+            grpOdemeler.Controls.Add(btnMakbuzPdf);
+            grpOdemeler.Controls.Add(grdOdemeler);
+            grpOdemeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grpOdemeler.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
+            grpOdemeler.AppearanceCaption.Options.UseFont = true;
+            grpOdemeler.Location = new Point(20, 390);
+            grpOdemeler.Name = "grpOdemeler";
+            grpOdemeler.Size = new Size(1014, 215);
+            grpOdemeler.TabIndex = 2;
+            grpOdemeler.Text = "Ödeme geçmişim";
             // 
             // btnMakbuzPdf
             // 
             btnMakbuzPdf.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnMakbuzPdf.BackColor = Color.White;
-            btnMakbuzPdf.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnMakbuzPdf.FlatStyle = FlatStyle.Flat;
-            btnMakbuzPdf.ForeColor = Color.FromArgb(31, 41, 55);
-            btnMakbuzPdf.Location = new Point(840, 10);
+            btnMakbuzPdf.Location = new Point(840, 28);
             btnMakbuzPdf.Name = "btnMakbuzPdf";
             btnMakbuzPdf.Size = new Size(160, 34);
             btnMakbuzPdf.TabIndex = 1;
             btnMakbuzPdf.Text = "Makbuzu PDF Kaydet";
-            btnMakbuzPdf.UseVisualStyleBackColor = false;
             btnMakbuzPdf.Click += btnMakbuzPdf_Click;
             // 
-            // dgvOdemeler
+            // grdOdemeler
             // 
-            dgvOdemeler.AllowUserToAddRows = false;
-            dgvOdemeler.AllowUserToDeleteRows = false;
-            dgvOdemeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvOdemeler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvOdemeler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvOdemeler.Location = new Point(14, 52);
-            dgvOdemeler.MultiSelect = false;
-            dgvOdemeler.Name = "dgvOdemeler";
-            dgvOdemeler.ReadOnly = true;
-            dgvOdemeler.RowHeadersVisible = false;
-            dgvOdemeler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvOdemeler.Size = new Size(986, 149);
-            dgvOdemeler.TabIndex = 2;
-            dgvOdemeler.Columns.AddRange(new DataGridViewColumn[] { colMakbuzNo, colTarih, colDonemler, colYontem, colOdemeTutar });
+            grdOdemeler.ViewCollection.AddRange(new DevExpress.XtraGrid.Views.Base.BaseView[] { gvOdemeler });
+            grdOdemeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            grdOdemeler.Location = new Point(14, 68);
+            grdOdemeler.MainView = gvOdemeler;
+            grdOdemeler.Name = "grdOdemeler";
+            grdOdemeler.Size = new Size(986, 133);
+            grdOdemeler.TabIndex = 2;
+            // 
+            // gvOdemeler
+            // 
+            gvOdemeler.Columns.AddRange(new DevExpress.XtraGrid.Columns.GridColumn[] { colMakbuzNo, colTarih, colDonemler, colYontem, colOdemeTutar });
+            gvOdemeler.GridControl = grdOdemeler;
+            gvOdemeler.Name = "gvOdemeler";
+            gvOdemeler.OptionsBehavior.Editable = false;
+            gvOdemeler.OptionsView.ShowGroupPanel = false;
             // 
             // colMakbuzNo
             // 
-            colMakbuzNo.DataPropertyName = "MakbuzNo";
-            colMakbuzNo.FillWeight = 75F;
-            colMakbuzNo.HeaderText = "Makbuz no";
+            colMakbuzNo.Caption = "Makbuz no";
+            colMakbuzNo.FieldName = "MakbuzNo";
             colMakbuzNo.Name = "colMakbuzNo";
-            colMakbuzNo.ReadOnly = true;
+            colMakbuzNo.Visible = true;
+            colMakbuzNo.VisibleIndex = 0;
+            colMakbuzNo.Width = 151;
             // 
             // colTarih
             // 
-            colTarih.DataPropertyName = "Tarih";
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.Format = "dd.MM.yyyy";
-            colTarih.DefaultCellStyle = dataGridViewCellStyle7;
-            colTarih.FillWeight = 70F;
-            colTarih.HeaderText = "Tarih";
+            colTarih.Caption = "Tarih";
+            colTarih.DisplayFormat.FormatString = "dd.MM.yyyy";
+            colTarih.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            colTarih.FieldName = "Tarih";
             colTarih.Name = "colTarih";
-            colTarih.ReadOnly = true;
+            colTarih.Visible = true;
+            colTarih.VisibleIndex = 1;
+            colTarih.Width = 141;
             // 
             // colDonemler
             // 
-            colDonemler.DataPropertyName = "DonemOzeti";
-            colDonemler.FillWeight = 180F;
-            colDonemler.HeaderText = "Dönemler";
+            colDonemler.Caption = "Dönemler";
+            colDonemler.FieldName = "DonemOzeti";
+            colDonemler.OptionsColumn.AllowSort = DevExpress.Utils.DefaultBoolean.False;
             colDonemler.Name = "colDonemler";
-            colDonemler.ReadOnly = true;
+            colDonemler.Visible = true;
+            colDonemler.VisibleIndex = 2;
+            colDonemler.Width = 362;
             // 
             // colYontem
             // 
-            colYontem.DataPropertyName = "YontemAdi";
-            colYontem.FillWeight = 85F;
-            colYontem.HeaderText = "Yöntem";
+            colYontem.Caption = "Yöntem";
+            colYontem.FieldName = "YontemAdi";
             colYontem.Name = "colYontem";
-            colYontem.ReadOnly = true;
+            colYontem.Visible = true;
+            colYontem.VisibleIndex = 3;
+            colYontem.Width = 171;
             // 
             // colOdemeTutar
             // 
-            colOdemeTutar.DataPropertyName = "Tutar";
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle8.Format = "#,##0.00 ₺";
-            colOdemeTutar.DefaultCellStyle = dataGridViewCellStyle8;
-            colOdemeTutar.FillWeight = 80F;
-            colOdemeTutar.HeaderText = "Tutar";
+            colOdemeTutar.AppearanceCell.Options.UseTextOptions = true;
+            colOdemeTutar.AppearanceCell.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colOdemeTutar.AppearanceHeader.Options.UseTextOptions = true;
+            colOdemeTutar.AppearanceHeader.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            colOdemeTutar.Caption = "Tutar";
+            colOdemeTutar.DisplayFormat.FormatString = "#,##0.00 ₺";
+            colOdemeTutar.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            colOdemeTutar.FieldName = "Tutar";
             colOdemeTutar.Name = "colOdemeTutar";
-            colOdemeTutar.ReadOnly = true;
+            colOdemeTutar.Visible = true;
+            colOdemeTutar.VisibleIndex = 4;
+            colOdemeTutar.Width = 161;
             // 
             // FrmBorclarim
             // 
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             ClientSize = new Size(1054, 625);
-            Controls.Add(tlpKartlar);
-            Controls.Add(pnlAidatlar);
-            Controls.Add(pnlOdemeler);
-            Font = new Font("Segoe UI", 9.75F);
+            Controls.Add(tblKartlar);
+            Controls.Add(grpAidatlar);
+            Controls.Add(grpOdemeler);
             Name = "FrmBorclarim";
             Text = "Borçlarım ve Ödemelerim";
-            tlpKartlar.ResumeLayout(false);
-            pnlAidatlar.ResumeLayout(false);
-            pnlAidatlar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvAidatlar).EndInit();
-            pnlOdemeler.ResumeLayout(false);
-            pnlOdemeler.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvOdemeler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)tblKartlar).EndInit();
+            tblKartlar.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)grpAidatlar).EndInit();
+            grpAidatlar.ResumeLayout(false);
+            grpAidatlar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)chkSadeceBorc.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grdAidatlar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvAidatlar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)grpOdemeler).EndInit();
+            grpOdemeler.ResumeLayout(false);
+            grpOdemeler.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)grdOdemeler).EndInit();
+            ((System.ComponentModel.ISupportInitialize)gvOdemeler).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
-        private TableLayoutPanel tlpKartlar;
+        private DevExpress.Utils.Layout.TablePanel tblKartlar;
         private Kontroller.BilgiKarti krtBorc;
         private Kontroller.BilgiKarti krtGecikme;
         private Kontroller.BilgiKarti krtSonOdeme;
-        private Panel pnlAidatlar;
-        private Label lblAidatlar;
-        private CheckBox chkSadeceBorc;
-        private DataGridView dgvAidatlar;
-        private Panel pnlOdemeler;
-        private Label lblOdemeler;
-        private Button btnMakbuzPdf;
-        private DataGridView dgvOdemeler;
-        private DataGridViewTextBoxColumn colDonem;
-        private DataGridViewTextBoxColumn colSonOdeme;
-        private DataGridViewTextBoxColumn colTutar;
-        private DataGridViewTextBoxColumn colOdenen;
-        private DataGridViewTextBoxColumn colKalan;
-        private DataGridViewTextBoxColumn colGecikme;
-        private DataGridViewTextBoxColumn colToplam;
-        private DataGridViewTextBoxColumn colDurum;
-        private DataGridViewTextBoxColumn colMakbuzNo;
-        private DataGridViewTextBoxColumn colTarih;
-        private DataGridViewTextBoxColumn colDonemler;
-        private DataGridViewTextBoxColumn colYontem;
-        private DataGridViewTextBoxColumn colOdemeTutar;
+        private DevExpress.XtraEditors.GroupControl grpAidatlar;
+        private DevExpress.XtraEditors.CheckEdit chkSadeceBorc;
+        private DevExpress.XtraGrid.GridControl grdAidatlar;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvAidatlar;
+        private DevExpress.XtraGrid.Columns.GridColumn colDonem;
+        private DevExpress.XtraGrid.Columns.GridColumn colSonOdeme;
+        private DevExpress.XtraGrid.Columns.GridColumn colTutar;
+        private DevExpress.XtraGrid.Columns.GridColumn colOdenen;
+        private DevExpress.XtraGrid.Columns.GridColumn colKalan;
+        private DevExpress.XtraGrid.Columns.GridColumn colGecikme;
+        private DevExpress.XtraGrid.Columns.GridColumn colToplam;
+        private DevExpress.XtraGrid.Columns.GridColumn colDurum;
+        private DevExpress.XtraEditors.GroupControl grpOdemeler;
+        private DevExpress.XtraEditors.SimpleButton btnMakbuzPdf;
+        private DevExpress.XtraGrid.GridControl grdOdemeler;
+        private DevExpress.XtraGrid.Views.Grid.GridView gvOdemeler;
+        private DevExpress.XtraGrid.Columns.GridColumn colMakbuzNo;
+        private DevExpress.XtraGrid.Columns.GridColumn colTarih;
+        private DevExpress.XtraGrid.Columns.GridColumn colDonemler;
+        private DevExpress.XtraGrid.Columns.GridColumn colYontem;
+        private DevExpress.XtraGrid.Columns.GridColumn colOdemeTutar;
     }
 }

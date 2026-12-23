@@ -22,16 +22,24 @@ public partial class FrmBlokDetay : FrmTaban
         if (_blok.YeniMi)
             return;
         txtAd.Text = _blok.Ad;
-        nudKatSayisi.Value = _blok.KatSayisi;
+        spnKatSayisi.Value = _blok.KatSayisi;
         txtAciklama.Text = _blok.Aciklama;
     }
+
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Blok adı" => txtAd,
+        "Kat sayısı" => spnKatSayisi,
+        "Açıklama" => txtAciklama,
+        _ => null
+    };
 
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() =>
         {
             _blok.Ad = txtAd.Text;
-            _blok.KatSayisi = (int)nudKatSayisi.Value;
+            _blok.KatSayisi = (int)spnKatSayisi.Value;
             _blok.Aciklama = txtAciklama.Text;
             _daireServisi.BlokKaydet(_blok);
         });

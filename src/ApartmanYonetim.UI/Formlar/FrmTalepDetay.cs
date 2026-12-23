@@ -20,6 +20,13 @@ public partial class FrmTalepDetay : FrmTaban
 
     protected override void VerileriYukle() => cmbTur.Doldur(EnumYardimcisi.Secenekler<TalepTuru>());
 
+    protected override Control? AlanKontrolu(string alanAdi) => alanAdi switch
+    {
+        "Konu" => txtBaslik,
+        "Açıklama" => txtAciklama,
+        _ => null
+    };
+
     private void btnKaydet_Click(object sender, EventArgs e)
     {
         bool kaydedildi = Dene(() => _talepServisi.Olustur(new Talep

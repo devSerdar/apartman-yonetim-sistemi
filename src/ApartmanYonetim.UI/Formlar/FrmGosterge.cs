@@ -20,8 +20,8 @@ public partial class FrmGosterge : FrmTaban
         _ozetServisi = ozetServisi;
         _duyuruServisi = duyuruServisi;
         _talepServisi = talepServisi;
-        Tema.TabloyuHazirla(dgvDuyurular);
-        Tema.TabloyuHazirla(dgvTalepler);
+        Tema.TabloyuHazirla(gvDuyurular);
+        Tema.TabloyuHazirla(gvTalepler);
     }
 
     protected override void VerileriYukle()
@@ -39,7 +39,7 @@ public partial class FrmGosterge : FrmTaban
         krtKasa.Goster(Bicim.Para(ozet.KasaBakiyesi), "Tüm tahsilatlar eksi giderler");
         krtTalep.Goster(ozet.AcikTalep.ToString(), "Açık veya işlemde");
 
-        dgvDuyurular.DataSource = _duyuruServisi.Listele().Take(DuyuruSayisi).ToList();
-        dgvTalepler.DataSource = _talepServisi.Listele().Where(t => t.Durum != TalepDurumu.Cozuldu).ToList();
+        grdDuyurular.DataSource = _duyuruServisi.Listele().Take(DuyuruSayisi).ToList();
+        grdTalepler.DataSource = _talepServisi.Listele().Where(t => t.Durum != TalepDurumu.Cozuldu).ToList();
     }
 }

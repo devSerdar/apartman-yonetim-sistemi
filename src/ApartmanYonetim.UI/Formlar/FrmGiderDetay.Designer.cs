@@ -28,76 +28,88 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblKategori = new Label();
-            cmbKategori = new ComboBox();
-            lblTarih = new Label();
-            dtpTarih = new DateTimePicker();
-            lblTutar = new Label();
-            nudTutar = new NumericUpDown();
-            lblAciklama = new Label();
-            txtAciklama = new TextBox();
-            btnKaydet = new Button();
-            btnVazgec = new Button();
-            ((System.ComponentModel.ISupportInitialize)nudTutar).BeginInit();
+            lblKategori = new DevExpress.XtraEditors.LabelControl();
+            cmbKategori = new DevExpress.XtraEditors.ComboBoxEdit();
+            lblTarih = new DevExpress.XtraEditors.LabelControl();
+            dteTarih = new ApartmanYonetim.UI.Kontroller.TarihKutusu();
+            lblTutar = new DevExpress.XtraEditors.LabelControl();
+            spnTutar = new ApartmanYonetim.UI.Kontroller.ParaKutusu();
+            lblAciklama = new DevExpress.XtraEditors.LabelControl();
+            txtAciklama = new DevExpress.XtraEditors.MemoEdit();
+            btnKaydet = new DevExpress.XtraEditors.SimpleButton();
+            btnVazgec = new DevExpress.XtraEditors.SimpleButton();
+            ((System.ComponentModel.ISupportInitialize)cmbKategori.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties.CalendarTimeProperties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)spnTutar.Properties).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)txtAciklama.Properties).BeginInit();
             SuspendLayout();
             // 
             // lblKategori
             // 
-            lblKategori.AutoSize = true;
-            lblKategori.Location = new Point(18, 18);
+            lblKategori.Location = new Point(20, 19);
             lblKategori.Name = "lblKategori";
             lblKategori.TabIndex = 0;
             lblKategori.Text = "Kategori";
             // 
             // cmbKategori
             // 
-            cmbKategori.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbKategori.FormattingEnabled = true;
+            cmbKategori.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
             cmbKategori.Location = new Point(20, 40);
             cmbKategori.Name = "cmbKategori";
+            cmbKategori.Properties.TextEditStyle = DevExpress.XtraEditors.Controls.TextEditStyles.DisableTextEditor;
             cmbKategori.Size = new Size(360, 25);
             cmbKategori.TabIndex = 1;
             // 
             // lblTarih
             // 
-            lblTarih.AutoSize = true;
-            lblTarih.Location = new Point(18, 78);
+            lblTarih.Location = new Point(20, 79);
             lblTarih.Name = "lblTarih";
             lblTarih.TabIndex = 2;
             lblTarih.Text = "Tarih";
             // 
-            // dtpTarih
+            // dteTarih
             // 
-            dtpTarih.CustomFormat = "dd.MM.yyyy";
-            dtpTarih.Format = DateTimePickerFormat.Custom;
-            dtpTarih.Location = new Point(20, 100);
-            dtpTarih.Name = "dtpTarih";
-            dtpTarih.Size = new Size(172, 25);
-            dtpTarih.TabIndex = 3;
+            dteTarih.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dteTarih.Properties.CalendarTimeProperties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            dteTarih.Properties.MaskSettings.Set("MaskManagerType", typeof(DevExpress.Data.Mask.DateTimeMaskManager));
+            dteTarih.Properties.MaskSettings.Set("mask", "dd.MM.yyyy");
+            dteTarih.Properties.MaskSettings.Set("useAdvancingCaret", true);
+            dteTarih.EditValue = null;
+            dteTarih.Location = new Point(20, 100);
+            dteTarih.Name = "dteTarih";
+            dteTarih.Properties.AllowNullInput = DevExpress.Utils.DefaultBoolean.False;
+            dteTarih.Properties.DisplayFormat.FormatString = "dd.MM.yyyy";
+            dteTarih.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            dteTarih.Properties.EditFormat.FormatString = "dd.MM.yyyy";
+            dteTarih.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.DateTime;
+            dteTarih.Size = new Size(172, 25);
+            dteTarih.TabIndex = 3;
             // 
             // lblTutar
             // 
-            lblTutar.AutoSize = true;
-            lblTutar.Location = new Point(206, 78);
+            lblTutar.Location = new Point(208, 79);
             lblTutar.Name = "lblTutar";
             lblTutar.TabIndex = 4;
             lblTutar.Text = "Tutar (₺)";
             // 
-            // nudTutar
+            // spnTutar
             // 
-            nudTutar.DecimalPlaces = 2;
-            nudTutar.Location = new Point(208, 100);
-            nudTutar.Maximum = new decimal(new int[] { 10000000, 0, 0, 0 });
-            nudTutar.Name = "nudTutar";
-            nudTutar.Size = new Size(172, 25);
-            nudTutar.TabIndex = 5;
-            nudTutar.TextAlign = HorizontalAlignment.Right;
-            nudTutar.ThousandsSeparator = true;
+            spnTutar.Properties.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            spnTutar.Properties.MaskSettings.Set("mask", "n2");
+            spnTutar.EditValue = new decimal(new int[] { 0, 0, 0, 0 });
+            spnTutar.Location = new Point(208, 100);
+            spnTutar.Name = "spnTutar";
+            spnTutar.Properties.Appearance.Options.UseTextOptions = true;
+            spnTutar.Properties.Appearance.TextOptions.HAlignment = DevExpress.Utils.HorzAlignment.Far;
+            spnTutar.Properties.MaxValue = new decimal(new int[] { 10000000, 0, 0, 0 });
+            spnTutar.Properties.UseMaskAsDisplayFormat = true;
+            spnTutar.Size = new Size(172, 25);
+            spnTutar.TabIndex = 5;
             // 
             // lblAciklama
             // 
-            lblAciklama.AutoSize = true;
-            lblAciklama.Location = new Point(18, 138);
+            lblAciklama.Location = new Point(20, 139);
             lblAciklama.Name = "lblAciklama";
             lblAciklama.TabIndex = 6;
             lblAciklama.Text = "Açıklama";
@@ -105,59 +117,52 @@
             // txtAciklama
             // 
             txtAciklama.Location = new Point(20, 160);
-            txtAciklama.MaxLength = 200;
-            txtAciklama.Multiline = true;
             txtAciklama.Name = "txtAciklama";
+            txtAciklama.Properties.MaxLength = 200;
             txtAciklama.Size = new Size(360, 64);
             txtAciklama.TabIndex = 7;
             // 
             // btnKaydet
             // 
-            btnKaydet.BackColor = Color.FromArgb(15, 118, 110);
-            btnKaydet.FlatAppearance.BorderSize = 0;
-            btnKaydet.FlatStyle = FlatStyle.Flat;
-            btnKaydet.ForeColor = Color.White;
+            btnKaydet.Appearance.BackColor = Color.FromArgb(15, 118, 110);
+            btnKaydet.Appearance.ForeColor = Color.White;
+            btnKaydet.Appearance.Options.UseBackColor = true;
+            btnKaydet.Appearance.Options.UseForeColor = true;
             btnKaydet.Location = new Point(156, 248);
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(116, 34);
             btnKaydet.TabIndex = 8;
             btnKaydet.Text = "Kaydet";
-            btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
             // btnVazgec
             // 
-            btnVazgec.BackColor = Color.White;
             btnVazgec.DialogResult = DialogResult.Cancel;
-            btnVazgec.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 218);
-            btnVazgec.FlatStyle = FlatStyle.Flat;
-            btnVazgec.ForeColor = Color.FromArgb(31, 41, 55);
             btnVazgec.Location = new Point(280, 248);
             btnVazgec.Name = "btnVazgec";
             btnVazgec.Size = new Size(100, 34);
             btnVazgec.TabIndex = 9;
             btnVazgec.Text = "Vazgeç";
-            btnVazgec.UseVisualStyleBackColor = false;
             // 
             // FrmGiderDetay
             // 
             AcceptButton = btnKaydet;
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.BackColor = Color.FromArgb(243, 246, 247);
+            Appearance.Options.UseBackColor = true;
             CancelButton = btnVazgec;
             ClientSize = new Size(400, 300);
             Controls.Add(lblKategori);
             Controls.Add(cmbKategori);
             Controls.Add(lblTarih);
-            Controls.Add(dtpTarih);
+            Controls.Add(dteTarih);
             Controls.Add(lblTutar);
-            Controls.Add(nudTutar);
+            Controls.Add(spnTutar);
             Controls.Add(lblAciklama);
             Controls.Add(txtAciklama);
             Controls.Add(btnKaydet);
             Controls.Add(btnVazgec);
-            Font = new Font("Segoe UI", 9.75F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
@@ -165,22 +170,26 @@
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Text = "Gider Bilgileri";
-            ((System.ComponentModel.ISupportInitialize)nudTutar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)cmbKategori.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dteTarih.Properties.CalendarTimeProperties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)spnTutar.Properties).EndInit();
+            ((System.ComponentModel.ISupportInitialize)txtAciklama.Properties).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
 
-        private Label lblKategori;
-        private ComboBox cmbKategori;
-        private Label lblTarih;
-        private DateTimePicker dtpTarih;
-        private Label lblTutar;
-        private NumericUpDown nudTutar;
-        private Label lblAciklama;
-        private TextBox txtAciklama;
-        private Button btnKaydet;
-        private Button btnVazgec;
+        private DevExpress.XtraEditors.LabelControl lblKategori;
+        private DevExpress.XtraEditors.ComboBoxEdit cmbKategori;
+        private DevExpress.XtraEditors.LabelControl lblTarih;
+        private ApartmanYonetim.UI.Kontroller.TarihKutusu dteTarih;
+        private DevExpress.XtraEditors.LabelControl lblTutar;
+        private ApartmanYonetim.UI.Kontroller.ParaKutusu spnTutar;
+        private DevExpress.XtraEditors.LabelControl lblAciklama;
+        private DevExpress.XtraEditors.MemoEdit txtAciklama;
+        private DevExpress.XtraEditors.SimpleButton btnKaydet;
+        private DevExpress.XtraEditors.SimpleButton btnVazgec;
     }
 }

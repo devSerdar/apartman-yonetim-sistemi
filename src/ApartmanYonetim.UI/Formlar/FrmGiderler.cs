@@ -15,7 +15,7 @@ public partial class FrmGiderler : FrmTaban
     {
         InitializeComponent();
         _giderServisi = giderServisi;
-        Tema.TabloyuHazirla(dgvGiderler);
+        Tema.TabloyuHazirla(gvGiderler);
         cmbKategori.Doldur(EnumYardimcisi.Secenekler<GiderKategorisi>(), "Tümü");
     }
 
@@ -44,9 +44,8 @@ public partial class FrmGiderler : FrmTaban
 
     private void GiderleriGoster()
     {
-        List<Gider> giderler = _giderServisi.Listele(cmbDonem.SeciliDeger<Donem>(), cmbKategori.SeciliDeger<GiderKategorisi>());
-        dgvGiderler.DataSource = giderler;
-        lblOzet.Text = $"{giderler.Count} kayıt   |   Toplam: {Bicim.Para(giderler.Sum(g => g.Tutar))}";
+        // Kayıt sayısı ve toplam tutar tablonun alt satırında (footer) hesaplanır.
+        grdGiderler.DataSource = _giderServisi.Listele(cmbDonem.SeciliDeger<Donem>(), cmbKategori.SeciliDeger<GiderKategorisi>());
     }
 
     private void Filtre_Degisti(object sender, EventArgs e)
@@ -59,19 +58,19 @@ public partial class FrmGiderler : FrmTaban
 
     private void btnDuzenle_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvGiderler, out Gider? gider))
+        if (SeciliyiAl(gvGiderler, out Gider? gider))
             PencereAc(new FrmGiderDetay(_giderServisi, gider));
     }
 
-    private void dgvGiderler_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+    private void gvGiderler_DoubleClick(object sender, EventArgs e)
     {
-        if (e.RowIndex >= 0)
+        if (SatiraTiklandi(sender, e))
             btnDuzenle_Click(sender, e);
     }
 
     private void btnSil_Click(object sender, EventArgs e)
     {
-        if (SeciliyiAl(dgvGiderler, out Gider? gider)
+        if (SeciliyiAl(gvGiderler, out Gider? gider)
             && Onayla($"{Bicim.Tarih(gider.Tarih)} tarihli {Bicim.Para(gider.Tutar)} tutarındaki gider silinsin mi?")
             && Dene(() => _giderServisi.Sil(gider.Id)))
             Dene(VerileriYukle);
