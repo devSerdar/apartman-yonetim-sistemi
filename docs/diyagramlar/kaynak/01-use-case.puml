@@ -1,0 +1,65 @@
+@startuml
+!include stil.iuml
+left to right direction
+skinparam ranksep 30
+skinparam nodesep 9
+actor "Yönetici" as Y
+actor "Sakin" as S
+rectangle "Apartman Yönetim Sistemi" {
+  usecase "Ana sayfa özetini görüntüle" as OZ
+  usecase "Blok ve daireleri yönet" as BD
+  usecase "Aidat ayarlarını düzenle" as AA
+  usecase "Toplu aidat tahakkuku yap" as TT
+  usecase "Giderleri yönet" as GI
+  usecase "Duyuruları yönet" as DY
+  usecase "Talebi yanıtla" as TY
+  usecase "Gelir - gider raporu al" as RG
+  usecase "Kullanıcı hesaplarını yönet" as KY
+  usecase "Sakinleri yönet" as SY
+  usecase "Borçlu daireler raporu al" as RB
+  usecase "Aidatları listele / sil" as AL
+  usecase "Tahsilat yap" as TH
+  usecase "Kullanıcı parolasını\nsıfırla" as PS
+  usecase "Sakini taşındı\nolarak işaretle" as TA
+  usecase "Gecikme bedelini\nhesapla" as GB
+  usecase "Makbuzu PDF\nolarak kaydet" as MK
+  usecase "Borç ve ödeme\ngeçmişini görüntüle" as BG
+  usecase "Talep oluştur" as TO
+  usecase "Duyuruları görüntüle" as DG
+  usecase "Talep ve yanıtları görüntüle" as TG
+  usecase "Kendi parolasını değiştir" as PD
+  usecase "Giriş yap / oturumu kapat" as G
+}
+Y -- OZ
+Y -- BD
+Y -- AA
+Y -- TT
+Y -- GI
+Y -- DY
+Y -- TY
+Y -- RG
+Y -- KY
+Y -- SY
+Y -- RB
+Y -- AL
+Y -- TH
+Y -- DG
+Y -- TG
+Y -- PD
+Y -- G
+KY <.. PS : <<extend>>
+SY <.. TA : <<extend>>
+RB ..> GB : <<include>>
+AL ..> GB : <<include>>
+TH ..> GB : <<include>>
+TH <.. MK : <<extend>>
+GB <.. BG : <<include>>
+MK ..> BG : <<extend>>
+BG -- S
+TO -- S
+DG --- S
+TG --- S
+PD --- S
+G --- S
+MK -[hidden]- TO
+@enduml

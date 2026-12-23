@@ -1,0 +1,53 @@
+@startuml
+!include stil.iuml
+skinparam nodesep 16
+skinparam ranksep 34
+interface IRapor <<interface>> {
+  + Baslik : string
+  + OnerilenDosyaAdi : string
+  + PdfKaydet(dosyaYolu : string)
+}
+abstract class Rapor {
+  - _ayar : ApartmanAyari
+  {abstract} + Baslik : string
+  {abstract} + OnerilenDosyaAdi : string
+  {abstract} # AltBaslik : string
+  # SayfaBoyutu : PageSize
+  + PdfKaydet(dosyaYolu : string)
+  {abstract} # IcerikCiz(sutun)
+}
+class MakbuzRaporu {
+  - _odeme : Odeme
+  # SayfaBoyutu : PageSize
+  # IcerikCiz(sutun)
+}
+class GelirGiderRaporu {
+  - _donem : Donem
+  - _devreden : decimal
+  - _hareketler : List<HesapKalemi>
+  # IcerikCiz(sutun)
+}
+class BorcluDairelerRaporu {
+  - _tarih : DateTime
+  - _borclular : List<BorcluDaire>
+  # IcerikCiz(sutun)
+}
+class Exception <<System>>
+abstract class ApartmanIstisnasi {
+  # ApartmanIstisnasi(mesaj : string)
+}
+class DogrulamaIstisnasi {
+  + AlanAdi : string
+}
+class IsKuraliIstisnasi
+class GirisIstisnasi
+IRapor <|.. Rapor
+Rapor <|-- MakbuzRaporu
+Rapor <|-- GelirGiderRaporu
+Rapor <|-- BorcluDairelerRaporu
+Exception <|-- ApartmanIstisnasi
+ApartmanIstisnasi <|-- DogrulamaIstisnasi
+ApartmanIstisnasi <|-- IsKuraliIstisnasi
+ApartmanIstisnasi <|-- GirisIstisnasi
+GelirGiderRaporu -[hidden]- Exception
+@enduml

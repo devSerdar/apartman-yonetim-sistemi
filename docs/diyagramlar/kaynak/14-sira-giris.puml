@@ -1,0 +1,39 @@
+@startuml
+!include stil.iuml
+hide footbox
+skinparam ArrowFontSize 12
+skinparam ParticipantPadding 2
+actor "Kullanıcı" as U
+participant ":Program" as P
+participant ":FrmGiris" as F
+participant ":GirisServisi" as G
+participant ":IKullanici\nRepository" as R
+participant "kullanici\n:Kullanici" as K
+participant ":FrmAna" as A
+P -> F ** : new FrmGiris(\nservisler.Giris)
+U -> F ++ : btnGiris_Click()
+F -> G ++ : GirisYap(\nkullaniciAdi, parola)
+G -> R ++ : AdaGoreGetir(\nkullaniciAdi)
+R --> G -- : Kullanici?
+opt kullanici bulundu
+G -> K ++ : ParolaDogruMu(parola)
+K --> G -- : bool
+end
+alt bilgiler hatalı veya hesap pasif
+  G --> F : <<GirisIstisnasi>>
+  F --> U : uyarı mesajı,\nparola alanı temizlenir
+else giriş başarılı
+  G --> F -- : kullanici
+  F -> F : GirisYapan = kullanici,\nClose()
+  F --> P -- : form kapanır
+  P -> A ** : new FrmAna(servisler, kullanici)
+  activate A
+  loop her Modul için
+    A -> K ++ : YetkisiVarMi(modul)
+    K --> A -- : bool
+  end
+  A -> A : SayfaAc(modul)
+  A --> U : role uygun ana ekran
+  deactivate A
+end
+@enduml

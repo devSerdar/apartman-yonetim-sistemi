@@ -1,0 +1,28 @@
+@startuml
+!include stil.iuml
+start
+:Seçilen borçları dönem sırasına diz (en eski önce)
+kalanPara = ödenen tutar;
+while (kalanPara > 0 ve sırada borç var mı?) is (evet)
+  :Sıradaki aidatı al
+  pay = min(kalanPara, aidat.ToplamBorc(tarih, oran));
+  if (Ödeme tarihi, aidatın son\nişlem tarihinden önce mi?) then (evet)
+    #FDECEC:IsKuraliIstisnasi fırlat
+    (hiçbir kayıt yazılmaz);
+    stop
+  else (hayır)
+    :gecikme = GecikmeBedeli(tarih, oran);
+    #D3EDE8:**Önce gecikme bedeli**
+    gecikmePayi = min(pay, gecikme);
+    #D3EDE8:**Sonra anapara**
+    anaparaPayi = pay − gecikmePayi;
+    :DevredenGecikme = gecikme − gecikmePayi
+    OdenenAnapara += anaparaPayi
+    SonIslemTarihi = tarih;
+    :odeme.KalemEkle(yeni OdemeKalemi)
+    kalanPara −= pay;
+  endif
+endwhile (hayır)
+:Dağıtım tamam, kayda geç;
+stop
+@enduml

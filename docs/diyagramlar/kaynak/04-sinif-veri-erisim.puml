@@ -1,0 +1,79 @@
+@startuml
+!include stil.iuml
+left to right direction
+skinparam nodesep 12
+skinparam ranksep 38
+interface "IRepository<T>" as IR <<interface>> {
+  + Getir(id) : T?
+  + TumunuGetir() : List<T>
+  + Ekle(varlik)
+  + Guncelle(varlik)
+  + Sil(id)
+}
+interface IDaireRepository <<interface>> {
+  + BlogaGoreGetir(blokId)
+}
+interface ISakinRepository <<interface>> {
+  + AktifleriGetir()
+  + DaireyeGoreGetir(daireId)
+}
+interface IKullaniciRepository <<interface>> {
+  + AdaGoreGetir(kullaniciAdi)
+}
+interface IAidatRepository <<interface>> {
+  + DonemeGoreGetir(donem)
+  + DaireyeGoreGetir(daireId)
+  + SakineGoreGetir(sakinId)
+}
+interface IOdemeRepository <<interface>> {
+  + SakineGoreGetir(sakinId)
+  + SonrakiMakbuzNo(yil)
+}
+interface ITalepRepository <<interface>> {
+  + SakineGoreGetir(sakinId)
+}
+class DaireRepository
+class SakinRepository
+class KullaniciRepository
+class AidatRepository
+class OdemeRepository
+class TalepRepository
+class BlokRepository
+class GiderRepository
+class DuyuruRepository
+abstract class "SqliteRepository<T>" as SR {
+  # Vt : Veritabani
+  {abstract} # Tablo : string
+  # SecimSorgusu : string
+  {abstract} # Donustur(okuyucu) : T
+  {abstract} # KolonDegerleri(varlik)
+  # Sorgula(kosul, parametreler)
+  + Getir(id) : T?
+  + TumunuGetir() : List<T>
+  + Ekle(varlik)
+  + Guncelle(varlik)
+  + Sil(id)
+}
+IR <|-- IDaireRepository
+IR <|-- ISakinRepository
+IR <|-- IKullaniciRepository
+IR <|-- IAidatRepository
+IR <|-- IOdemeRepository
+IR <|-- ITalepRepository
+IDaireRepository <|.. DaireRepository
+ISakinRepository <|.. SakinRepository
+IKullaniciRepository <|.. KullaniciRepository
+IAidatRepository <|.. AidatRepository
+IOdemeRepository <|.. OdemeRepository
+ITalepRepository <|.. TalepRepository
+DaireRepository --|> SR
+SakinRepository --|> SR
+KullaniciRepository --|> SR
+AidatRepository --|> SR
+OdemeRepository --|> SR
+TalepRepository --|> SR
+BlokRepository --|> SR
+GiderRepository --|> SR
+DuyuruRepository --|> SR
+IR <|.. SR
+@enduml

@@ -1,0 +1,87 @@
+@startuml
+!include stil.iuml
+skinparam nodesep 34
+skinparam ranksep 44
+class Blok {
+  + Ad : string
+  + KatSayisi : int
+  + Aciklama : string
+}
+class Daire {
+  + BlokId : int
+  + No : int
+  + Kat : int
+  + Tip : string
+  + Metrekare : int
+  + Durum : DaireDurumu
+  + Etiket : string
+}
+abstract class Sakin {
+  + DaireId : int
+  + AdSoyad : string
+  {abstract} + Tip : SakinTipi
+  {abstract} + AidatSorumlulukSirasi : int
+  + CikisYap(tarih)
+}
+class SakinKullanici {
+  + SakinId : int
+  + YetkisiVarMi(modul) : bool
+}
+class Talep {
+  + SakinId : int
+  + Tur : TalepTuru
+  + Baslik : string
+  + Aciklama : string
+  + Durum : TalepDurumu
+  + Yanit : string
+  + Yanitla(yeniDurum, yanit, tarih)
+}
+class Aidat {
+  - _tutar : decimal
+  + DaireId : int
+  + SakinId : int
+  + Donem : Donem
+  + SonOdemeTarihi : DateTime
+  + OdenenAnapara : decimal
+  + DevredenGecikme : decimal
+  + KalanAnapara : decimal
+  + Durum : OdemeDurumu
+  + GecikmeBedeli(tarih, aylikOran) : decimal
+  + ToplamBorc(tarih, aylikOran) : decimal
+  + OdemeUygula(odenen, tarih, aylikOran) : OdemeKalemi
+}
+class Odeme {
+  - _kalemler : List<OdemeKalemi>
+  + MakbuzNo : string
+  + DaireId : int
+  + SakinId : int
+  + Yontem : OdemeYontemi
+  + KalemEkle(kalem)
+}
+class OdemeKalemi {
+  + AidatId : int
+  + Donem : Donem
+  + AnaparaPayi : decimal
+  + GecikmePayi : decimal
+  + Toplam : decimal
+}
+class Donem <<struct>> {
+  + Yil : int
+  + Ay : int
+  + Kod : string
+  + AyEkle(ay) : Donem
+  + CompareTo(diger) : int
+}
+Blok "1     " -- "0..*     " Daire
+SakinKullanici "0..1     " -- "1     " Sakin
+Daire "1     " -- "0..*     " Sakin
+Daire "1     " -- "0..*     " Aidat
+Daire "1     " -- "0..*     " Odeme
+Sakin "1     " -- "0..*     " Aidat
+Sakin "1     " -- "0..*     " Odeme
+Sakin "1     " -- "0..*     " Talep
+Odeme "1     " *-- "1..*     " OdemeKalemi
+Aidat "1     " -- "0..*     " OdemeKalemi
+Aidat --> Donem
+OdemeKalemi --> Donem
+@enduml

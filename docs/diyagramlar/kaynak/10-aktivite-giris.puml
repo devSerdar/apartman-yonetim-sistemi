@@ -1,0 +1,32 @@
+@startuml
+!pragma useVerticalIf on
+!include stil.iuml
+|Kullanıcı|
+start
+repeat
+:Kullanıcı adını ve parolayı girer,
+Giriş Yap düğmesine basar;
+|Sistem|
+if (Alanlardan biri boş mu?) then (evet)
+  #FDECEC:"Kullanıcı adı ve parola giriniz.";
+(hayır) elseif (Kullanıcı yok veya\nparola yanlış mı?) then (evet)
+  #FDECEC:"Kullanıcı adı veya parola hatalı.";
+(hayır) elseif (Hesap pasif mi?) then (evet)
+  #FDECEC:"Hesabınız pasif durumda.";
+else (hayır)
+  :Kullanıcı nesnesini döndür;
+endif
+repeat while (Giriş başarılı mı?) is (hayır) not (evet)
+:Ana formu aç (FrmAna);
+:Her modül için YetkisiVarMi(modul)
+sonucuna göre menüyü göster / gizle;
+if (Gösterge modülüne\nyetkisi var mı?) then (evet: Yönetici)
+  :Ana sayfa özetini aç
+  (FrmGosterge);
+else (hayır: Sakin)
+  :Aidat ve borçlarım
+  sayfasını aç
+  (FrmBorclarim);
+endif
+stop
+@enduml

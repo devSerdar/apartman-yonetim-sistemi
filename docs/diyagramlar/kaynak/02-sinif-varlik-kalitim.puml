@@ -1,0 +1,90 @@
+@startuml
+!include stil.iuml
+skinparam nodesep 14
+skinparam ranksep 34
+abstract class Varlik {
+  + Id : int
+  + YeniMi : bool
+}
+note right of Varlik
+  Blok, Daire, Aidat, OdemeKalemi,
+  Talep, Duyuru ve ApartmanAyari
+  sınıfları da doğrudan Varlik'ten türer.
+end note
+abstract class Kisi {
+  + Ad : string
+  + Soyad : string
+  + Telefon : string
+  + Eposta : string
+  + AdSoyad : string
+  {abstract} + Unvan : string
+}
+abstract class Sakin {
+  + DaireId : int
+  + GirisTarihi : DateTime
+  + CikisTarihi : DateTime?
+  + Aktif : bool
+  {abstract} + Tip : SakinTipi
+  {abstract} + AidatSorumlulukSirasi : int
+  {abstract} + EkBilgi : string
+  + Unvan : string
+  + CikisYap(tarih)
+}
+class EvSahibi {
+  + TapuNo : string
+  + AidatSorumlulukSirasi = 2
+}
+class Kiraci {
+  + SozlesmeBitisTarihi : DateTime?
+  + AidatSorumlulukSirasi = 1
+}
+abstract class Kullanici {
+  + KullaniciAdi : string
+  + Aktif : bool
+  ~ ParolaHash : string
+  ~ ParolaTuzu : string
+  {abstract} + Rol : KullaniciRolu
+  {abstract} + GorunenAd : string
+  {abstract} + YetkisiVarMi(modul) : bool
+  + ParolaBelirle(parola)
+  + ParolaDogruMu(parola) : bool
+}
+class YoneticiKullanici {
+  + Rol : KullaniciRolu
+  + GorunenAd : string
+  + YetkisiVarMi(modul) : bool
+}
+class SakinKullanici {
+  + SakinId : int
+  + SakinAdi : string
+  + YetkisiVarMi(modul) : bool
+}
+abstract class HesapKalemi {
+  + Tutar : decimal
+  + Tarih : DateTime
+  + Aciklama : string
+  {abstract} + BakiyeEtkisi : decimal
+  {abstract} + Baslik : string
+}
+class Odeme {
+  + MakbuzNo : string
+  + Yontem : OdemeYontemi
+  + BakiyeEtkisi = +Tutar
+  + KalemEkle(kalem)
+}
+class Gider {
+  + Kategori : GiderKategorisi
+  + BakiyeEtkisi = −Tutar
+  + TutarBelirle(tutar)
+}
+Varlik <|-- Kisi
+Varlik <|-- Kullanici
+Varlik <|-- HesapKalemi
+Kisi <|-- Sakin
+Sakin <|-- EvSahibi
+Sakin <|-- Kiraci
+Kullanici <|-- YoneticiKullanici
+Kullanici <|-- SakinKullanici
+HesapKalemi <|-- Odeme
+HesapKalemi <|-- Gider
+@enduml

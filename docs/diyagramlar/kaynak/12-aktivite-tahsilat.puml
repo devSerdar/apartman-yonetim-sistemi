@@ -1,0 +1,37 @@
+@startuml
+!pragma useVerticalIf on
+!include stil.iuml
+|Yönetici|
+start
+:Tahsilat ekranında
+daireyi seçer;
+|Sistem|
+:Ödenmemiş borçları gecikme bedeliyle listele;
+|Yönetici|
+repeat
+:Borçları işaretler,
+tutar, yöntem ve
+tarihi girip onaylar;
+|Sistem|
+if (Hiç borç seçilmedi mi?) then (evet)
+  #FDECEC:Uyarı: En az bir borç seçilmeli;
+(hayır) elseif (Tarih bugünden sonra mı?) then (evet)
+  #FDECEC:Uyarı: İleri tarih girilemez;
+(hayır) elseif (Tutar sıfır veya negatif mi?) then (evet)
+  #FDECEC:Uyarı: Geçersiz tutar;
+(hayır) elseif (Borçlar farklı daire\nveya sakine mi ait?) then (evet)
+  #FDECEC:Uyarı: Tek makbuz kesilemez;
+(hayır) elseif (Tutar, toplam borçtan\nfazla mı?) then (evet)
+  #FDECEC:Uyarı: Borçtan fazla ödeme;
+else (hayır)
+  :**Ödemeyi borçlara dağıt**
+  (ayrıntısı sonraki diyagramda);
+  :Tek transaction içinde makbuz no üret,
+  ödemeyi ekle, aidatları güncelle;
+endif
+repeat while (Tahsilat kaydedildi mi?) is (hayır) not (evet)
+|Yönetici|
+:Makbuzu görür, isterse
+PDF olarak kaydeder;
+stop
+@enduml

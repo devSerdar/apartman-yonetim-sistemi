@@ -1,0 +1,42 @@
+@startuml
+!include stil.iuml
+skinparam nodesep 30
+skinparam ranksep 40
+interface IIslemYoneticisi <<interface>> {
+  + IslemYap(islem : Action)
+}
+interface IDisposable <<interface>>
+interface IAyarRepository <<interface>> {
+  + Getir() : ApartmanAyari
+  + Kaydet(ayar : ApartmanAyari)
+}
+class Veritabani <<sealed>> {
+  - _baglanti : SqliteConnection
+  - _aktifIslem : SqliteTransaction?
+  {static} + VarsayilanYol : string
+  + Veritabani(dosyaYolu : string)
+  ~ KomutOlustur(sql, parametreler) : SqliteCommand
+  ~ Calistir(sql, parametreler)
+  ~ TekDeger(sql, parametreler) : object?
+  + IslemYap(islem : Action)
+  + Dispose()
+}
+abstract class "SqliteRepository<T>" as SR {
+  # Vt : Veritabani
+}
+class AyarRepository {
+  - _vt : Veritabani
+  + Getir() : ApartmanAyari
+  + Kaydet(ayar : ApartmanAyari)
+}
+class VeritabaniSemasi <<static>> {
+  {static} - Sql : string
+  {static} + Olustur(veritabani : Veritabani)
+}
+IIslemYoneticisi <|.. Veritabani
+IDisposable <|.. Veritabani
+IAyarRepository <|.. AyarRepository
+SR -up-> Veritabani
+AyarRepository -up-> Veritabani
+VeritabaniSemasi .up.> Veritabani
+@enduml

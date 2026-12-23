@@ -1,0 +1,53 @@
+@startuml
+!include stil.iuml
+|Yönetici|
+start
+:Aidatlar ekranında
+Toplu Tahakkuk
+düğmesine basar;
+|Sistem (AidatServisi)|
+:Son tahakkuktan sonraki ayı öner;
+|Yönetici|
+:Ayı ve yılı seçer,
+Tahakkuk Ettir
+düğmesine basar;
+|Sistem (AidatServisi)|
+if (Dönem, gelecek aydan\ndaha ileri mi?) then (evet)
+  #FDECEC:Uyarı: En fazla
+  bir sonraki ay
+  seçilebilir;
+  stop
+else (hayır)
+  :Aylık aidatı ve son ödeme gününü
+  ayarlardan oku;
+  :Giriş tarihi dönem sonunu geçmeyen aktif
+  sakinleri getir, daireye göre grupla;
+  :Her daire için sorumluyu seç
+  (kiracı varsa kiracı, yoksa ev sahibi);
+  if (Oturulan\ndaire var mı?) then (hayır)
+    #FDECEC:Uyarı:
+    Oturulan daire
+    bulunamadı;
+    stop
+  else (evet)
+    :Bu dönem için aidatı
+    yazılmış daireleri atla;
+    if (Yazılacak\naidat kaldı mı?) then (hayır)
+      #FDECEC:Uyarı: Dönem
+      zaten tahakkuk
+      ettirilmiş;
+      stop
+    else (evet)
+      :Yeni Aidat nesnelerini oluştur;
+      :Hepsini tek transaction
+      içinde kaydet;
+      :TahakkukSonucu döndür
+      (eklenen, atlanan, toplam);
+    endif
+  endif
+endif
+|Yönetici|
+:Sonuç mesajını ve
+güncel listeyi görür;
+stop
+@enduml

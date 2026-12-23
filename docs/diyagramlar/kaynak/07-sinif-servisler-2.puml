@@ -1,0 +1,62 @@
+@startuml
+!include stil.iuml
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 60
+class GirisServisi {
+  + GirisYap(kullaniciAdi, parola) : Kullanici
+}
+class KullaniciServisi {
+  + Kaydet(kullanici)
+  + Sil(id, oturumdakiKullaniciId)
+  + ParolaSifirla(id, yeniParola)
+  + ParolaDegistir(id, eskiParola, yeniParola)
+}
+class DuyuruServisi {
+  + Listele() : List<Duyuru>
+  + Kaydet(duyuru)
+  + Sil(id)
+}
+class GiderServisi {
+  + Listele(donem, kategori) : List<Gider>
+  + Kaydet(gider)
+  + Sil(id)
+}
+class TalepServisi {
+  + Listele(sakinId, durum) : List<Talep>
+  + Olustur(talep)
+  + Yanitla(talepId, durum, yanit, tarih)
+}
+class OzetServisi {
+  + KasaHareketleri() : List<HesapKalemi>
+  + OzetGetir(tarih) : GostergeOzeti
+}
+class RaporServisi {
+  + MakbuzOlustur(odeme) : IRapor
+  + GelirGiderOlustur(donem) : IRapor
+  + BorcluListesiOlustur(tarih) : IRapor
+}
+class AidatServisi
+interface IKullaniciRepository <<interface>>
+interface "IRepository<Duyuru>" as IRD <<interface>>
+interface "IRepository<Gider>" as IRG <<interface>>
+interface ITalepRepository <<interface>>
+interface IDaireRepository <<interface>>
+interface ISakinRepository <<interface>>
+interface IOdemeRepository <<interface>>
+interface IAyarRepository <<interface>>
+GirisServisi --> IKullaniciRepository
+KullaniciServisi --> IKullaniciRepository
+DuyuruServisi --> IRD
+GiderServisi --> IRG
+TalepServisi --> ITalepRepository
+OzetServisi -[#0F766E]-> IRG
+OzetServisi -[#0F766E]-> ITalepRepository
+OzetServisi -[#0F766E]-> IDaireRepository
+OzetServisi -[#0F766E]-> ISakinRepository
+OzetServisi -[#0F766E]-> IOdemeRepository
+OzetServisi -[#0F766E]-> AidatServisi
+RaporServisi -[#B45309]-> OzetServisi
+RaporServisi -[#B45309]-> AidatServisi
+RaporServisi -[#B45309]-> IAyarRepository
+@enduml

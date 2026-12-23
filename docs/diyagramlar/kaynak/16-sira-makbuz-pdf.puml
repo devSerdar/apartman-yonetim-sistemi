@@ -1,0 +1,30 @@
+@startuml
+!include stil.iuml
+hide footbox
+skinparam ArrowFontSize 12
+skinparam ParticipantPadding 2
+actor "Yönetici" as U
+participant ":FrmTahsilat" as F
+participant ":RaporServisi" as R
+participant ":IAyar\nRepository" as Y
+participant "rapor\n:MakbuzRaporu" as M
+participant "PdfKaydedici" as P <<static>>
+F -> U ++ : Onayla("... PDF olarak\nkaydedilsin mi?")
+return evet
+activate F
+F -> R ++ : MakbuzOlustur(\nodeme)
+R -> Y ++ : Getir()
+Y --> R -- : ApartmanAyari
+R -> M ** : new MakbuzRaporu(\nayar, odeme)
+R --> F -- : IRapor
+F -> P ++ : KaydetVeAc(this, rapor)
+P -> M : OnerilenDosyaAdi
+P -> U ++ : SaveFileDialog.ShowDialog()
+return dosya yolu
+P -> M ++ : PdfKaydet(\ndosyaYolu)
+M -> M : IcerikCiz(sutun)
+M --> P -- : PDF yazıldı
+P --> U : PDF varsayılan programda açılır
+P --> F --
+deactivate F
+@enduml

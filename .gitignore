@@ -17,3 +17,7 @@ TestResults/
 
 # Rapor şablonu
 NTP-Rapor Dosyası.docx
+
+# Kurulum çıktıları (setup dosyası GitHub Release olarak paylaşılır)
+kurulum/publish/
+kurulum/cikti/

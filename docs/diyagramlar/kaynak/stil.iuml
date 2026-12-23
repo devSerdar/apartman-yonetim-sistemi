@@ -1,0 +1,66 @@
+' PNG üretmek için (plantuml.jar, https://plantuml.com/download, Graphviz gerekmez):
+'   java -Duser.language=en -DPLANTUML_LIMIT_SIZE=12000 -jar plantuml.jar -charset UTF-8 -tpng *.puml
+' Tüm diyagramların ortak görünümü
+!pragma layout smetana
+skinparam dpi 260
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam defaultFontColor #0F172A
+skinparam classAttributeIconSize 0
+skinparam roundCorner 6
+skinparam ArrowColor #334155
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 11
+skinparam ArrowThickness 1.1
+skinparam class {
+  BackgroundColor white
+  HeaderBackgroundColor #DCEFEC
+  BorderColor #0F766E
+  HeaderBackgroundColor<<interface>> #E2E8F4
+  BorderColor<<interface>> #1E3A5F
+  FontStyle bold
+  FontSize 12
+  AttributeFontSize 11
+  StereotypeFontSize 10
+}
+skinparam note {
+  BackgroundColor #FFFBEB
+  BorderColor #D9A441
+  FontSize 11
+}
+skinparam sequence {
+  ParticipantBackgroundColor #DCEFEC
+  ParticipantBorderColor #0F766E
+  LifeLineBorderColor #64748B
+  LifeLineBackgroundColor #F0F5F4
+  GroupBorderColor #0F766E
+  GroupBackgroundColor #DCEFEC
+  BoxBorderColor #CBD5E1
+}
+skinparam activity {
+  BackgroundColor #EEF7F5
+  BorderColor #0F766E
+  DiamondBackgroundColor white
+  DiamondBorderColor #1E3A5F
+  StartColor #1E293B
+  EndColor #1E293B
+}
+skinparam swimlane {
+  BorderColor #94A3B8
+  TitleFontSize 13
+  TitleFontStyle bold
+}
+skinparam usecase {
+  BackgroundColor #EEF7F5
+  BorderColor #0F766E
+}
+skinparam actor {
+  BackgroundColor #1E293B
+  BorderColor #1E293B
+  FontStyle bold
+  FontSize 13
+}
+hide empty members
+hide circle

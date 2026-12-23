@@ -1,0 +1,55 @@
+@startuml
+!include stil.iuml
+left to right direction
+skinparam nodesep 16
+skinparam ranksep 110
+class DaireServisi {
+  + BlokKaydet(blok)
+  + BlokSil(blokId)
+  + DaireKaydet(daire)
+  + DaireSil(daireId)
+}
+class SakinServisi {
+  + Ara(metin, tip, aktif) : List<Sakin>
+  + Kaydet(sakin)
+  + TasindiYap(sakinId, tarih)
+  + Sil(sakinId)
+}
+class AidatServisi {
+  + TopluTahakkuk(donem) : TahakkukSonucu
+  + Listele(filtre, tarih) : List<BorcSatiri>
+  + DaireninBorclari(daireId, tarih)
+  + BorcluDaireler(tarih)
+  + AyarKaydet(ayar)
+  + Sil(aidatId)
+}
+class TahsilatServisi {
+  + TahsilatYap(aidatIdleri, tutar,
+  yontem, tarih, aciklama) : Odeme
+  + SonOdemeler(adet) : List<Odeme>
+  + SakininOdemeleri(sakinId)
+}
+interface "IRepository<Blok>" as IRB <<interface>>
+interface IDaireRepository <<interface>>
+interface ISakinRepository <<interface>>
+interface IAidatRepository <<interface>>
+interface IIslemYoneticisi <<interface>>
+interface IAyarRepository <<interface>>
+interface IOdemeRepository <<interface>>
+DaireServisi -[#0F766E]-> IRB
+DaireServisi -[#0F766E]-> IDaireRepository
+DaireServisi -[#0F766E]-> ISakinRepository
+DaireServisi -[#0F766E]-> IAidatRepository
+SakinServisi -[#B45309]-> IDaireRepository
+SakinServisi -[#B45309]-> ISakinRepository
+SakinServisi -[#B45309]-> IAidatRepository
+SakinServisi -[#B45309]-> IIslemYoneticisi
+AidatServisi -[#1D4ED8]-> ISakinRepository
+AidatServisi -[#1D4ED8]-> IAidatRepository
+AidatServisi -[#1D4ED8]-> IIslemYoneticisi
+AidatServisi -[#1D4ED8]-> IAyarRepository
+TahsilatServisi -[#9D174D]-> IAidatRepository
+TahsilatServisi -[#9D174D]-> IIslemYoneticisi
+TahsilatServisi -[#9D174D]-> IAyarRepository
+TahsilatServisi -[#9D174D]-> IOdemeRepository
+@enduml

@@ -1,0 +1,127 @@
+@startuml
+!include stil.iuml
+skinparam nodesep 26
+skinparam ranksep 40
+entity Bloklar {
+  <b>PK</b> Id : INTEGER
+  --
+  Ad : TEXT <<UQ>>
+  KatSayisi : INTEGER
+  Aciklama : TEXT
+}
+entity Daireler {
+  <b>PK</b> Id : INTEGER
+  --
+  <b>FK</b> BlokId : INTEGER
+  No : INTEGER
+  Kat : INTEGER
+  Tip : TEXT
+  Metrekare : INTEGER
+  Durum : INTEGER
+  ..
+  UQ (BlokId, No)
+}
+entity Sakinler {
+  <b>PK</b> Id : INTEGER
+  --
+  <b>FK</b> DaireId : INTEGER
+  Tip : INTEGER
+  Ad : TEXT
+  Soyad : TEXT
+  Telefon : TEXT
+  Eposta : TEXT
+  GirisTarihi : TEXT
+  CikisTarihi : TEXT (null)
+  TapuNo : TEXT (null)
+  SozlesmeBitisTarihi : TEXT (null)
+}
+entity Kullanicilar {
+  <b>PK</b> Id : INTEGER
+  --
+  KullaniciAdi : TEXT <<UQ>>
+  ParolaHash : TEXT
+  ParolaTuzu : TEXT
+  Rol : INTEGER
+  <b>FK</b> SakinId : INTEGER (null) <<UQ>>
+  Aktif : INTEGER
+}
+entity Aidatlar {
+  <b>PK</b> Id : INTEGER
+  --
+  <b>FK</b> DaireId : INTEGER
+  <b>FK</b> SakinId : INTEGER
+  Donem : TEXT
+  TutarKurus : INTEGER
+  SonOdemeTarihi : TEXT
+  OdenenAnaparaKurus : INTEGER
+  DevredenGecikmeKurus : INTEGER
+  SonIslemTarihi : TEXT (null)
+  ..
+  UQ (DaireId, Donem)
+}
+entity Odemeler {
+  <b>PK</b> Id : INTEGER
+  --
+  MakbuzNo : TEXT <<UQ>>
+  <b>FK</b> DaireId : INTEGER
+  <b>FK</b> SakinId : INTEGER
+  Tarih : TEXT
+  Yontem : INTEGER
+  Aciklama : TEXT
+}
+entity OdemeKalemleri {
+  <b>PK</b> Id : INTEGER
+  --
+  <b>FK</b> OdemeId : INTEGER
+  <b>FK</b> AidatId : INTEGER
+  AnaparaPayiKurus : INTEGER
+  GecikmePayiKurus : INTEGER
+}
+entity Talepler {
+  <b>PK</b> Id : INTEGER
+  --
+  <b>FK</b> SakinId : INTEGER
+  Tur : INTEGER
+  Baslik : TEXT
+  Aciklama : TEXT
+  Tarih : TEXT
+  Durum : INTEGER
+  Yanit : TEXT
+  YanitTarihi : TEXT (null)
+}
+entity Giderler {
+  <b>PK</b> Id : INTEGER
+  --
+  Kategori : INTEGER
+  Tarih : TEXT
+  TutarKurus : INTEGER
+  Aciklama : TEXT
+}
+entity Duyurular {
+  <b>PK</b> Id : INTEGER
+  --
+  Baslik : TEXT
+  Icerik : TEXT
+  Tarih : TEXT
+  Onemli : INTEGER
+}
+entity Ayarlar {
+  <b>PK</b> Id : INTEGER (= 1)
+  --
+  ApartmanAdi : TEXT
+  Adres : TEXT
+  AylikAidatKurus : INTEGER
+  SonOdemeGunu : INTEGER
+  AylikGecikmeOrani : REAL
+}
+Bloklar ||--o{ Daireler
+Daireler ||--o{ Sakinler
+Daireler ||--o{ Aidatlar
+Daireler ||--o{ Odemeler
+Sakinler ||--o{ Aidatlar
+Sakinler ||--o{ Odemeler
+Sakinler |o--o| Kullanicilar
+Sakinler ||--o{ Talepler
+Odemeler ||--o{ OdemeKalemleri
+Aidatlar ||--o{ OdemeKalemleri
+@enduml

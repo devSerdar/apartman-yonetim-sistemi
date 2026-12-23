@@ -1,0 +1,47 @@
+@startuml
+!include stil.iuml
+hide footbox
+skinparam ArrowFontSize 12
+skinparam ParticipantPadding 2
+actor "Yönetici" as U
+participant ":FrmTahsilat" as F
+participant ":TahsilatServisi" as T
+participant ":IAyar\nRepository" as Y
+participant ":IAidat\nRepository" as AR
+participant "aidat\n:Aidat" as A
+participant "odeme\n:Odeme" as O
+participant ":IIslem\nYoneticisi" as I
+participant ":IOdeme\nRepository" as OR
+U -> F ++ : btnTahsilEt_\nClick()
+F -> U : Onayla(soru)
+F -> T ++ : TahsilatYap(\naidatIdleri, tutar,\nyontem, tarih,\naciklama)
+loop her aidat Id için
+  T -> AR ++ : Getir(id)
+  AR --> T -- : aidat
+end
+T -> Y ++ : Getir()
+Y --> T -- : ApartmanAyari
+T -> A ++ : ToplamBorc(tarih, oran)
+A --> T -- : decimal
+T -> O ** : new Odeme(daireId, sakinId,\ntarih, yontem)
+loop kalanPara > 0 olduğu sürece, eski borçtan başlayarak
+  T -> A ++ : OdemeUygula(pay, tarih, oran)
+  A -> A : GecikmeBedeli(\ntarih, oran)
+  A --> T -- : OdemeKalemi
+  T -> O : KalemEkle(kalem)
+end
+T -> I ++ : IslemYap(islem)
+group tek transaction
+  T -> OR ++ : SonrakiMakbuzNo(yil)
+  OR --> T -- : makbuzNo
+  T -> OR : Ekle(odeme)
+  loop değişen her aidat için
+    T -> AR : Guncelle(aidat)
+  end
+end
+I --> T -- : Commit
+T -> OR ++ : Getir(odeme.Id)
+OR --> T -- : Odeme
+T --> F -- : Odeme
+F --> U -- : makbuz no ve\nPDF sorusu
+@enduml
