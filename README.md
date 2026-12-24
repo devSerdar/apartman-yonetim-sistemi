@@ -4,6 +4,12 @@ Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru v
 
 ![Ana sayfa](docs/ekran-goruntuleri/02-ana-sayfa.png)
 
+## Proje belgeleri
+
+- Final raporu: [PDF](docs/rapor/Apartman-Yonetim-Sistemi-Final-Raporu.pdf) · [Word](docs/rapor/Apartman-Yonetim-Sistemi-Final-Raporu.docx)
+- Sunum: [PowerPoint](docs/sunum/Apartman-Yonetim-Sistemi-Sunum.pptx)
+- Diyagramlar (UML, ER, Gantt): [docs/diyagramlar](docs/diyagramlar)
+
 ## Özellikler
 
 **Yönetici**
