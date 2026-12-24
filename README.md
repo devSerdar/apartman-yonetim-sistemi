@@ -74,7 +74,7 @@ dotnet build ApartmanYonetim.sln -c Release
 dotnet run --project src/ApartmanYonetim.UI
 ```
 
-Visual Studio'da `ApartmanYonetim.sln` açılıp `ApartmanYonetim.UI` başlangıç projesi yapılır. Formları tasarımcıda açmadan önce çözüm bir kez derlenmelidir; çünkü formlar ortak `FrmTaban` sınıfından türer. Tasarımcı için DevExpress WinForms bileşenlerinin de kurulu olması gerekir.
+Visual Studio 2026'da (".NET masaüstü geliştirme" iş yüküyle) `ApartmanYonetim.sln` açılır; başlangıç projesi `ApartmanYonetim.UI`'dir. Formları tasarımcıda açmadan önce çözüm bir kez derlenmelidir (Ctrl+Shift+B); çünkü formlar ortak `FrmTaban` sınıfından türer. Derlemeden form açılırsa tasarımcı hata sayfası gösterir; bu durumda çözüm derlenip Visual Studio yeniden başlatılmalıdır. Tasarımcının DevExpress bileşenleri NuGet paketleriyle gelir, ayrıca kurulum gerekmez.
 
 Testler:
 
