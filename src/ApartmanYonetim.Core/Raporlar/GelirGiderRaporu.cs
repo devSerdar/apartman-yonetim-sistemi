@@ -1,6 +1,6 @@
 ﻿using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
-using QuestPDF.Fluent;
+using DevExpress.XtraReports.UI;
 
 namespace ApartmanYonetim.Core.Raporlar;
 
@@ -23,25 +23,22 @@ public class GelirGiderRaporu : Rapor
     public override string OnerilenDosyaAdi => $"Gelir-Gider-{_donem.Kod}.pdf";
     protected override string AltBaslik => $"Dönem: {_donem}";
 
-    protected override void IcerikCiz(ColumnDescriptor sutun)
+    protected override void IcerikCiz(XtraReport belge)
     {
         decimal gelir = _hareketler.Where(h => h.BakiyeEtkisi > 0).Sum(h => h.Tutar);
         decimal gider = _hareketler.Where(h => h.BakiyeEtkisi < 0).Sum(h => h.Tutar);
 
-        sutun.Item().Row(satir =>
-        {
-            satir.Spacing(8);
-            OzetKutusu(satir, "Önceki aydan devreden", _devreden);
-            OzetKutusu(satir, "Toplam gelir", gelir);
-            OzetKutusu(satir, "Toplam gider", gider);
-            OzetKutusu(satir, "Ay sonu kasa bakiyesi", _devreden + gelir - gider);
-        });
+        OzetKutulariEkle(belge,
+            ("Önceki aydan devreden", _devreden),
+            ("Toplam gelir", gelir),
+            ("Toplam gider", gider),
+            ("Ay sonu kasa bakiyesi", _devreden + gelir - gider));
 
-        KategoriTablosuCiz(sutun, gider);
-        HareketTablosuCiz(sutun, gelir, gider);
+        KategoriTablosuCiz(belge, gider);
+        HareketTablosuCiz(belge, gelir, gider);
     }
 
-    private void KategoriTablosuCiz(ColumnDescriptor sutun, decimal toplamGider)
+    private void KategoriTablosuCiz(XtraReport belge, decimal toplamGider)
     {
         var kategoriler = _hareketler.OfType<Gider>()
             .GroupBy(g => g.KategoriAdi)
@@ -51,68 +48,39 @@ public class GelirGiderRaporu : Rapor
         if (kategoriler.Count == 0)
             return;
 
-        sutun.Item().Text("Gider dağılımı").FontSize(11).SemiBold();
-        sutun.Item().Table(tablo =>
+        MetinEkle(belge, Yazi("Gider dağılımı", 11, kalin: true), altBosluk: 6);
+        var tablo = new RaporTablosu(belge,
+            new RaporKolonu("Kategori", 4),
+            new RaporKolonu("Tutar", 2, Saga: true),
+            new RaporKolonu("Oran", 1, Saga: true));
+        foreach (var kategori in kategoriler)
         {
-            tablo.ColumnsDefinition(k =>
-            {
-                k.RelativeColumn(4);
-                k.RelativeColumn(2);
-                k.RelativeColumn(1);
-            });
-            tablo.Header(baslik =>
-            {
-                baslik.Cell().Element(BaslikHucresi).Text("Kategori");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Tutar");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Oran");
-            });
-            foreach (var kategori in kategoriler)
-            {
-                tablo.Cell().Element(Hucre).Text(kategori.Ad);
-                tablo.Cell().Element(Hucre).AlignRight().Text(Bicim.Para(kategori.Tutar));
-                tablo.Cell().Element(Hucre).AlignRight()
-                    .Text("%" + (kategori.Tutar / toplamGider * 100).ToString("0.0", Bicim.Turkce));
-            }
-        });
+            tablo.SatirEkle(kategori.Ad, Bicim.Para(kategori.Tutar),
+                "%" + (kategori.Tutar / toplamGider * 100).ToString("0.0", Bicim.Turkce));
+        }
     }
 
-    private void HareketTablosuCiz(ColumnDescriptor sutun, decimal gelir, decimal gider)
+    private void HareketTablosuCiz(XtraReport belge, decimal gelir, decimal gider)
     {
-        sutun.Item().Text("Kasa hareketleri").FontSize(11).SemiBold();
+        MetinEkle(belge, Yazi("Kasa hareketleri", 11, kalin: true), altBosluk: 6);
         if (_hareketler.Count == 0)
         {
-            sutun.Item().Text("Bu dönemde kasa hareketi bulunmuyor.").FontColor(SolukYazi);
+            MetinEkle(belge, Yazi("Bu dönemde kasa hareketi bulunmuyor.", renk: SolukYazi));
             return;
         }
 
-        sutun.Item().Table(tablo =>
+        var tablo = new RaporTablosu(belge,
+            new RaporKolonu("Tarih", 1),
+            new RaporKolonu("Açıklama", 4),
+            new RaporKolonu("Gelir", 1.4f, Saga: true),
+            new RaporKolonu("Gider", 1.4f, Saga: true));
+        // Ödeme ve gider aynı döngüde, ortak HesapKalemi tipi üzerinden yazdırılır.
+        foreach (HesapKalemi hareket in _hareketler)
         {
-            tablo.ColumnsDefinition(k =>
-            {
-                k.ConstantColumn(66);
-                k.RelativeColumn();
-                k.ConstantColumn(86);
-                k.ConstantColumn(86);
-            });
-            tablo.Header(baslik =>
-            {
-                baslik.Cell().Element(BaslikHucresi).Text("Tarih");
-                baslik.Cell().Element(BaslikHucresi).Text("Açıklama");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Gelir");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Gider");
-            });
-            // Ödeme ve gider aynı döngüde, ortak HesapKalemi tipi üzerinden yazdırılır.
-            foreach (HesapKalemi hareket in _hareketler)
-            {
-                bool gelirMi = hareket.BakiyeEtkisi > 0;
-                tablo.Cell().Element(Hucre).Text(Bicim.Tarih(hareket.Tarih));
-                tablo.Cell().Element(Hucre).Text(hareket.Baslik);
-                tablo.Cell().Element(Hucre).AlignRight().Text(gelirMi ? Bicim.Para(hareket.Tutar) : "");
-                tablo.Cell().Element(Hucre).AlignRight().Text(gelirMi ? "" : Bicim.Para(hareket.Tutar));
-            }
-            tablo.Cell().ColumnSpan(2).Element(ToplamHucresi).Text("TOPLAM");
-            tablo.Cell().Element(ToplamHucresi).AlignRight().Text(Bicim.Para(gelir));
-            tablo.Cell().Element(ToplamHucresi).AlignRight().Text(Bicim.Para(gider));
-        });
+            bool gelirMi = hareket.BakiyeEtkisi > 0;
+            string tutar = Bicim.Para(hareket.Tutar);
+            tablo.SatirEkle(Bicim.Tarih(hareket.Tarih), hareket.Baslik, gelirMi ? tutar : "", gelirMi ? "" : tutar);
+        }
+        tablo.ToplamEkle("TOPLAM", Bicim.Para(gelir), Bicim.Para(gider));
     }
 }

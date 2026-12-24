@@ -52,7 +52,7 @@
             txtAciklama = new DevExpress.XtraEditors.TextEdit();
             btnTahsilEt = new DevExpress.XtraEditors.SimpleButton();
             grpMakbuzlar = new DevExpress.XtraEditors.GroupControl();
-            btnMakbuzPdf = new DevExpress.XtraEditors.SimpleButton();
+            btnMakbuzGoruntule = new DevExpress.XtraEditors.SimpleButton();
             grdMakbuzlar = new DevExpress.XtraGrid.GridControl();
             gvMakbuzlar = new DevExpress.XtraGrid.Views.Grid.GridView();
             colMakbuzNo = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -353,7 +353,7 @@
             // 
             // grpMakbuzlar
             // 
-            grpMakbuzlar.Controls.Add(btnMakbuzPdf);
+            grpMakbuzlar.Controls.Add(btnMakbuzGoruntule);
             grpMakbuzlar.Controls.Add(grdMakbuzlar);
             grpMakbuzlar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grpMakbuzlar.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
@@ -364,15 +364,15 @@
             grpMakbuzlar.TabIndex = 2;
             grpMakbuzlar.Text = "Son makbuzlar";
             // 
-            // btnMakbuzPdf
+            // btnMakbuzGoruntule
             // 
-            btnMakbuzPdf.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnMakbuzPdf.Location = new Point(840, 30);
-            btnMakbuzPdf.Name = "btnMakbuzPdf";
-            btnMakbuzPdf.Size = new Size(160, 34);
-            btnMakbuzPdf.TabIndex = 1;
-            btnMakbuzPdf.Text = "Makbuzu PDF Kaydet";
-            btnMakbuzPdf.Click += btnMakbuzPdf_Click;
+            btnMakbuzGoruntule.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMakbuzGoruntule.Location = new Point(840, 30);
+            btnMakbuzGoruntule.Name = "btnMakbuzGoruntule";
+            btnMakbuzGoruntule.Size = new Size(160, 34);
+            btnMakbuzGoruntule.TabIndex = 1;
+            btnMakbuzGoruntule.Text = "Makbuzu Görüntüle";
+            btnMakbuzGoruntule.Click += btnMakbuzGoruntule_Click;
             // 
             // grdMakbuzlar
             // 
@@ -524,7 +524,7 @@
         private DevExpress.XtraEditors.TextEdit txtAciklama;
         private DevExpress.XtraEditors.SimpleButton btnTahsilEt;
         private DevExpress.XtraEditors.GroupControl grpMakbuzlar;
-        private DevExpress.XtraEditors.SimpleButton btnMakbuzPdf;
+        private DevExpress.XtraEditors.SimpleButton btnMakbuzGoruntule;
         private DevExpress.XtraGrid.GridControl grdMakbuzlar;
         private DevExpress.XtraGrid.Views.Grid.GridView gvMakbuzlar;
         private DevExpress.XtraGrid.Columns.GridColumn colMakbuzNo;

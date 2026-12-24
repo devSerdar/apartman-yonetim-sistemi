@@ -1,12 +1,11 @@
-﻿using ApartmanYonetim.Core.Arayuzler;
-using ApartmanYonetim.Core.Servisler;
+﻿using ApartmanYonetim.Core.Servisler;
 using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
 using ApartmanYonetim.UI.Yardimcilar;
 
 namespace ApartmanYonetim.UI.Formlar;
 
-/// <summary>PDF raporlarının oluşturulduğu form.</summary>
+/// <summary>Raporların seçilip önizlemesinin açıldığı form.</summary>
 public partial class FrmRaporlar : FrmTaban
 {
     private const int MakbuzSayisi = 100;
@@ -44,21 +43,18 @@ public partial class FrmRaporlar : FrmTaban
         btnMakbuz.Enabled = makbuzlar.Count > 0;
     }
 
-    /// <summary>Hangi rapor olduğuna bakmadan, IRapor arayüzü üzerinden kaydeder.</summary>
-    private void Kaydet(Func<IRapor> raporUret) => Dene(() => PdfKaydedici.KaydetVeAc(this, raporUret()));
-
     private void btnGelirGider_Click(object sender, EventArgs e)
     {
         if (cmbDonem.SeciliDeger<Donem>() is Donem donem)
-            Kaydet(() => _raporServisi.GelirGiderOlustur(donem));
+            RaporGoster(() => _raporServisi.GelirGiderOlustur(donem));
     }
 
     private void btnBorclu_Click(object sender, EventArgs e)
-        => Kaydet(() => _raporServisi.BorcluListesiOlustur(dteTarih.DateTime.Date));
+        => RaporGoster(() => _raporServisi.BorcluListesiOlustur(dteTarih.DateTime.Date));
 
     private void btnMakbuz_Click(object sender, EventArgs e)
     {
         if (lueMakbuz.GetSelectedDataRow() is Odeme odeme)
-            Kaydet(() => _raporServisi.MakbuzOlustur(odeme));
+            RaporGoster(() => _raporServisi.MakbuzOlustur(odeme));
     }
 }

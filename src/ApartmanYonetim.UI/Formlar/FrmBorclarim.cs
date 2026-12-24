@@ -53,9 +53,9 @@ public partial class FrmBorclarim : FrmTaban
             e.Appearance.ForeColor = FrmAidatlar.DurumRengi(satir);
     }
 
-    private void btnMakbuzPdf_Click(object sender, EventArgs e)
+    private void btnMakbuzGoruntule_Click(object sender, EventArgs e)
     {
         if (SeciliyiAl(gvOdemeler, out Odeme? odeme))
-            Dene(() => PdfKaydedici.KaydetVeAc(this, _raporServisi.MakbuzOlustur(odeme)));
+            RaporGoster(() => _raporServisi.MakbuzOlustur(odeme));
     }
 }

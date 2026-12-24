@@ -100,6 +100,9 @@ internal static class Program
             Yakala(talep, "26-yeni-talep");
         }
 
+        Donem gecenAy = Donem.TarihtenOlustur(DateTime.Today).AyEkle(-1);
+        Pencere(new FrmRaporOnizleme(s.Raporlar.GelirGiderOlustur(gecenAy)), "27-rapor-onizleme");
+
         void Sayfa(FrmAna ana, Modul modul, string ad)
         {
             ana.SayfaAc(modul);

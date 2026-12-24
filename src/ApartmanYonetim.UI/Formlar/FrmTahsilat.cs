@@ -123,13 +123,13 @@ public partial class FrmTahsilat : FrmTaban
 
         txtAciklama.Text = "";
         Dene(VerileriYukle);
-        if (Onayla($"{odeme.MakbuzNo} numaralı makbuz oluşturuldu.\n\nPDF olarak kaydedilsin mi?"))
-            Dene(() => PdfKaydedici.KaydetVeAc(this, _raporServisi.MakbuzOlustur(odeme)));
+        if (Onayla($"{odeme.MakbuzNo} numaralı makbuz oluşturuldu.\n\nMakbuz görüntülensin mi?"))
+            RaporGoster(() => _raporServisi.MakbuzOlustur(odeme));
     }
 
-    private void btnMakbuzPdf_Click(object sender, EventArgs e)
+    private void btnMakbuzGoruntule_Click(object sender, EventArgs e)
     {
         if (SeciliyiAl(gvMakbuzlar, out Odeme? odeme))
-            Dene(() => PdfKaydedici.KaydetVeAc(this, _raporServisi.MakbuzOlustur(odeme)));
+            RaporGoster(() => _raporServisi.MakbuzOlustur(odeme));
     }
 }

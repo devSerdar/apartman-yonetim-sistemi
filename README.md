@@ -40,9 +40,9 @@ Son ödeme tarihinden sonraki her gün için `kalan aidat x aylık oran / 30` ka
 |---|---|
 | C# / .NET 10 | Uygulama dili ve çalışma ortamı |
 | Windows Forms | Masaüstü uygulama altyapısı |
-| DevExpress WinForms 26.2 (`DevExpress.Win.Grid` paketi) | Kullanıcı arayüzü bileşenleri |
+| DevExpress WinForms 26.2 (`DevExpress.Win.Grid` paketi) | Kullanıcı arayüzü bileşenleri ve rapor önizlemesi |
 | SQLite, Microsoft.Data.Sqlite (ADO.NET) | Veritabanı |
-| QuestPDF (Community lisansı) | PDF çıktıları |
+| DevExpress Reporting 26.2 (`DevExpress.Reporting.Core` paketi) | Raporlar ve PDF çıktıları |
 | xUnit | Birim testleri |
 
 ## Kullanılan DevExpress bileşenleri
@@ -57,11 +57,13 @@ Son ödeme tarihinden sonraki her gün için `kalan aidat x aylık oran / 30` ka
 | `DateEdit`, `SpinEdit`, `CheckEdit` | Tarih, sayı ve evet - hayır alanları. `TarihKutusu` (`DateEdit`) ve `ParaKutusu` (`SpinEdit`) bunlardan türetilir: para alanında nokta yalnızca binlik ayırıcıdır, silme tuşları tarihi yanlış bir güne çevirmez |
 | `SimpleButton`, `LabelControl`, `PanelControl`, `GroupControl`, `TablePanel` | Düğmeler, yazılar ve yerleşim |
 | `XtraMessageBox`, `DXErrorProvider`, `AlertControl` | Mesaj ve onay kutuları, hatalı alanı işaretleme, "Kaydedildi" bildirimi |
-| `SplashScreenManager` | PDF hazırlanırken bekleme animasyonu |
+| `SplashScreenManager` | Rapor hazırlanırken bekleme animasyonu |
+| `XtraReport` | Makbuz, borçlu listesi ve aylık rapor. İçerik bantlara (`PageHeaderBand`, `DetailReportBand`, `GroupHeaderBand`, `PageFooterBand`) `XRTable`, `XRLabel`, `XRPanel`, `XRLine` ve `XRPageInfo` ile yerleştirilir |
+| `DocumentViewer` | Rapor önizleme penceresi: sayfalar arasında gezinme, yakınlaştırma, yazdırma |
 
-Görünüm (WXI Compact skin ve yazı tipi) `Yardimcilar/Tema.cs` içinde tek yerden ayarlanır; vurgu rengi de bu sınıfta tanımlıdır, ancak aynı renk form tasarım dosyalarında (`*.Designer.cs`) ayrıca yazılıdır. DevExpress'in kendi metinleri projedeki `DevExpress_Localization.tr.resx` dosyasından Türkçe okunur. PDF raporları DevExpress ile değil QuestPDF ile üretilir.
+Görünüm (WXI Compact skin ve yazı tipi) `Yardimcilar/Tema.cs` içinde tek yerden ayarlanır; vurgu rengi de bu sınıfta tanımlıdır, ancak aynı renk form tasarım dosyalarında (`*.Designer.cs`) ayrıca yazılıdır. DevExpress'in kendi metinleri projedeki `DevExpress_Localization.tr.resx` dosyasından Türkçe okunur. Raporlar DevExpress Reporting ile hazırlanır, önce önizleme penceresinde gösterilir ve oradan yazdırılır veya PDF olarak kaydedilir.
 
-Paket nuget.org'dan iner. Bilgisayarda DevExpress lisans anahtarı yoksa derleme `DX1000` ve `DX1001` deneme sürümü uyarılarını verir ve program açılırken DevExpress'in deneme sürümü penceresi görünebilir.
+Paketler nuget.org'dan iner. Bilgisayarda DevExpress lisans anahtarı yoksa derleme `DX1000` ve `DX1001` deneme sürümü uyarılarını verir ve program açılırken DevExpress'in deneme sürümü penceresi görünebilir. Rapor önizlemesinde ve PDF dosyalarında her sayfanın üstünde DevExpress'in kırmızı deneme sürümü yazısı yer alır.
 
 ## Derleme ve çalıştırma
 

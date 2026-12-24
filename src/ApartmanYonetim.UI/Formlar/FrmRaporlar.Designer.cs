@@ -113,7 +113,7 @@
             btnGelirGider.Name = "btnGelirGider";
             btnGelirGider.Size = new Size(138, 34);
             btnGelirGider.TabIndex = 4;
-            btnGelirGider.Text = "PDF Oluştur";
+            btnGelirGider.Text = "Raporu Görüntüle";
             btnGelirGider.Click += btnGelirGider_Click;
             // 
             // grpBorclu
@@ -183,7 +183,7 @@
             btnBorclu.Name = "btnBorclu";
             btnBorclu.Size = new Size(138, 34);
             btnBorclu.TabIndex = 4;
-            btnBorclu.Text = "PDF Oluştur";
+            btnBorclu.Text = "Raporu Görüntüle";
             btnBorclu.Click += btnBorclu_Click;
             // 
             // grpMakbuz
@@ -213,7 +213,7 @@
             lblMakbuzAciklama.Name = "lblMakbuzAciklama";
             lblMakbuzAciklama.Size = new Size(480, 50);
             lblMakbuzAciklama.TabIndex = 1;
-            lblMakbuzAciklama.Text = "Daha önce kesilmiş bir makbuzun PDF çıktısı.";
+            lblMakbuzAciklama.Text = "Daha önce kesilmiş bir makbuzun önizlemesi, yazdırılması ve PDF çıktısı.";
             // 
             // lblMakbuzSec
             // 
@@ -248,7 +248,7 @@
             btnMakbuz.Name = "btnMakbuz";
             btnMakbuz.Size = new Size(138, 34);
             btnMakbuz.TabIndex = 4;
-            btnMakbuz.Text = "PDF Oluştur";
+            btnMakbuz.Text = "Makbuzu Görüntüle";
             btnMakbuz.Click += btnMakbuz_Click;
             // 
             // FrmRaporlar

@@ -1,7 +1,8 @@
 ﻿using ApartmanYonetim.Core.Varliklar;
 using ApartmanYonetim.Core.Yardimcilar;
-using QuestPDF.Fluent;
-using QuestPDF.Helpers;
+using DevExpress.Drawing.Printing;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraReports.UI;
 
 namespace ApartmanYonetim.Core.Raporlar;
 
@@ -18,59 +19,60 @@ public class MakbuzRaporu : Rapor
     public override string Baslik => "TAHSİLAT MAKBUZU";
     public override string OnerilenDosyaAdi => $"Makbuz-{_odeme.MakbuzNo}.pdf";
     protected override string AltBaslik => $"Makbuz No: {_odeme.MakbuzNo}";
-    protected override PageSize SayfaBoyutu => PageSizes.A5.Landscape();
+    protected override DXPaperKind SayfaBoyutu => DXPaperKind.A5;
+    protected override bool Yatay => true;
 
-    protected override void IcerikCiz(ColumnDescriptor sutun)
+    protected override void IcerikCiz(XtraReport belge)
     {
-        sutun.Item().Row(satir =>
-        {
-            satir.RelativeItem().Column(s =>
-            {
-                s.Item().Text(m => { m.Span("Ödeyen: ").SemiBold(); m.Span(_odeme.SakinAdi); });
-                s.Item().Text(m => { m.Span("Daire: ").SemiBold(); m.Span(_odeme.DaireEtiketi); });
-            });
-            satir.RelativeItem().Column(s =>
-            {
-                s.Item().Text(m => { m.Span("Ödeme tarihi: ").SemiBold(); m.Span(Bicim.Tarih(_odeme.Tarih)); });
-                s.Item().Text(m => { m.Span("Ödeme yöntemi: ").SemiBold(); m.Span(_odeme.YontemAdi); });
-            });
-        });
+        XRTable bilgiler = TabloOlustur(belge);
+        SatirEkle(bilgiler, 18, [.. Bilgi("Ödeyen", _odeme.SakinAdi, 0.7f), .. Bilgi("Ödeme tarihi", Bicim.Tarih(_odeme.Tarih), 1.1f)]);
+        SatirEkle(bilgiler, 18, [.. Bilgi("Daire", _odeme.DaireEtiketi, 0.7f), .. Bilgi("Ödeme yöntemi", _odeme.YontemAdi, 1.1f)]);
+        KontrolEkle(belge, bilgiler);
 
-        sutun.Item().Table(tablo =>
+        var tablo = new RaporTablosu(belge,
+            new RaporKolonu("Dönem", 3),
+            new RaporKolonu("Aidat", 2, Saga: true),
+            new RaporKolonu("Gecikme bedeli", 2, Saga: true),
+            new RaporKolonu("Ödenen", 2, Saga: true));
+        foreach (OdemeKalemi kalem in _odeme.Kalemler)
         {
-            tablo.ColumnsDefinition(k =>
-            {
-                k.RelativeColumn(3);
-                k.RelativeColumn(2);
-                k.RelativeColumn(2);
-                k.RelativeColumn(2);
-            });
-            tablo.Header(baslik =>
-            {
-                baslik.Cell().Element(BaslikHucresi).Text("Dönem");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Aidat");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Gecikme bedeli");
-                baslik.Cell().Element(BaslikHucresi).AlignRight().Text("Ödenen");
-            });
-            foreach (OdemeKalemi kalem in _odeme.Kalemler)
-            {
-                tablo.Cell().Element(Hucre).Text(kalem.Donem.ToString());
-                tablo.Cell().Element(Hucre).AlignRight().Text(Bicim.Para(kalem.AnaparaPayi));
-                tablo.Cell().Element(Hucre).AlignRight().Text(Bicim.Para(kalem.GecikmePayi));
-                tablo.Cell().Element(Hucre).AlignRight().Text(Bicim.Para(kalem.Toplam));
-            }
-            tablo.Cell().ColumnSpan(3).Element(ToplamHucresi).Text("TOPLAM TAHSİL EDİLEN");
-            tablo.Cell().Element(ToplamHucresi).AlignRight().Text(Bicim.Para(_odeme.Tutar));
-        });
+            tablo.SatirEkle(kalem.Donem.ToString(), Bicim.Para(kalem.AnaparaPayi),
+                Bicim.Para(kalem.GecikmePayi), Bicim.Para(kalem.Toplam));
+        }
+        tablo.ToplamEkle("TOPLAM TAHSİL EDİLEN", Bicim.Para(_odeme.Tutar));
 
         if (_odeme.Aciklama.Length > 0)
-            sutun.Item().Text(m => { m.Span("Açıklama: ").SemiBold(); m.Span(_odeme.Aciklama); });
-
-        sutun.Item().PaddingTop(16).AlignRight().Width(170).Column(s =>
         {
-            s.Item().AlignCenter().Text("Tahsil eden").SemiBold();
-            s.Item().PaddingTop(30).BorderTop(0.5f).PaddingTop(3).AlignCenter()
-                .Text("Apartman Yönetimi / İmza").FontSize(8.5f).FontColor(SolukYazi);
-        });
+            XRTable aciklama = TabloOlustur(belge);
+            SatirEkle(aciklama, 18, Bilgi("Açıklama", _odeme.Aciklama, 0.7f, toplam: 7.27f));
+            KontrolEkle(belge, aciklama);
+        }
+
+        ImzaAlaniCiz(belge);
+    }
+
+    /// <summary>Kalın etiket ve değerden oluşan iki hücre; genişlikler toplam alan içindeki paylardır.</summary>
+    private static XRTableCell[] Bilgi(string etiket, string deger, float etiketPayi, float toplam = 3.6f)
+    {
+        XRTableCell etiketHucresi = Yazi(etiket + ":", kalin: true);
+        etiketHucresi.Weight = etiketPayi;
+        XRTableCell degerHucresi = Yazi(deger);
+        degerHucresi.Weight = toplam - etiketPayi;
+        return [etiketHucresi, degerHucresi];
+    }
+
+    private static void ImzaAlaniCiz(XtraReport belge)
+    {
+        const float genislik = 236;
+        XRTable imza = TabloOlustur(belge);
+        imza.WidthF = genislik;
+        imza.LeftF = IcerikGenisligi(belge) - genislik;
+        XRTableCell tahsilEden = Yazi("Tahsil eden", kalin: true);
+        XRTableCell imzaYeri = Yazi("Apartman Yönetimi / İmza", 8.5f, renk: SolukYazi);
+        tahsilEden.TextAlignment = TextAlignment.TopCenter;
+        imzaYeri.TextAlignment = TextAlignment.MiddleCenter;
+        SatirEkle(imza, 44, tahsilEden);
+        SatirEkle(imza, 22, imzaYeri).Borders = BorderSide.Top;
+        KontrolEkle(belge, imza, altBosluk: 0);
     }
 }

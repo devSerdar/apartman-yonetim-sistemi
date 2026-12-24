@@ -45,7 +45,7 @@
             colToplam = new DevExpress.XtraGrid.Columns.GridColumn();
             colDurum = new DevExpress.XtraGrid.Columns.GridColumn();
             grpOdemeler = new DevExpress.XtraEditors.GroupControl();
-            btnMakbuzPdf = new DevExpress.XtraEditors.SimpleButton();
+            btnMakbuzGoruntule = new DevExpress.XtraEditors.SimpleButton();
             grdOdemeler = new DevExpress.XtraGrid.GridControl();
             gvOdemeler = new DevExpress.XtraGrid.Views.Grid.GridView();
             colMakbuzNo = new DevExpress.XtraGrid.Columns.GridColumn();
@@ -263,7 +263,7 @@
             // 
             // grpOdemeler
             // 
-            grpOdemeler.Controls.Add(btnMakbuzPdf);
+            grpOdemeler.Controls.Add(btnMakbuzGoruntule);
             grpOdemeler.Controls.Add(grdOdemeler);
             grpOdemeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             grpOdemeler.AppearanceCaption.Font = new Font("Segoe UI Semibold", 11.25F);
@@ -274,15 +274,15 @@
             grpOdemeler.TabIndex = 2;
             grpOdemeler.Text = "Ödeme geçmişim";
             // 
-            // btnMakbuzPdf
+            // btnMakbuzGoruntule
             // 
-            btnMakbuzPdf.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnMakbuzPdf.Location = new Point(840, 28);
-            btnMakbuzPdf.Name = "btnMakbuzPdf";
-            btnMakbuzPdf.Size = new Size(160, 34);
-            btnMakbuzPdf.TabIndex = 1;
-            btnMakbuzPdf.Text = "Makbuzu PDF Kaydet";
-            btnMakbuzPdf.Click += btnMakbuzPdf_Click;
+            btnMakbuzGoruntule.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnMakbuzGoruntule.Location = new Point(840, 28);
+            btnMakbuzGoruntule.Name = "btnMakbuzGoruntule";
+            btnMakbuzGoruntule.Size = new Size(160, 34);
+            btnMakbuzGoruntule.TabIndex = 1;
+            btnMakbuzGoruntule.Text = "Makbuzu Görüntüle";
+            btnMakbuzGoruntule.Click += btnMakbuzGoruntule_Click;
             // 
             // grdOdemeler
             // 
@@ -403,7 +403,7 @@
         private DevExpress.XtraGrid.Columns.GridColumn colToplam;
         private DevExpress.XtraGrid.Columns.GridColumn colDurum;
         private DevExpress.XtraEditors.GroupControl grpOdemeler;
-        private DevExpress.XtraEditors.SimpleButton btnMakbuzPdf;
+        private DevExpress.XtraEditors.SimpleButton btnMakbuzGoruntule;
         private DevExpress.XtraGrid.GridControl grdOdemeler;
         private DevExpress.XtraGrid.Views.Grid.GridView gvOdemeler;
         private DevExpress.XtraGrid.Columns.GridColumn colMakbuzNo;

@@ -1,9 +1,11 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using ApartmanYonetim.Core.Arayuzler;
 using ApartmanYonetim.Core.Istisnalar;
 using ApartmanYonetim.UI.Yardimcilar;
 using DevExpress.Utils;
 using DevExpress.XtraEditors;
 using DevExpress.XtraGrid.Views.Grid;
+using DevExpress.XtraSplashScreen;
 
 namespace ApartmanYonetim.UI.Formlar;
 
@@ -112,4 +114,25 @@ public partial class FrmTaban : XtraForm
         if (kaydedildi && TopLevelControl is FrmAna anaForm)
             anaForm.BildirimGoster(baslik, "Kaydedildi.");
     }
+
+    /// <summary>
+    /// Hangi rapor olduğuna bakmadan, IRapor arayüzü üzerinden önizleme penceresini açar.
+    /// Rapor hazırlanırken pencerenin üstünde bekleme animasyonu gösterilir.
+    /// </summary>
+    protected void RaporGoster(Func<IRapor> raporUret) => Dene(() =>
+    {
+        FrmRaporOnizleme onizleme;
+        IOverlaySplashScreenHandle bekleme = SplashScreenManager.ShowOverlayForm(
+            TopLevelControl ?? this, foreColor: Tema.Vurgu, backColor: Color.White);
+        try
+        {
+            onizleme = new FrmRaporOnizleme(raporUret());
+        }
+        finally
+        {
+            SplashScreenManager.CloseOverlayForm(bekleme);
+        }
+        using (onizleme)
+            onizleme.ShowDialog(this);
+    });
 }
