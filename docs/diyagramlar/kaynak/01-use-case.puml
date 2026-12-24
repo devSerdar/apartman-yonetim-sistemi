@@ -23,7 +23,7 @@ rectangle "Apartman Yönetim Sistemi" {
   usecase "Sakini taşındı\nolarak işaretle" as TA
   usecase "Taşındı işlemini\ngeri al" as TA2
   usecase "Gecikme bedelini\nhesapla" as GB
-  usecase "Makbuzu PDF\nolarak kaydet" as MK
+  usecase "Makbuzu önizle,\nPDF kaydet" as MK
   usecase "Borç ve ödeme\ngeçmişini görüntüle" as BG
   usecase "Talep oluştur" as TO
   usecase "Duyuruları görüntüle" as DG

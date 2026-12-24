@@ -32,7 +32,7 @@ else (hayır)
 endif
 repeat while (Tahsilat kaydedildi mi?) is (hayır) not (evet)
 |Yönetici|
-:Makbuzu görür, isterse
-PDF olarak kaydeder;
+:Makbuzu önizleyip PDF
+olarak kaydedebilir;
 stop
 @enduml

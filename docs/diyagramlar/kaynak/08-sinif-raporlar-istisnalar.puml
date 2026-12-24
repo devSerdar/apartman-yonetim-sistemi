@@ -5,6 +5,7 @@ skinparam ranksep 34
 interface IRapor <<interface>> {
   + Baslik : string
   + OnerilenDosyaAdi : string
+  + BelgeOlustur() : XtraReport
   + PdfKaydet(dosyaYolu : string)
 }
 abstract class Rapor {
@@ -12,25 +13,40 @@ abstract class Rapor {
   {abstract} + Baslik : string
   {abstract} + OnerilenDosyaAdi : string
   {abstract} # AltBaslik : string
-  # SayfaBoyutu : PageSize
+  # SayfaBoyutu : DXPaperKind
+  # Yatay : bool
+  + BelgeOlustur() : XtraReport
   + PdfKaydet(dosyaYolu : string)
-  {abstract} # IcerikCiz(sutun)
+  {abstract} # IcerikCiz(belge)
+  - UstBilgiCiz(belge) : PageHeaderBand
+  - AltBilgiCiz(belge) : PageFooterBand
 }
 class MakbuzRaporu {
   - _odeme : Odeme
-  # SayfaBoyutu : PageSize
-  # IcerikCiz(sutun)
+  # SayfaBoyutu : DXPaperKind
+  # Yatay : bool
+  # IcerikCiz(belge)
 }
 class GelirGiderRaporu {
   - _donem : Donem
   - _devreden : decimal
   - _hareketler : List<HesapKalemi>
-  # IcerikCiz(sutun)
+  # IcerikCiz(belge)
 }
 class BorcluDairelerRaporu {
   - _tarih : DateTime
   - _borclular : List<BorcluDaire>
-  # IcerikCiz(sutun)
+  # IcerikCiz(belge)
+}
+class RaporTablosu {
+  - _kolonlar : RaporKolonu[]
+  + SatirEkle(hucreler)
+  + ToplamEkle(etiket, tutarlar)
+}
+class RaporKolonu <<record>> {
+  + Baslik : string
+  + Genislik : float
+  + Saga : bool
 }
 class Exception <<System>>
 abstract class ApartmanIstisnasi {
@@ -45,9 +61,14 @@ IRapor <|.. Rapor
 Rapor <|-- MakbuzRaporu
 Rapor <|-- GelirGiderRaporu
 Rapor <|-- BorcluDairelerRaporu
+MakbuzRaporu ..> RaporTablosu
+GelirGiderRaporu ..> RaporTablosu
+BorcluDairelerRaporu ..> RaporTablosu
+RaporTablosu --> RaporKolonu
 Exception <|-- ApartmanIstisnasi
 ApartmanIstisnasi <|-- DogrulamaIstisnasi
 ApartmanIstisnasi <|-- IsKuraliIstisnasi
 ApartmanIstisnasi <|-- GirisIstisnasi
-GelirGiderRaporu -[hidden]- Exception
+Rapor -[hidden]- Exception
+BorcluDairelerRaporu -[hidden]- Exception
 @enduml

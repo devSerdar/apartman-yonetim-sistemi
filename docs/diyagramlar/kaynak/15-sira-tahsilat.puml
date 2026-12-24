@@ -45,5 +45,5 @@ I --> T -- : Commit
 T -> OR ++ : Getir(odeme.Id)
 OR --> T -- : Odeme
 T --> F -- : Odeme
-F --> U -- : makbuz no ve\nPDF sorusu
+F --> U -- : makbuz\ngörüntülensin mi?
 @enduml

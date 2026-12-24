@@ -8,23 +8,33 @@ participant ":FrmTahsilat" as F
 participant ":RaporServisi" as R
 participant ":IAyar\nRepository" as Y
 participant "rapor\n:MakbuzRaporu" as M
+participant ":FrmRapor\nOnizleme" as O
 participant "PdfKaydedici" as P <<static>>
-F -> U ++ : Onayla("... PDF olarak\nkaydedilsin mi?")
+F -> U ++ : Onayla("... Makbuz\ngörüntülensin mi?")
 return evet
 activate F
-F -> R ++ : MakbuzOlustur(\nodeme)
+F -> F : RaporGoster(raporUret)
+F -> R ++ : MakbuzOlustur(odeme)
 R -> Y ++ : Getir()
 Y --> R -- : ApartmanAyari
 R -> M ** : new MakbuzRaporu(\nayar, odeme)
 R --> F -- : IRapor
-F -> P ++ : KaydetVeAc(this, rapor)
-P -> M : OnerilenDosyaAdi
+F -> O ** : new FrmRaporOnizleme(rapor)
+activate O
+O -> M ++ : BelgeOlustur()
+M -> M : IcerikCiz(belge)
+M --> O -- : XtraReport
+deactivate O
+F -> O ++ : ShowDialog(this)
+U -> O : btnPdfKaydet_Click()
+O -> P ++ : KaydetVeAc(this, _rapor)
 P -> U ++ : SaveFileDialog.ShowDialog()
 return dosya yolu
-P -> M ++ : PdfKaydet(\ndosyaYolu)
-M -> M : IcerikCiz(sutun)
+P -> M ++ : PdfKaydet(dosyaYolu)
+M -> M : BelgeOlustur()
 M --> P -- : PDF yazıldı
 P --> U : PDF varsayılan programda açılır
-P --> F --
+P --> O --
+O --> F -- : önizleme kapatılır
 deactivate F
 @enduml

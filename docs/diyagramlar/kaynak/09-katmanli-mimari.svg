@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="970" height="790" viewBox="0 0 970 790" font-family="Segoe UI, Arial, sans-serif">
 <rect width="970" height="790" fill="white"/>
-<text x="82" y="34.0" font-size="14" text-anchor="middle" font-weight="700" fill="#B45309" >Dış kütüphaneler</text>
+<text x="97" y="34.0" font-size="14" text-anchor="middle" font-weight="700" fill="#B45309" >Dış kütüphaneler</text>
 <rect x="200" y="20" width="750" height="140" rx="8" fill="#FBFDFD" stroke="#94A3B8" stroke-width="1.2" />
 <text x="216" y="45.0" font-size="15" text-anchor="start" font-weight="700" fill="#1E3A5F" >Sunum katmanı: ApartmanYonetim.UI (Windows Forms + DevExpress bileşenleri)</text>
-<rect x="216" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<rect x="216" y="70" width="150" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<text x="291.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Program</text>
-<text x="291.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >başlangıç</text>
-<rect x="386" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<rect x="386" y="70" width="200" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<text x="486.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Formlar</text>
-<text x="486.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >FrmTaban, FrmAna …</text>
-<rect x="606" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<rect x="606" y="70" width="150" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
-<text x="681.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Kontroller</text>
-<text x="681.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >BilgiKarti</text>
+<rect x="216" y="56" width="50.0" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<rect x="216" y="70" width="100" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<text x="266.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Program</text>
+<text x="266.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >başlangıç</text>
+<rect x="338" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<rect x="338" y="70" width="160" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<text x="418.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Formlar</text>
+<text x="418.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >FrmTaban + 25 form</text>
+<rect x="520" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<rect x="520" y="70" width="236" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
+<text x="638.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Kontroller</text>
+<text x="638.0" y="121.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >BilgiKarti, ParaKutusu, TarihKutusu</text>
 <rect x="776" y="56" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
 <rect x="776" y="70" width="158" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
 <text x="855.0" y="99.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Yardimcilar</text>
@@ -41,21 +41,24 @@
 <rect x="216" y="640" width="468" height="70" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
 <text x="450.0" y="669.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >Veri</text>
 <text x="450.0" y="691.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >Veritabani, SqliteRepository&lt;T&gt;, AidatRepository …</text>
-<rect x="15" y="72" width="135" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
-<text x="82" y="98.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >DevExpress</text>
-<text x="82" y="119.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >arayüz</text>
-<line x1="200" y1="103" x2="150" y2="103" stroke="#334155" stroke-width="1.5" stroke-dasharray="7 5"/>
-<polygon points="150.0,103.0 161.0,108.5 161.0,97.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
-<rect x="15" y="262" width="135" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
-<text x="82" y="288.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >QuestPDF</text>
-<text x="82" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >PDF üretimi</text>
-<line x1="200" y1="293" x2="150" y2="293" stroke="#334155" stroke-width="1.5" stroke-dasharray="7 5"/>
-<polygon points="150.0,293.0 161.0,298.5 161.0,287.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
-<rect x="15" y="642" width="135" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
-<text x="82" y="668.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >SQLite</text>
-<text x="82" y="689.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >Microsoft.Data.Sqlite</text>
-<line x1="200" y1="673" x2="150" y2="673" stroke="#334155" stroke-width="1.5" stroke-dasharray="7 5"/>
-<polygon points="150.0,673.0 161.0,678.5 161.0,667.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="15" y="72" width="165" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
+<text x="97" y="98.0" font-size="14" text-anchor="middle" font-weight="700" fill="#0F172A" >DevExpress WinForms</text>
+<text x="97" y="119.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >DevExpress.Win.Grid</text>
+<line x1="200" y1="103" x2="180" y2="103" stroke="#334155" stroke-width="1.5"/>
+<polygon points="180.0,103.0 191.0,108.5 191.0,97.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="15" y="262" width="165" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
+<text x="97" y="288.0" font-size="14" text-anchor="middle" font-weight="700" fill="#0F172A" >DevExpress Reporting</text>
+<text x="97" y="309.0" font-size="12" text-anchor="middle" font-weight="400" fill="#475569" >DevExpress.Reporting.Core</text>
+<line x1="200" y1="293" x2="180" y2="293" stroke="#334155" stroke-width="1.5"/>
+<polygon points="180.0,293.0 191.0,298.5 191.0,287.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<path d="M200 150 H97 V262 M200 470 H97 V324" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="7 5"/>
+<polygon points="97.0,262.0 102.5,251.0 91.5,251.0" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polygon points="97.0,324.0 91.5,335.0 102.5,335.0" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="15" y="642" width="165" height="62" rx="4" fill="#FFF7E6" stroke="#B45309" stroke-width="1.4" />
+<text x="97" y="668.0" font-size="16" text-anchor="middle" font-weight="700" fill="#0F172A" >SQLite</text>
+<text x="97" y="689.0" font-size="13" text-anchor="middle" font-weight="400" fill="#475569" >Microsoft.Data.Sqlite</text>
+<line x1="200" y1="673" x2="180" y2="673" stroke="#334155" stroke-width="1.5"/>
+<polygon points="180.0,673.0 191.0,678.5 191.0,667.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
 <rect x="770" y="210" width="180" height="330" rx="8" fill="#FBFDFD" stroke="#94A3B8" stroke-width="1.2" />
 <text x="860" y="235.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1E3A5F" >Ortak: Core</text>
 <rect x="785" y="246" width="74" height="14" rx="3" fill="#DCEFEC" stroke="#0F766E" stroke-width="1.4" />
@@ -98,6 +101,7 @@
 <line x1="700" y1="676" x2="785" y2="676" stroke="#334155" stroke-width="1.5"/>
 <polygon points="785.0,676.0 774.0,670.5 774.0,681.5" fill="#334155" stroke="#334155" stroke-width="1.4"/>
 <text x="742" y="696.0" font-size="14" text-anchor="middle" font-weight="400" fill="#0F172A" >SQL</text>
-<text x="15" y="757.0" font-size="14" text-anchor="start" font-weight="400" fill="#475569" >Program sınıfı, uygulama açılırken Veri katmanındaki repository nesnelerini oluşturup servislere kurucu metotla verir.</text>
-<text x="15" y="778.0" font-size="14" text-anchor="start" font-weight="400" fill="#475569" >Servisler somut repository sınıflarını tanımaz; veri erişimi için yalnızca Arayuzler paketini kullanır.</text>
+<text x="15" y="749.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569" >Program sınıfı, uygulama açılırken Veri katmanındaki repository nesnelerini oluşturup servislere kurucu metotla verir.</text>
+<text x="15" y="766.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569" >Servisler somut repository sınıflarını tanımaz; veri erişimi için yalnızca Arayuzler paketini kullanır.</text>
+<text x="15" y="783.0" font-size="13" text-anchor="start" font-weight="400" fill="#475569" >Rapor önizleme formu da raporun somut sınıfını bilmez, IRapor arayüzü üzerinden çalışır.</text>
 </svg>

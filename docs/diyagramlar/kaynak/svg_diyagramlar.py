@@ -57,16 +57,16 @@ def mimari():
 
     def kutuphane(y, ad, alt):
         """Dış kütüphane kutusu ve onu kullanan katmandan gelen ok."""
-        s.kutu(15, y, 135, 62, "#FFF7E6", "#B45309", 4, 1.4)
-        s.yazi(82, y + 26, ad, 14 if len(ad) > 12 else 16, kalin=700)
-        s.yazi(82, y + 47, alt, 13, renk="#475569")
-        s.ok(200, y + 31, 150, y + 31, True)
+        s.kutu(15, y, 165, 62, "#FFF7E6", "#B45309", 4, 1.4)
+        s.yazi(97, y + 26, ad, 14 if len(ad) > 12 else 16, kalin=700)
+        s.yazi(97, y + 47, alt, 12 if len(alt) > 21 else 13, renk="#475569")
+        s.cizgi(200, y + 31, 180, y + 31); s.uc(180, y + 31, 3.14159265)
 
-    s.yazi(82, 34, "Dış kütüphaneler", 14, kalin=700, renk="#B45309")
+    s.yazi(97, 34, "Dış kütüphaneler", 14, kalin=700, renk="#B45309")
     katman(20, "Sunum katmanı: ApartmanYonetim.UI (Windows Forms + DevExpress bileşenleri)", 750)
-    paket(216, 56, 150, "Program", "başlangıç")
-    paket(386, 56, 200, "Formlar", "FrmTaban, FrmAna …")
-    paket(606, 56, 150, "Kontroller", "BilgiKarti")
+    paket(216, 56, 100, "Program", "başlangıç")
+    paket(338, 56, 160, "Formlar", "FrmTaban + 25 form")
+    paket(520, 56, 236, "Kontroller", "BilgiKarti, ParaKutusu, TarihKutusu")
     paket(776, 56, 158, "Yardimcilar", "Tema, PdfKaydedici")
     katman(210, "İş katmanı: ApartmanYonetim.Core")
     paket(216, 246, 240, "Servisler", "AidatServisi, TahsilatServisi …")
@@ -75,8 +75,11 @@ def mimari():
     paket(216, 436, 468, "Arayuzler", "IRepository<T>, IAidatRepository, IIslemYoneticisi, IRapor …", LACIACIK, LACI)
     katman(590, "Veri erişim katmanı: ApartmanYonetim.Core")
     paket(216, 626, 468, "Veri", "Veritabani, SqliteRepository<T>, AidatRepository …")
-    kutuphane(72, "DevExpress", "arayüz")
-    kutuphane(262, "QuestPDF", "PDF üretimi")
+    kutuphane(72, "DevExpress WinForms", "DevExpress.Win.Grid")
+    kutuphane(262, "DevExpress Reporting", "DevExpress.Reporting.Core")
+    # FrmRaporOnizleme ve IRapor da XtraReport tipini kullanır.
+    s.p.append(f'<path d="M200 150 H97 V262 M200 470 H97 V324" fill="none" stroke="{CIZGI}" stroke-width="1.5" stroke-dasharray="7 5"/>')
+    s.uc(97, 262, 1.5707963); s.uc(97, 324, -1.5707963)
     kutuphane(642, "SQLite", "Microsoft.Data.Sqlite")
     s.kutu(770, 210, 180, 330, "#FBFDFD", "#94A3B8", 8, 1.2)
     s.yazi(860, 235, "Ortak: Core", 15, kalin=700, renk=LACI)
@@ -98,8 +101,9 @@ def mimari():
     s.p.append(f'<path d="M700 640 H735 V500 H770" fill="none" stroke="{CIZGI}" stroke-width="1.5" stroke-dasharray="7 5"/>')
     s.uc(770, 500, 0)
     s.ok(700, 676, 785, 676); s.yazi(742, 696, "SQL", 14)
-    s.yazi(15, 757, "Program sınıfı, uygulama açılırken Veri katmanındaki repository nesnelerini oluşturup servislere kurucu metotla verir.", 14, "start", renk="#475569")
-    s.yazi(15, 778, "Servisler somut repository sınıflarını tanımaz; veri erişimi için yalnızca Arayuzler paketini kullanır.", 14, "start", renk="#475569")
+    s.yazi(15, 749, "Program sınıfı, uygulama açılırken Veri katmanındaki repository nesnelerini oluşturup servislere kurucu metotla verir.", 13, "start", renk="#475569")
+    s.yazi(15, 766, "Servisler somut repository sınıflarını tanımaz; veri erişimi için yalnızca Arayuzler paketini kullanır.", 13, "start", renk="#475569")
+    s.yazi(15, 783, "Rapor önizleme formu da raporun somut sınıfını bilmez, IRapor arayüzü üzerinden çalışır.", 13, "start", renk="#475569")
     s.kaydet("09-katmanli-mimari.svg")
 
 
