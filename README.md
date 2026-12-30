@@ -7,7 +7,7 @@ Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru v
 ## Proje belgeleri
 
 - Final raporu: [PDF](docs/rapor/Apartman-Yonetim-Sistemi-Final-Raporu.pdf) · [Word](docs/rapor/Apartman-Yonetim-Sistemi-Final-Raporu.docx)
-- Sunum: [PowerPoint](docs/sunum/Apartman-Yonetim-Sistemi-Sunum.pptx)
+- Sunum: [PowerPoint](docs/sunum/Apartman-Yonetim-Sistemi-Sunum.pptx) · [PDF](docs/sunum/Apartman-Yonetim-Sistemi-Sunum.pdf)
 - Diyagramlar (UML, ER, Gantt): [docs/diyagramlar](docs/diyagramlar)
 
 ## Özellikler
