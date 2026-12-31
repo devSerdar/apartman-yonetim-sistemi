@@ -2,6 +2,8 @@
 
 Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru ve talepleri tek programdan takip etmesini sağlayan masaüstü uygulaması. YMH219 – Nesne Tabanlı Programlama dersi projesi olarak C#, Windows Forms ve DevExpress WinForms bileşenleriyle geliştirilmiştir.
 
+Proje sayfası (gösteri videosu, sunum ve projenin yapılışı): <https://devserdar.github.io/apartman-yonetim-sistemi/>
+
 ![Ana sayfa](docs/ekran-goruntuleri/02-ana-sayfa.png)
 
 ## Proje belgeleri

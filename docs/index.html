@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartman Yönetim Sistemi – YMH219 dönem projesi</title>
+<meta name="description" content="C#, Windows Forms ve DevExpress ile geliştirilen Apartman Yönetim Sistemi: gösteri videosu, sunum, rapor ve kaynak kod.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%230f766e'/%3E%3Cpath d='M4 3h8v10H9v-3H7v3H4z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--koyu:#12272f;--ana:#0f766e;--acik:#eef4f3;--cizgi:#d0dbd9;--yazi:#1b2b31;--soluk:#55666b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:1.0625rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--yazi);background:#fff}
+.ic{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--ana);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,.serit:focus-visible,video:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+header{background:var(--koyu);color:#fff;padding:44px 0 40px}
+header p{max-width:44rem;margin:0 0 14px;color:#d9e5e4}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;margin:0 0 16px;letter-spacing:-.01em}
+header .kim{margin:22px 0 0;color:#fff}
+header .kim span{display:block;color:#b4c8c7}
+nav{background:var(--koyu);border-top:1px solid #2c444c;position:sticky;top:0;z-index:5}
+nav ul{list-style:none;display:flex;gap:4px 24px;margin:0 auto;overflow-x:auto;white-space:nowrap}
+nav a{display:block;color:#fff;text-decoration:none;padding:11px 0}
+nav a:hover{text-decoration:underline}
+section{padding:52px 0;border-bottom:1px solid var(--cizgi);scroll-margin-top:46px}
+h2{font-size:clamp(1.55rem,3.4vw,2.1rem);line-height:1.2;margin:0 0 12px}
+h3{font-size:1.25rem;line-height:1.3;margin:40px 0 8px}
+p,.metin li{max-width:46rem}
+p{margin:0 0 14px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--koyu);margin:20px 0 10px}
+.not{color:var(--soluk);font-size:.97rem}
+.bolum{list-style:none;padding:0;margin:16px 0 0;columns:3 260px;column-gap:28px}
+.bolum a{display:block;padding:5px 0;text-decoration:none;color:var(--yazi);break-inside:avoid}
+.bolum a:hover{text-decoration:underline}
+time{display:inline-block;min-width:2.9rem;color:var(--ana);font-weight:600;font-variant-numeric:tabular-nums}
+.serit{list-style:none;display:flex;gap:16px;margin:16px 0 0;padding:0 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative}
+.serit li{flex:0 0 100%;scroll-snap-align:start}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--cizgi);background:#fff}
+figcaption{padding-top:8px;color:var(--soluk);font-size:.97rem}
+figcaption b{color:var(--yazi)}
+.dugmeler{display:flex;gap:10px;margin-top:8px}
+.dugmeler[hidden]{display:none}
+button,.dugme{font:inherit;font-weight:600;background:var(--ana);color:#fff;border:0;border-radius:4px;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{background:#8fa5a4;cursor:default}
+.satir{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.dugme.ikinci{background:#fff;color:var(--ana);box-shadow:inset 0 0 0 1px var(--ana)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px;align-items:start}
+.sema{max-width:860px;margin:22px 0 8px}
+.dar{max-width:600px}
+code{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:.94em;overflow-wrap:anywhere}
+pre{background:var(--acik);border:1px solid var(--cizgi);padding:14px 16px;overflow-x:auto;margin:16px 0;max-width:860px;line-height:1.5}
+pre code{overflow-wrap:normal}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--cizgi)}
+thead th{border-bottom:2px solid var(--koyu)}
+tbody th{width:24%;font-weight:600}
+.belge{list-style:none;padding:0;margin:16px 0 0}
+.belge li{padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.belge span{color:var(--soluk)}
+.uyari{background:var(--acik);padding:18px 20px;margin:28px 0 0;max-width:860px}
+.uyari p:last-child{margin:0}
+footer{padding:28px 0 44px;color:var(--soluk)}
+@media(max-width:720px){
+ section{padding:38px 0}
+ .iki{grid-template-columns:1fr}
+ table,tbody,tr,th,td{display:block}thead{display:none}
+ tbody th{width:auto;border:0;padding-bottom:0}td{padding-top:2px}
+ tbody td:not(:last-child){border:0;padding-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.dugmeler{display:none}.serit{display:block}}
+</style>
+</head>
+<body>
+<header><div class="ic">
+  <h1>Apartman Yönetim Sistemi</h1>
+  <p>Apartman ve site yöneticilerinin daire, sakin, aidat, tahsilat, gider, duyuru ve talepleri tek programdan takip etmesini sağlayan bir Windows masaüstü uygulaması. C#, Windows Forms ve DevExpress bileşenleriyle geliştirildi; verilerini SQLite veritabanında tutar.</p>
+  <p>Masaüstü programı tarayıcıda çalışmadığı için çalışması aşağıda videoyla gösterilir. Sunumun tamamı ve projenin nasıl yapıldığı da bu sayfadadır.</p>
+  <p class="kim"><strong>Serdar KAYACI</strong>, 260541325
+  <span>YMH219 – Nesne Tabanlı Programlama</span>
+  <span>Fırat Üniversitesi, Yazılım Mühendisliği</span></p>
+</div></header>
+<nav aria-label="Sayfa bölümleri"><ul class="ic">
+  <li><a href="#video">Video</a></li><li><a href="#sunum">Sunum</a></li><li><a href="#yapim">Nasıl yapıldı</a></li><li><a href="#eksikler">Eksikler</a></li><li><a href="#belgeler">Belgeler ve kod</a></li><li><a href="#calistirma">Çalıştırma</a></li>
+</ul></nav>
+<main>
+<section id="video"><div class="ic">
+  <h2>Programın çalışması</h2>
+  <p>4 dakika 22 saniye. Yönetici olarak giriş, toplu aidat yazma, tahsilat ve makbuz, raporlar, ardından sakin hesabı.</p>
+  <video id="oynatici" controls preload="metadata" playsinline width="1920" height="1080" poster="video/gosteri-kapak.jpg">
+    <source src="video/gosteri.mp4" type="video/mp4">
+    <a href="video/gosteri.mp4">Videoyu açın</a>
+  </video>
+  <p class="not">Video, programın gerçek ekran görüntülerinden hazırlandı; açıklama yazıları, fare imleci ve tıklama işaretleri sonradan eklendi. Kesintisiz bir ekran kaydı değildir. Görünen kişiler ve tutarlar kurgusal örnek verilerdir.</p>
+  <h3>Videoda bir bölüme gidin</h3>
+  <ol class="bolum">
+      <li><a href="video/gosteri.mp4#t=6" data-sn="6"><time>0:06</time> Yönetici girişi</a></li>
+      <li><a href="video/gosteri.mp4#t=16" data-sn="16"><time>0:16</time> Ana sayfa özeti</a></li>
+      <li><a href="video/gosteri.mp4#t=25" data-sn="25"><time>0:25</time> Sakin arama</a></li>
+      <li><a href="video/gosteri.mp4#t=40" data-sn="40"><time>0:40</time> Borcu kalan aidatlar</a></li>
+      <li><a href="video/gosteri.mp4#t=55" data-sn="55"><time>0:55</time> Toplu tahakkuk</a></li>
+      <li><a href="video/gosteri.mp4#t=74" data-sn="74"><time>1:14</time> Tahsilat</a></li>
+      <li><a href="video/gosteri.mp4#t=90" data-sn="90"><time>1:30</time> Borçtan fazla ödeme reddedilir</a></li>
+      <li><a href="video/gosteri.mp4#t=112" data-sn="112"><time>1:52</time> Kısmi ödeme</a></li>
+      <li><a href="video/gosteri.mp4#t=130" data-sn="130"><time>2:10</time> Makbuz önizleme</a></li>
+      <li><a href="video/gosteri.mp4#t=144" data-sn="144"><time>2:24</time> PDF kaydetme</a></li>
+      <li><a href="video/gosteri.mp4#t=165" data-sn="165"><time>2:45</time> Gelir - gider raporu</a></li>
+      <li><a href="video/gosteri.mp4#t=184" data-sn="184"><time>3:04</time> Borçlu daireler</a></li>
+      <li><a href="video/gosteri.mp4#t=199" data-sn="199"><time>3:19</time> Sakin girişi</a></li>
+      <li><a href="video/gosteri.mp4#t=211" data-sn="211"><time>3:31</time> Sakinin borçları</a></li>
+      <li><a href="video/gosteri.mp4#t=229" data-sn="229"><time>3:49</time> Duyurular</a></li>
+      <li><a href="video/gosteri.mp4#t=236" data-sn="236"><time>3:56</time> Talepler</a></li>
+      <li><a href="video/gosteri.mp4#t=244" data-sn="244"><time>4:04</time> Formlar Visual Studio tasarımcısında</a></li>
+  </ol>
+</div></section>
+
+<section id="sunum"><div class="ic">
+  <h2>Sunum</h2>
+  <p>17 slayt. Yana kaydırarak ilerleyin; bir slaytı büyük görmek için üzerine tıklayın.</p>
+  <div class="dugmeler" id="dugmeler" hidden><button type="button" id="onceki">Önceki slayt</button><button type="button" id="sonraki">Sonraki slayt</button></div>
+  <ol class="serit" id="serit" tabindex="0" aria-label="Sunum slaytları">
+      <li id="slayt-1"><figure><a href="sunum/slaytlar/slayt-01.webp"><img src="sunum/slaytlar/slayt-01.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 1: Kapak"></a><figcaption><b>1 / 17</b> Kapak (yürütücü adları yalnızca PDF ve PowerPoint dosyasında)</figcaption></figure></li>
+      <li id="slayt-2"><figure><a href="sunum/slaytlar/slayt-02.webp"><img src="sunum/slaytlar/slayt-02.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 2: Amaç: aidat ve kasa takibini tek programda toplamak"></a><figcaption><b>2 / 17</b> Amaç: aidat ve kasa takibini tek programda toplamak</figcaption></figure></li>
+      <li id="slayt-3"><figure><a href="sunum/slaytlar/slayt-03.webp"><img src="sunum/slaytlar/slayt-03.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 3: İki kullanıcı türü: Yönetici ve Sakin"></a><figcaption><b>3 / 17</b> İki kullanıcı türü: Yönetici ve Sakin</figcaption></figure></li>
+      <li id="slayt-4"><figure><a href="sunum/slaytlar/slayt-04.webp"><img src="sunum/slaytlar/slayt-04.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 4: Katmanlı mimari ve kullanılan teknolojiler"></a><figcaption><b>4 / 17</b> Katmanlı mimari ve kullanılan teknolojiler</figcaption></figure></li>
+      <li id="slayt-5"><figure><a href="sunum/slaytlar/slayt-05.webp"><img src="sunum/slaytlar/slayt-05.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 5: Kalıtım ve soyutlama: Kiracı da ev sahibi de bir Sakin"></a><figcaption><b>5 / 17</b> Kalıtım ve soyutlama: Kiracı da ev sahibi de bir Sakin</figcaption></figure></li>
+      <li id="slayt-6"><figure><a href="sunum/slaytlar/slayt-06.webp"><img src="sunum/slaytlar/slayt-06.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 6: Çok biçimlilik: her hareket kasaya etkisini kendi bilir"></a><figcaption><b>6 / 17</b> Çok biçimlilik: her hareket kasaya etkisini kendi bilir</figcaption></figure></li>
+      <li id="slayt-7"><figure><a href="sunum/slaytlar/slayt-07.webp"><img src="sunum/slaytlar/slayt-07.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 7: Arayüz ve generic: kesilen makbuz değiştirilemez"></a><figcaption><b>7 / 17</b> Arayüz ve generic: kesilen makbuz değiştirilemez</figcaption></figure></li>
+      <li id="slayt-8"><figure><a href="sunum/slaytlar/slayt-08.webp"><img src="sunum/slaytlar/slayt-08.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 8: Kapsülleme: dairenin durumunu dışarıdan kimse bozamaz"></a><figcaption><b>8 / 17</b> Kapsülleme: dairenin durumunu dışarıdan kimse bozamaz</figcaption></figure></li>
+      <li id="slayt-9"><figure><a href="sunum/slaytlar/slayt-09.webp"><img src="sunum/slaytlar/slayt-09.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 9: Veritabanı: borç ile ödeme arasında çoka çok ilişki"></a><figcaption><b>9 / 17</b> Veritabanı: borç ile ödeme arasında çoka çok ilişki</figcaption></figure></li>
+      <li id="slayt-10"><figure><a href="sunum/slaytlar/slayt-10.webp"><img src="sunum/slaytlar/slayt-10.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 10: Kullanılan DevExpress bileşenleri"></a><figcaption><b>10 / 17</b> Kullanılan DevExpress bileşenleri</figcaption></figure></li>
+      <li id="slayt-11"><figure><a href="sunum/slaytlar/slayt-11.webp"><img src="sunum/slaytlar/slayt-11.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 11: Giriş yapılınca özet ekranı açılır"></a><figcaption><b>11 / 17</b> Giriş yapılınca özet ekranı açılır</figcaption></figure></li>
+      <li id="slayt-12"><figure><a href="sunum/slaytlar/slayt-12.webp"><img src="sunum/slaytlar/slayt-12.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 12: Ayın aidatı oturulan her daireye tek işlemle yazılır"></a><figcaption><b>12 / 17</b> Ayın aidatı oturulan her daireye tek işlemle yazılır</figcaption></figure></li>
+      <li id="slayt-13"><figure><a href="sunum/slaytlar/slayt-13.webp"><img src="sunum/slaytlar/slayt-13.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 13: Tahsilat en eski borçtan başlar"></a><figcaption><b>13 / 17</b> Tahsilat en eski borçtan başlar</figcaption></figure></li>
+      <li id="slayt-14"><figure><a href="sunum/slaytlar/slayt-14.webp"><img src="sunum/slaytlar/slayt-14.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 14: Üç rapor önizlenir ve PDF olarak kaydedilir"></a><figcaption><b>14 / 17</b> Üç rapor önizlenir ve PDF olarak kaydedilir</figcaption></figure></li>
+      <li id="slayt-15"><figure><a href="sunum/slaytlar/slayt-15.webp"><img src="sunum/slaytlar/slayt-15.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 15: Test edildi ve kurulum dosyası hazır"></a><figcaption><b>15 / 17</b> Test edildi ve kurulum dosyası hazır</figcaption></figure></li>
+      <li id="slayt-16"><figure><a href="sunum/slaytlar/slayt-16.webp"><img src="sunum/slaytlar/slayt-16.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 16: Bilinen eksikler ve olası geliştirmeler"></a><figcaption><b>16 / 17</b> Bilinen eksikler ve olası geliştirmeler</figcaption></figure></li>
+      <li id="slayt-17"><figure><a href="sunum/slaytlar/slayt-17.webp"><img src="sunum/slaytlar/slayt-17.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Slayt 17: Teşekkürler"></a><figcaption><b>17 / 17</b> Teşekkürler (gösterim için yukarıdaki videoya bakınız)</figcaption></figure></li>
+  </ol>
+  <div class="satir"><a class="dugme ikinci" href="sunum/Apartman-Yonetim-Sistemi-Sunum.pdf">Sunumu PDF olarak aç</a><a class="dugme ikinci" href="sunum/Apartman-Yonetim-Sistemi-Sunum.pptx">PowerPoint dosyasını indir</a></div>
+</div></section>
+
+<section id="yapim"><div class="ic">
+  <h2>Nasıl yapıldı</h2>
+  <p>Çözümde iş mantığı ile arayüz ayrı projelerdedir: <code>ApartmanYonetim.Core</code> formları tanımaz, <code>ApartmanYonetim.UI</code> ise iş kurallarını Core'daki servislere bırakır. Aşağıdaki sınıf adları GitHub'daki kaynak dosyalarına bağlıdır.</p>
+  <figure class="sema"><a href="diyagramlar/09-katmanli-mimari.png"><img src="diyagramlar/09-katmanli-mimari.png" width="2425" height="1975" loading="lazy" alt="Katmanlı mimari: sunum, iş, sözleşmeler ve veri erişim katmanları ile dış kütüphaneler"></a><figcaption>Katmanlar ve aralarındaki bağımlılıklar</figcaption></figure>
+
+  <h3>Kalıtım ve soyut sınıflar</h3>
+  <p>Veritabanında satırı olan her nesne soyut <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Varlik.cs"><code>Varlik</code></a> sınıfından türer. Kişi bilgileri <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Kisi.cs"><code>Kisi</code></a> sınıfında, daireye bağlı olmanın kuralları <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Sakin.cs"><code>Sakin</code></a> sınıfında bir kez yazılıdır; <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/EvSahibi.cs"><code>EvSahibi</code></a> ve <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Kiraci.cs"><code>Kiraci</code></a> yalnızca kendi farklarını ekler. Dairede kiracı varsa aidatı o öder, çünkü <code>AidatSorumlulukSirasi</code> kiracıda 1, ev sahibinde 2'dir.</p>
+  <figure class="sema"><a href="diyagramlar/02-sinif-varlik-kalitim.png"><img src="diyagramlar/02-sinif-varlik-kalitim.png" width="2495" height="1808" loading="lazy" alt="Varlik sınıfından türeyen Kisi, Kullanici ve HesapKalemi sınıfları ile onların alt sınıfları"></a><figcaption>Varlık sınıflarının kalıtım diyagramı</figcaption></figure>
+
+  <h3>Çok biçimlilik</h3>
+  <p><a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Odeme.cs"><code>Odeme</code></a> ve <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Gider.cs"><code>Gider</code></a>, soyut <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/HesapKalemi.cs"><code>HesapKalemi</code></a> sınıfından türer ve kasaya etkilerini kendileri bildirir. <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Servisler/OzetServisi.cs"><code>OzetServisi</code></a> kasa bakiyesini hesaplarken nesnenin türünü sormaz:</p>
+<pre><code>// HesapKalemi
+public abstract decimal BakiyeEtkisi { get; }
+// Odeme
+public override decimal BakiyeEtkisi =&gt; Tutar;
+// Gider
+public override decimal BakiyeEtkisi =&gt; -Tutar;
+// OzetServisi
+KasaBakiyesi: kasa.Sum(h =&gt; h.BakiyeEtkisi),</code></pre>
+  <p>Yetkiler de aynı yolla çözülür: <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/YoneticiKullanici.cs"><code>YoneticiKullanici</code></a> ve <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/SakinKullanici.cs"><code>SakinKullanici</code></a>, <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Varliklar/Kullanici.cs"><code>Kullanici</code></a> sınıfındaki <code>YetkisiVarMi(modul)</code> metodunu kendi kurallarıyla ezer; <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.UI/Formlar/FrmAna.cs"><code>FrmAna</code></a> sol menüyü buna göre süzer.</p>
+
+  <h3>Arayüzler</h3>
+  <p>Servisler veriye somut sınıflarla değil, generic arayüzlerle ulaşır. <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Arayuzler/IEklemeliRepository.cs"><code>IEklemeliRepository&lt;T&gt;</code></a> yalnızca okuma ve ekleme, <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Arayuzler/IRepository.cs"><code>IRepository&lt;T&gt;</code></a> bunlara ek olarak güncelleme ve silme sunar. Kesilmiş makbuz değiştirilemediği için <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Arayuzler/OzelRepositoryler.cs"><code>IOdemeRepository</code></a> yalnızca ilkinden türer. Ortak SQL kodu soyut <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Veri/SqliteEklemeliRepository.cs"><code>SqliteEklemeliRepository&lt;T&gt;</code></a> ve <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Veri/SqliteRepository.cs"><code>SqliteRepository&lt;T&gt;</code></a> sınıflarında bir kez yazılıdır.</p>
+
+  <h3>Raporlar ve hata sınıfları</h3>
+  <p><a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Arayuzler/IRapor.cs"><code>IRapor</code></a> arayüzünü uygulayan soyut <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Raporlar/Rapor.cs"><code>Rapor</code></a> sınıfı sayfayı, üst ve alt bilgiyi kurar. <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Raporlar/MakbuzRaporu.cs"><code>MakbuzRaporu</code></a>, <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Raporlar/GelirGiderRaporu.cs"><code>GelirGiderRaporu</code></a> ve <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Raporlar/BorcluDairelerRaporu.cs"><code>BorcluDairelerRaporu</code></a> yalnızca kendi başlığını ve <code>IcerikCiz</code> metoduyla kendi gövdesini yazar.</p>
+  <p>Programa özgü hatalar soyut <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Istisnalar/ApartmanIstisnasi.cs"><code>ApartmanIstisnasi</code></a> sınıfından türer: geçersiz alan değeri için <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Istisnalar/DogrulamaIstisnasi.cs"><code>DogrulamaIstisnasi</code></a>, bozulan iş kuralı için <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Istisnalar/IsKuraliIstisnasi.cs"><code>IsKuraliIstisnasi</code></a>, başarısız giriş için <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Istisnalar/GirisIstisnasi.cs"><code>GirisIstisnasi</code></a>.</p>
+  <figure class="sema dar"><a href="diyagramlar/08-sinif-raporlar-istisnalar.png"><img src="diyagramlar/08-sinif-raporlar-istisnalar.png" width="1724" height="2256" loading="lazy" alt="IRapor arayüzü, Rapor sınıfı ve üç rapor; ApartmanIstisnasi ve üç alt sınıfı"></a><figcaption>Rapor ve istisna sınıfları</figcaption></figure>
+
+  <h3>Ortak form: FrmTaban</h3>
+  <p>Programdaki 25 formun tamamı <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.UI/Formlar/FrmTaban.cs"><code>FrmTaban</code></a> sınıfından türer; o da DevExpress'in <code>XtraForm</code> sınıfından gelir. Mesaj kutuları, kayıt penceresi açma ve rapor gösterme buradadır. <code>Dene</code> metodu hataları tek yerde yakalar: doğrulama hatasında ilgili kutunun yanına hata simgesi koyar, iş kuralı hatasında uyarı gösterir. <code>VerileriYukle</code> ve <code>AlanKontrolu</code> metotlarını gereken formlar kendi verisi ve alanları için ezer. Tasarımcıda açılabilmesi için <code>FrmTaban</code> soyut yapılmamıştır.</p>
+
+  <h3>DevExpress bileşenleri</h3>
+  <table>
+    <thead><tr><th>Amaç</th><th>Bileşenler</th><th>Kullanıldığı yer</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Listeler</th><td><code>GridControl</code>, <code>GridView</code></td><td>10 form: sıralama, alt toplam, arama paneli, filtre satırı, onay kutulu seçim</td></tr>
+    <tr><th scope="row">Veri girişi</th><td><code>TextEdit</code>, <code>MemoEdit</code>, <code>SpinEdit</code>, <code>DateEdit</code>, <code>CheckEdit</code>, <code>SearchControl</code></td><td>Kayıt formları ve sakin arama. <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.UI/Kontroller/ParaKutusu.cs"><code>ParaKutusu</code></a> <code>SpinEdit</code>'ten, <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.UI/Kontroller/TarihKutusu.cs"><code>TarihKutusu</code></a> <code>DateEdit</code>'ten türetildi</td></tr>
+    <tr><th scope="row">Menü ve seçim</th><td><code>AccordionControl</code>, <code>LookUpEdit</code>, <code>ComboBoxEdit</code></td><td>Role göre süzülen sol menü; daire, blok, sakin ve makbuz seçimi</td></tr>
+    <tr><th scope="row">Raporlama</th><td><code>XtraReport</code>, <code>XRTable</code>, <code>XRLabel</code>, <code>DocumentViewer</code></td><td>Makbuz, gelir - gider raporu ve borçlu listesi: önizleme, yazdırma, PDF</td></tr>
+    <tr><th scope="row">Mesajlar</th><td><code>XtraMessageBox</code>, <code>DXErrorProvider</code>, <code>AlertControl</code>, <code>SplashScreenManager</code></td><td>Uyarı ve onay, hatalı alan simgesi, "Kaydedildi" bildirimi, bekleme animasyonu</td></tr>
+    </tbody>
+  </table>
+  <div class="iki">
+    <figure><a href="ekran-goruntuleri/08-aidatlar.png"><img src="ekran-goruntuleri/08-aidatlar.png" width="1264" height="709" loading="lazy" alt="Aidatlar ekranı: filtreler, arama paneli ve alt toplamlı liste"></a><figcaption>Aidatlar: <code>GridView</code>, arama paneli ve alt toplamlar</figcaption></figure>
+    <figure><a href="ekran-goruntuleri/11-tahsilat.png"><img src="ekran-goruntuleri/11-tahsilat.png" width="1264" height="709" loading="lazy" alt="Tahsilat ekranı: seçilen dairenin borçları ve ödeme bilgileri"></a><figcaption>Tahsilat: onay kutulu seçim ve ödeme alanları</figcaption></figure>
+  </div>
+
+  <h3>Veritabanı</h3>
+  <p>SQLite dosyasında 11 tablo vardır ve erişim <code>Microsoft.Data.Sqlite</code> (ADO.NET) ile yapılır; tablolar <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Veri/VeritabaniSemasi.cs"><code>VeritabaniSemasi</code></a> içinde tanımlıdır. Tutarlar kuruş cinsinden tamsayı saklanır. <code>UNIQUE (DaireId, Donem)</code> kısıtı aynı aya ikinci aidatın yazılmasını engeller. Bir ödeme birden çok aidatı kapatabildiği için ikisini <code>OdemeKalemleri</code> tablosu bağlar. Birlikte yazılması gereken kayıtlar <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/src/ApartmanYonetim.Core/Veri/Veritabani.cs"><code>Veritabani</code></a> sınıfındaki <code>IslemYap</code> ile tek transaction'da kaydedilir. Parolalar açık yazılmaz, tuzlanmış PBKDF2 hash'i saklanır.</p>
+  <figure class="sema dar"><a href="diyagramlar/18-er.png"><img src="diyagramlar/18-er.png" width="1803" height="2580" loading="lazy" alt="On bir tablonun alanlarını ve ilişkilerini gösteren ER diyagramı"></a><figcaption>ER diyagramı</figcaption></figure>
+
+  <h3>84 birim testi</h3>
+  <p>Testler xUnit ile yazıldı ve hepsi geçiyor. Denetlenen başlıca konular: ödemenin borçlara dağıtılması ve gecikme bedeli (<a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/tests/ApartmanYonetim.Tests/AidatTestleri.cs"><code>AidatTestleri</code></a>, <a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/tests/ApartmanYonetim.Tests/TahakkukVeTahsilatTestleri.cs"><code>TahakkukVeTahsilatTestleri</code></a>), giriş ve parola saklama (<a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/tests/ApartmanYonetim.Tests/KullaniciTestleri.cs"><code>KullaniciTestleri</code></a>), role göre yetkiler (<a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/tests/ApartmanYonetim.Tests/VarlikTestleri.cs"><code>VarlikTestleri</code></a>), raporların içeriği ve PDF kaydı (<a class="k" href="https://github.com/devSerdar/apartman-yonetim-sistemi/blob/main/tests/ApartmanYonetim.Tests/RaporTestleri.cs"><code>RaporTestleri</code></a>).</p>
+</div></section>
+
+<section id="eksikler"><div class="ic">
+  <h2>Bilinen eksikler</h2>
+  <ul class="metin">
+    <li>Kesilen makbuz iptal edilemez; yanlış ödemeyi düzelten ters kayıt işlemi yoktur.</li>
+    <li>Fazla veya peşin ödeme alınamaz.</li>
+    <li>Aidat tutarı bütün daireler için aynıdır.</li>
+    <li>Taşınma tarihi seçilemez, her zaman bugünün tarihi kullanılır.</li>
+    <li>Sakin tipi ve hesap rolü sonradan değiştirilemez.</li>
+    <li>Gecikme oranının geçmişi tutulmaz; yeni oran ödenmemiş eski borçlara da uygulanır.</li>
+    <li>Talepte daire bilgisi saklanmaz; sakin daire değiştirirse eski talepleri yeni dairesiyle görünür.</li>
+    <li>Yedekleme ekranı yoktur ve bildirim gönderilmez.</li>
+    <li>Program tek bilgisayarda çalışır; sakinlerin hesaplarını kullanması için o bilgisayara erişmesi gerekir.</li>
+  </ul>
+  <p>Ayrıntılar ve eklenebilecek modüller final raporunun 4. bölümündedir.</p>
+</div></section>
+
+<section id="belgeler"><div class="ic">
+  <h2>Belgeler ve kaynak kod</h2>
+  <ul class="belge">
+    <li><a href="rapor/Apartman-Yonetim-Sistemi-Final-Raporu.pdf">Final raporu</a> <span>PDF, 57 sayfa, 6,6 MB</span></li>
+    <li><a href="https://github.com/devSerdar/apartman-yonetim-sistemi">Kaynak kod deposu</a> <span>GitHub</span></li>
+    <li><a href="https://github.com/devSerdar/apartman-yonetim-sistemi/tree/main/docs/diyagramlar">Bütün diyagramlar</a> <span>19 adet: UML, ER, Gantt</span></li>
+    <li><a href="https://github.com/devSerdar/apartman-yonetim-sistemi/tree/main/docs/ekran-goruntuleri">Bütün ekran görüntüleri</a> <span>27 adet</span></li>
+    <li><a href="ornek-pdf/Makbuz-2026-00055.pdf">Örnek tahsilat makbuzu</a> <span>programın ürettiği PDF</span></li>
+    <li><a href="ornek-pdf/Gelir-Gider-2026-11.pdf">Örnek gelir - gider raporu</a> <span>programın ürettiği PDF, Kasım 2026</span></li>
+    <li><a href="ornek-pdf/Borclu-Daireler-2026-12-24.pdf">Örnek borçlu daireler listesi</a> <span>programın ürettiği PDF, 24.12.2026</span></li>
+  </ul>
+  <div class="uyari">
+    <p><strong>Kurulum dosyası neden burada değil?</strong> Program DevExpress'in deneme sürümüyle derlendi ve bu sürümün koşulları yeniden dağıtıma izin vermiyor. Bu nedenle kurulum dosyası herkese açık bu sayfada yayımlanmaz; istenirse ayrıca iletilebilir.</p>
+    <p>Rapor sayfalarının üstündeki kırmızı İngilizce yazı ve program açılırken görülen deneme sürümü penceresi de aynı nedenle DevExpress tarafından eklenir.</p>
+  </div>
+</div></section>
+
+<section id="calistirma"><div class="ic">
+  <h2>Kaynak koddan çalıştırma</h2>
+  <p>Windows ve <a href="https://dotnet.microsoft.com/download">.NET 10 SDK</a> yeterlidir. DevExpress paketleri derleme sırasında nuget.org'dan iner, ayrıca kurulum gerekmez.</p>
+<pre><code>git clone https://github.com/devSerdar/apartman-yonetim-sistemi.git
+cd apartman-yonetim-sistemi
+dotnet build ApartmanYonetim.sln -c Release
+dotnet run --project src/ApartmanYonetim.UI</code></pre>
+  <p>Testler için: <code>dotnet test ApartmanYonetim.sln</code></p>
+  <p>Visual Studio 2026'da <code>ApartmanYonetim.sln</code> açılır. Formları tasarımcıda açmadan önce çözüm bir kez derlenmelidir (Ctrl+Shift+B). Derlemede çıkan <code>DX1000</code> ve <code>DX1001</code> uyarıları deneme sürümünden kaynaklanır.</p>
+  <p>Deneme hesapları: yönetici için <code>admin</code> / <code>admin123</code>, sakin için <code>sakin1</code> / <code>sakin123</code>.</p>
+  <p>İlk açılışta veritabanı oluşturulur ve kurgusal örnek verilerle doldurulur.</p>
+</div></section>
+</main>
+<footer><div class="ic">Serdar KAYACI, 260541325. YMH219 – Nesne Tabanlı Programlama dönem projesi, Aralık 2026.</div></footer>
+<script>
+(function(){
+  var v=document.getElementById('oynatici');
+  document.querySelectorAll('[data-sn]').forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault();v.currentTime=+a.dataset.sn;v.scrollIntoView({block:'center'});var p=v.play();if(p)p.catch(function(){});});});
+  var s=document.getElementById('serit'),n=s.children.length,o=document.getElementById('onceki'),r=document.getElementById('sonraki');
+  function adim(){return s.children[1].offsetLeft-s.children[0].offsetLeft;}
+  function sira(){return Math.round(s.scrollLeft/adim());}
+  var z;function git(i){var x=Math.max(0,Math.min(n-1,i))*adim();s.scrollTo({left:x,behavior:'smooth'});clearTimeout(z);z=setTimeout(function(){if(Math.abs(s.scrollLeft-x)>4)s.scrollTo({left:x,behavior:'instant'});durum();},900);}
+  function durum(){var i=sira();o.disabled=i<=0;r.disabled=i>=n-1;}
+  o.onclick=function(){git(sira()-1);};r.onclick=function(){git(sira()+1);};
+  s.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();git(sira()+(e.key==='ArrowRight'?1:-1));}});
+  s.addEventListener('scroll',durum,{passive:true});durum();document.getElementById('dugmeler').hidden=false;
+})();
+</script>
+</body>
+</html>
